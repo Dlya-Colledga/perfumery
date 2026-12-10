@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 1
 - Применено к рабочей БД: 0
 - Осталось обработать: 46
-- Заблокировано: 0
+- Заблокировано: 1
 
 ## Применение
 
@@ -40,7 +40,7 @@ READY означает опубликованный файл с манифест
 |---|---|---|---|---|
 | Dior Sauvage EDT | `dior-sauvage-edt` | EXISTING | `data/media/products/05c46423cf634acc9f064cf20a85bf8b.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Dior Fahrenheit EDT | `dior-fahrenheit-edt` | READY | `data/catalog/images/dior-fahrenheit-edt.webp` | [PNGimg](https://pngimg.com/image/10287) |
-| Dior J'adore EDP | `dior-jadore-edp` | PENDING | — | — |
+| Dior J'adore EDP | `dior-jadore-edp` | BLOCKED | — | PNGimg: только 251×380; NicePNG: HTTP 403; Klipartz: скачивается превью с шахматным фоном, концентрация визуально не подтверждена. Подходящий оригинал с разрешённым использованием не получен — [проверенный кандидат](https://www.klipartz.com/en/sticker-png-xylia) |
 | Dior Miss Dior EDP | `dior-miss-dior-edp` | PENDING | — | — |
 | Chanel Bleu de Chanel EDP | `chanel-bleu-de-chanel-edp` | PENDING | — | — |
 | Chanel Coco Mademoiselle EDP | `chanel-coco-mademoiselle-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `dior-jadore-edp`.
+Следующий товар: `dior-miss-dior-edp`.
