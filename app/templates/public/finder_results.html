@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, product_card, breadcrumb, empty_state, flash_messages with context %}
+{% block title %}Ваши ароматы — ÉLIXIR{% endblock %}
+{% block content %}
+{% set recommendations = products if products is defined else (results if results is defined else []) %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Подбор аромата','href':'/finder'},{'title':'Ваш результат'}]) }}
+  {{ flash_messages() }}
+  <div class="results-intro">
+    <p class="eyebrow">Персональная подборка</p>
+    <h1 class="display">Ваша история в ароматах</h1>
+    <p class="section-lead">Мы выбрали композиции, близкие к вашим предпочтениям. Прислушайтесь к ощущениям — нужный аромат узнаётся сразу.</p>
+  </div>
+  {% if recommendations %}
+  <section class="section results-list-section">
+    <div class="product-grid">{% for recommendation in recommendations %}{% set p = recommendation.product|default(recommendation,true) %}{{ product_card(p,loop.index0,csrf_token|default('')) }}{% endfor %}</div>
+  </section>
+  {% else %}
+    {{ empty_state('Похожих ароматов пока нет', 'Попробуйте изменить предпочтения или познакомьтесь со всей коллекцией.', 'Повторить подбор', '/finder') }}
+  {% endif %}
+  <div class="results-retry"><a class="text-link" href="/finder">{{ icon('arrow-left',16) }} Подобрать заново</a></div>
+</div>
+{% endblock %}

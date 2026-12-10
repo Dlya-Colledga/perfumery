@@ -1,0 +1,74 @@
+{# Shared primitives. All money values are integer tyiyn (1 KGS = 100 tyiyn). #}
+{% macro money(value) -%}
+  {{- value|default(0, true)|som -}}
+{%- endmacro %}
+
+{% macro icon(name, size=20) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro csrf() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token|default('') }}">
+{%- endmacro %}
+
+{% macro flash_messages() -%}
+{% if error is defined and error %}<div class="notice notice--error" role="alert">{{ error }}</div>{% endif %}
+{% if success is defined and success %}<div class="notice notice--success" role="status">{{ success }}</div>{% endif %}
+{% if messages is defined %}
+  {% for message in messages %}<div class="notice {{ 'notice--error' if message.category|default('') == 'error' else 'notice--success' }}" role="status">{{ message.text|default(message.message|default(message)) }}</div>{% endfor %}
+{% endif %}
+{%- endmacro %}
+
+{% macro product_card(p, index=0, csrf_token='') -%}
+  {% set p_id = p.id|default(0, true) %}
+  {% set p_slug = p.slug|default(p_id, true) %}
+  {% set p_name = p.name|default('Парфюмерная композиция', true) %}
+  {% set p_brand = p.brand.name|default(p.brand|default('ÉLIXIR', true), true) %}
+  {% set p_image = p.image_url|default(p.image|default('/static/images/products/' ~ p_slug ~ '.webp', true), true) %}
+  {% set p_price = p.price_tiyn|default(p.price|default(0, true), true) %}
+  {% set out_of_stock = p.in_stock is defined and not p.in_stock %}
+  <article class="product-card" data-enter>
+    <a class="product-card__visual product-visual" href="/product/{{ p_slug }}" aria-label="Подробнее о {{ p_name }}">
+      <img src="{{ p_image }}" alt="{{ p_name }}" loading="{{ 'eager' if index < 2 else 'lazy' }}" decoding="async" data-image-fallback>
+      <span class="product-card__index" aria-hidden="true">{{ '%02d'|format(index + 1) }}</span>
+      {% if out_of_stock %}<span class="product-card__tag">Нет в наличии</span>
+      {% elif p.is_new|default(false) %}<span class="product-card__tag">Новинка</span>{% endif %}
+    </a>
+    <div class="product-card__details">
+      <div class="product-card__copy">
+        <p class="overline product-card__brand">{{ p_brand }}</p>
+        <h3 class="product-card__name"><a href="/product/{{ p_slug }}">{{ p_name }}</a></h3>
+        {% if p.volume_ml|default(none) %}<p class="product-card__meta">{{ p.volume_ml }} мл{% if p.concentration|default('') %} · {{ p.concentration }}{% endif %}</p>{% endif %}
+        <p class="product-card__price">{{ money(p_price) }}</p>
+      </div>
+      <form class="product-card__favorite" method="post" action="/favorites/toggle">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="product_id" value="{{ p_id }}">
+        <button class="icon-button" type="submit" aria-label="Добавить {{ p_name }} в избранное" title="В избранное">{{ icon('heart', 19) }}</button>
+      </form>
+    </div>
+  </article>
+{%- endmacro %}
+
+{% macro breadcrumb(items) -%}
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+  <ol><li><a href="/">Главная</a></li>{% for item in items %}<li aria-hidden="true">/</li><li>{% if item.href|default('') %}<a href="{{ item.href }}">{{ item.title }}</a>{% else %}<span aria-current="page">{{ item.title }}</span>{% endif %}</li>{% endfor %}</ol>
+</nav>
+{%- endmacro %}
+
+{% macro empty_state(heading, description, action='Открыть каталог', href='/catalog') -%}
+<div class="empty-state">
+  <span class="empty-state__mark" aria-hidden="true">É</span>
+  <h2>{{ heading }}</h2>
+  <p>{{ description }}</p>
+  <a class="button button--dark" href="{{ href }}">{{ action }} {{ icon('arrow-up-right', 17) }}</a>
+</div>
+{%- endmacro %}
+
+{% macro field(name, label, value='', type='text', required=false, autocomplete='', placeholder='', hint='') -%}
+<div class="form-field">
+  <label for="{{ name }}">{{ label }}{% if required %}<span class="required-mark" aria-label="обязательное поле">*</span>{% endif %}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value|default('', true) }}" {% if required %}required{% endif %} {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %} {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}>
+  {% if hint %}<p class="form-field__hint">{{ hint }}</p>{% endif %}
+</div>
+{%- endmacro %}

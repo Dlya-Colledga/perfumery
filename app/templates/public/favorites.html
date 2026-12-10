@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, product_card, breadcrumb, empty_state, flash_messages with context %}
+{% block title %}Избранные ароматы — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Избранное'}]) }}
+  <div class="page-heading"><p class="eyebrow">Сохранённые впечатления</p><h1 class="display">Избранное</h1><p class="section-lead">Ваша личная коллекция ароматов, к которым хочется возвращаться.</p></div>
+  {{ flash_messages() }}
+  {% if favorites|default([],true) %}
+    <section class="section product-list-section">
+      <div class="product-grid">{% for favorite in favorites %}{% set p = favorite.product|default(favorite,true) %}{{ product_card(p,loop.index0,csrf_token|default('')) }}{% endfor %}</div>
+    </section>
+  {% else %}
+    {{ empty_state('Вы пока ничего не сохранили', 'Отмечайте понравившиеся ароматы сердечком, чтобы легко вернуться к ним позже.') }}
+  {% endif %}
+</div>
+{% endblock %}

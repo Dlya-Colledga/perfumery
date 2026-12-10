@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <title>{% block title %}Панель управления{% endblock %} · ÉLIXIR</title>
+  <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <script defer src="/static/js/admin.js"></script>
+</head>
+<body class="admin-body">
+<a class="admin-skip" href="#admin-main">К содержимому</a>
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="admin-brand">ÉLIXIR <small>УПРАВЛЕНИЕ</small></a>
+    <nav aria-label="Разделы административной панели">
+    {% for url, label in nav %}
+      <a href="{{ url }}" class="admin-nav-item {{ 'active' if request.url.path == url else '' }}">{{ label }}</a>
+    {% endfor %}
+    </nav>
+    <a class="admin-store-link" href="/">Вернуться в магазин ↗</a>
+  </aside>
+  <div class="admin-workspace">
+    <header class="admin-topbar">
+      <details class="admin-mobile-menu"><summary>Разделы</summary><nav>{% for url, label in nav %}<a href="{{ url }}">{{ label }}</a>{% endfor %}</nav></details>
+      <span>Администрирование магазина</span>
+      <span class="admin-topbar__user">{{ current_user.first_name if current_user else 'Администратор' }}</span>
+    </header>
+    <main id="admin-main" class="admin-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>

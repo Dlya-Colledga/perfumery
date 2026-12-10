@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, money, breadcrumb, empty_state, flash_messages with context %}
+{% block title %}История заказов — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Личный кабинет','href':'/profile'},{'title':'Мои заказы'}]) }}
+  <div class="page-heading"><p class="eyebrow">История впечатлений</p><h1 class="display">Мои заказы</h1></div>
+  {{ flash_messages() }}
+  {% if orders|default([],true) %}
+  <div class="order-list order-list--page">
+    {% for order in orders %}
+    <article class="order-card">
+      <div>
+        <h2 class="order-card__title">Заказ № {{ order.order_number|default(order.id,true) }}</h2>
+        <p class="order-card__date">{{ order.created_at.strftime('%d.%m.%Y') if order.created_at|default(none) and order.created_at.strftime is defined else order.created_at|default('') }}</p>
+        <p class="order-card__status">{{ order.status|status_ru }}</p>
+      </div>
+      <div class="order-card__right"><strong>{{ money(order.total_tiyn|default(order.total|default(0,true),true)) }}</strong><p><a href="/orders/{{ order.id }}">Посмотреть заказ</a></p></div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+    {{ empty_state('Заказов пока нет', 'История ваших покупок появится здесь после первого заказа.') }}
+  {% endif %}
+</div>
+{% endblock %}

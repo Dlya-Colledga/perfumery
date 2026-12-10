@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}Обзор{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">ОБЩАЯ КАРТИНА</p><h1>Панель управления</h1><p>Реальные показатели заказов и склада из базы данных.</p></div></div>
+<section class="admin-metrics" aria-label="Ключевые показатели">
+  <div class="metric"><span>Заказы</span><strong>{{ metrics.orders }}</strong></div>
+  <div class="metric"><span>Покупатели</span><strong>{{ metrics.customers }}</strong></div>
+  <div class="metric"><span>Ароматы в продаже</span><strong>{{ metrics.products }}</strong></div>
+  <div class="metric"><span>Выручка доставленных</span><strong>{{ metrics.revenue|som }}</strong></div>
+</section>
+<div class="admin-panels">
+  <section class="admin-panel"><div class="panel-heading"><h2>Последние заказы</h2><a href="/admin/orders">Все заказы ↗</a></div><div class="table-scroll"><table><thead><tr><th>№</th><th>Получатель</th><th>Статус</th><th>Сумма</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td><a href="/admin/orders/{{ order.id }}">{{ order.order_number or order.id }}</a></td><td>{{ order.recipient_name }}</td><td><span class="status">{{ order.status|status_ru }}</span></td><td>{{ order.total_tyiyn|som }}</td></tr>{% else %}<tr><td colspan="4">Заказов пока нет</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="admin-panel"><div class="panel-heading"><h2>Низкие остатки</h2><a href="/admin/variants">Управление складом ↗</a></div><div class="table-scroll"><table><thead><tr><th>SKU</th><th>Объём</th><th>Остаток</th></tr></thead><tbody>{% for variant in low_stock %}<tr><td>{{ variant.sku }}</td><td>{{ variant.volume_ml }} мл</td><td><span class="stock-low">{{ variant.stock }}</span></td></tr>{% else %}<tr><td colspan="3">Все товары в наличии</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="admin-panel"><div class="panel-heading"><h2>Популярные товары</h2></div><div class="table-scroll"><table><thead><tr><th>Товар</th><th>Продано</th></tr></thead><tbody>{% for name, qty in top_products %}<tr><td>{{ name }}</td><td>{{ qty }}</td></tr>{% else %}<tr><td colspan="2">Нет завершённых продаж</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="admin-panel"><div class="panel-heading"><h2>Продажи по датам</h2></div><div class="table-scroll"><table><thead><tr><th>Дата</th><th>Выручка</th></tr></thead><tbody>{% for day, amount in sales_by_day %}<tr><td>{{ day }}</td><td>{{ amount|som }}</td></tr>{% else %}<tr><td colspan="2">Нет завершённых продаж</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, money, breadcrumb, csrf, field, empty_state, flash_messages with context %}
+{% block title %}Оформление заказа — ÉLIXIR{% endblock %}
+{% block content %}
+{% set checkout_items = items if items is defined else (cart.items if cart is defined else []) %}
+{% set cart_subtotal = subtotal if subtotal is defined else (cart.subtotal if cart is defined else 0) %}
+{% set cart_discount = discount if discount is defined else (cart.discount if cart is defined else 0) %}
+{% set cart_total = total if total is defined else (cart.total if cart is defined else 0) %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Корзина','href':'/cart'},{'title':'Оформление'}]) }}
+  <div class="page-heading"><p class="eyebrow">Почти у вас</p><h1 class="display">Оформление заказа</h1><p class="section-lead">Проверьте выбранные ароматы и укажите, как с вами связаться.</p></div>
+  {{ flash_messages() }}
+  {% if checkout_items %}
+  <div class="checkout-layout">
+    <form class="checkout-form" id="checkout-form" method="post" action="/checkout">
+      {{ csrf() }}
+      <input type="hidden" name="idempotency_key" value="{{ idempotency_key|default('') }}">
+      <input type="hidden" name="checkout_quote" value="{{ checkout_quote|default('') }}">
+      <section class="form-card">
+        <h2>01. Контактные данные</h2>
+        <div class="form-grid">
+          <div class="form-field form-grid__full"><label for="recipient_name">Имя получателя <span class="required-mark">*</span></label><input id="recipient_name" name="recipient_name" type="text" autocomplete="name" minlength="2" maxlength="120" value="{{ form.recipient_name|default(((user.first_name|default('',true)) ~ ' ' ~ (user.last_name|default('',true)))|trim if user is defined and user else '',true) if form is defined else (((user.first_name|default('',true)) ~ ' ' ~ (user.last_name|default('',true)))|trim if user is defined and user else '') }}" required></div>
+          {{ field('phone','Номер телефона', form.phone|default(user.phone|default('',true) if user is defined and user else '',true) if form is defined else (user.phone|default('',true) if user is defined and user else ''), 'tel',true,'tel','+996 …') }}
+        </div>
+      </section>
+      <section class="form-card">
+        <h2>02. Способ получения</h2>
+        <div class="form-stack">
+          <div class="form-field"><label for="delivery_method">Доставка или самовывоз</label><select id="delivery_method" name="delivery_method" required><option value="courier">Доставка</option><option value="pickup">Самовывоз</option></select></div>
+          <div class="form-grid">
+            {{ field('city','Город',form.city|default('Бишкек',true) if form is defined else 'Бишкек','text',true,'address-level2','Например, Бишкек') }}
+            {{ field('address','Адрес для курьерской доставки',form.address|default('',true) if form is defined else '','text',false,'street-address','Для самовывоза адрес можно не указывать') }}
+          </div>
+          <div class="form-field"><label for="checkout-comment">Комментарий к заказу</label><textarea id="checkout-comment" name="comment" rows="3" maxlength="600" placeholder="Важные детали для оформления">{{ form.comment|default('',true) if form is defined else '' }}</textarea></div>
+        </div>
+      </section>
+      <section class="form-card">
+        <h2>03. Способ оплаты</h2>
+        <div class="form-stack">
+          <label class="radio-option"><input type="radio" name="payment_method" value="cash" checked required><span><strong>Наличными при получении</strong><small>Оплата при вручении заказа.</small></span></label>
+          <label class="radio-option"><input type="radio" name="payment_method" value="demo_online"><span><strong>Онлайн-оплата (демо)</strong><small>Учебная имитация платежа без списания денег и банковских данных.</small></span></label>
+        </div>
+      </section>
+      <p class="muted checkout-disclaimer">Нажимая «Подтвердить заказ», вы отправляете заявку на покупку выбранных товаров.</p>
+      <button type="submit" class="button button--dark button--wide">Подтвердить заказ {{ icon('arrow-right',18) }}</button>
+    </form>
+    <aside class="order-summary" aria-label="Состав и сумма заказа">
+      <h2>Ваш заказ</h2>
+      {% for item in checkout_items %}
+        {% set variant = item.variant|default(none) %}
+        {% set p = item.product|default(variant.product|default(none) if variant else none,true) %}
+        {% set p = p if p else item %}
+        <div class="summary-product">
+          <img class="summary-product__image" src="{{ p.image_url|default('/static/images/products/' ~ p.slug|default(p.id|default('product',true),true) ~ '.webp',true) }}" alt="{{ p.name|default('Аромат') }}" loading="lazy" data-image-fallback>
+          <div class="summary-product__info"><strong>{{ p.name|default('Аромат') }}</strong><span class="muted">{{ item.quantity|default(1,true) }} шт.{% if variant and variant.volume_ml|default(0) %} · {{ variant.volume_ml }} мл{% endif %}</span></div>
+          <span class="summary-product__price">{{ money(item.line_total|default(item.line_total_tiyn|default(item.total_tiyn|default((variant.price_tyiyn|default(0,true)|int) * (item.quantity|default(1,true)|int) if variant else 0,true),true),true)) }}</span>
+        </div>
+      {% endfor %}
+      <div class="summary-rows">
+        <div><span>Товары</span><strong>{{ money(cart_subtotal) }}</strong></div>
+        {% if cart_discount|int > 0 %}<div><span>Скидка</span><strong>− {{ money(cart_discount) }}</strong></div>{% endif %}
+        <div><span data-shipping-label>Доставка курьером</span><strong data-shipping-fee>{{ money(20000) }}</strong></div>
+        <div class="summary-total"><span>К оплате</span><strong data-total-tyiyn="{{ cart_total|int }}" data-total-price>{{ money(cart_total|int + 20000) }}</strong></div>
+      </div>
+      <p class="summary-caption">Доставка курьером — 200 сом, самовывоз — бесплатно. Сумма к оплате зависит от выбранного способа получения.</p>
+      <a class="text-link summary-back" href="/cart">{{ icon('arrow-left',16) }} Изменить корзину</a>
+    </aside>
+  </div>
+  {% else %}
+  {{ empty_state('Не из чего собрать заказ', 'Добавьте хотя бы один аромат в корзину перед оформлением.') }}
+  {% endif %}
+</div>
+{% endblock %}

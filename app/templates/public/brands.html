@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, breadcrumb, empty_state with context %}
+{% block title %}Парфюмерные дома — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Парфюмерные дома'}]) }}
+  <div class="page-heading">
+    <p class="eyebrow">За каждым ароматом — автор</p>
+    <h1 class="display">Парфюмерные дома</h1>
+    <p class="section-lead">Откройте бренды, чьё звучание становится частью вашей истории.</p>
+  </div>
+  {% if brands|default([],true) %}
+  <div class="brand-grid">
+    {% for brand in brands %}
+    <a class="brand-card" href="/brands/{{ brand.slug|default(brand.id,true) }}">
+      <span class="brand-card__number">{{ '%02d'|format(loop.index) }}</span>
+      <div><p class="overline muted">{{ brand.country|default('Парфюмерный дом',true) }}</p><h2>{{ brand.name }}</h2></div>
+      {{ icon('arrow-up-right',24) }}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+    {{ empty_state('Парфюмерные дома скоро появятся', 'А пока познакомьтесь со всей нашей коллекцией.') }}
+  {% endif %}
+</div>
+{% endblock %}

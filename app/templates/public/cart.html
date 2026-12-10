@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, money, breadcrumb, csrf, empty_state, flash_messages with context %}
+{% block title %}Корзина — ÉLIXIR{% endblock %}
+{% block content %}
+{% set cart_items = items if items is defined else (cart.items if cart is defined else []) %}
+{% set cart_subtotal = subtotal if subtotal is defined else (cart.subtotal if cart is defined else 0) %}
+{% set cart_discount = discount if discount is defined else (cart.discount if cart is defined else 0) %}
+{% set cart_total = total if total is defined else (cart.total if cart is defined else 0) %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Корзина'}]) }}
+  <div class="page-heading"><p class="eyebrow">Ваш выбор</p><h1 class="display">Корзина</h1><p class="section-lead">Самое приятное — когда любимые ароматы становятся ближе.</p></div>
+  {{ flash_messages() }}
+  {% if cart_items %}
+  <div class="cart-layout">
+    <section aria-label="Товары в корзине" class="cart-list">
+      {% for item in cart_items %}
+      {% set variant = item.variant|default(none) %}
+      {% set p = item.product|default(variant.product|default(none) if variant else none,true) %}
+      {% set p = p if p else item %}
+      {% set p_id = p.id|default(0,true) %}
+      {% set variant_id = item.variant_id|default(variant.id|default(0,true) if variant else 0,true) %}
+      {% set qty = item.quantity|default(1,true)|int %}
+      {% set line_total = item.line_total|default(item.line_total_tiyn|default(item.total_tiyn|default((variant.price_tyiyn|default(0,true)|int) * qty if variant else 0,true),true),true) %}
+      <article class="cart-item">
+        <a class="cart-item__image" href="/product/{{ p.slug|default(p_id,true) }}">
+          <img src="{{ p.image_url|default('/static/images/products/' ~ p.slug|default(p_id,true) ~ '.webp',true) }}" alt="{{ p.name|default('Аромат') }}" loading="lazy" data-image-fallback>
+        </a>
+        <div>
+          <p class="overline muted">{{ p.brand.name|default(p.brand|default('ÉLIXIR',true),true) }}</p>
+          <h2 class="cart-item__title"><a href="/product/{{ p.slug|default(p_id,true) }}">{{ p.name|default('Аромат') }}</a></h2>
+          <p class="cart-item__meta">{% if variant and variant.volume_ml|default(0) %}{{ variant.volume_ml }} мл{% endif %}{% if p.concentration|default('') %} · {{ p.concentration }}{% endif %}</p>
+          <div class="cart-item__actions">
+            <form class="cart-item__update" method="post" action="/cart/update">
+              {{ csrf() }}<input type="hidden" name="variant_id" value="{{ variant_id }}">
+              <div class="quantity-control" data-quantity-control>
+                <button type="button" data-step="-1" aria-label="Уменьшить количество {{ p.name|default('товара') }}">{{ icon('minus',14) }}</button>
+                <label class="sr-only" for="cart-quantity-{{ loop.index }}">Количество {{ p.name|default('товара') }}</label>
+                <input type="number" id="cart-quantity-{{ loop.index }}" name="quantity" min="1" max="{{ variant.stock|default(99,true) if variant else 99 }}" value="{{ qty }}" inputmode="numeric">
+                <button type="button" data-step="1" aria-label="Увеличить количество {{ p.name|default('товара') }}">{{ icon('plus',14) }}</button>
+              </div>
+              <button class="text-button" type="submit">Обновить</button>
+            </form>
+            <form method="post" action="/cart/remove">{{ csrf() }}<input type="hidden" name="variant_id" value="{{ variant_id }}"><button class="text-button" type="submit">Удалить</button></form>
+          </div>
+        </div>
+        <span class="cart-item__price">{{ money(line_total) }}</span>
+      </article>
+      {% endfor %}
+    </section>
+    <aside class="order-summary" aria-label="Итоги заказа">
+      <h2>Ваш заказ</h2>
+      <div class="summary-rows">
+        <div><span>Товары</span><strong>{{ money(cart_subtotal) }}</strong></div>
+        {% if cart_discount|int > 0 %}<div><span>Скидка</span><strong>− {{ money(cart_discount) }}</strong></div>{% endif %}
+        <div class="summary-total"><span>Итого</span><strong>{{ money(cart_total) }}</strong></div>
+      </div>
+      <form action="/cart/promo" method="post" class="promo-form">
+        {{ csrf() }}
+        <label for="promo-code">Промокод</label>
+        <div class="promo-form__row"><input id="promo-code" type="text" name="code" maxlength="60" value="{{ promo.code|default(promo|default('',true),true) if promo is defined else '' }}" placeholder="Введите код"><button type="submit">Применить</button></div>
+      </form>
+      <a href="/checkout" class="button button--dark button--wide">Оформить заказ {{ icon('arrow-right',18) }}</a>
+      <p class="summary-caption">Окончательная стоимость и способ получения подтверждаются при оформлении.</p>
+    </aside>
+  </div>
+  {% else %}
+  {{ empty_state('Корзина пока пуста', 'Откройте коллекцию — ваш новый любимый аромат уже ждёт знакомства.') }}
+  {% endif %}
+</div>
+{% endblock %}

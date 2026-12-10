@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, money, breadcrumb, csrf, flash_messages with context %}
+{% block title %}Заказ № {{ order.order_number|default(order.id,true) }} — ÉLIXIR{% endblock %}
+{% block content %}
+{% set order_items = items if items is defined else order.items|default([],true) %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Личный кабинет','href':'/profile'},{'title':'Мои заказы','href':'/orders'},{'title':'Заказ № ' ~ (order.order_number|default(order.id,true)|string)}]) }}
+  <div class="page-heading"><p class="eyebrow">История покупки</p><h1 class="display">Заказ № {{ order.order_number|default(order.id,true) }}</h1><p class="section-lead">Статус: {{ order.status|status_ru }}{% if order.created_at|default(none) %} · {{ order.created_at.strftime('%d.%m.%Y') if order.created_at.strftime is defined else order.created_at }}{% endif %}</p></div>
+  {{ flash_messages() }}
+  <div class="order-detail">
+    <section class="section order-detail__section order-detail__section--first">
+      <div class="order-detail__head"><h2>Состав заказа</h2><span class="overline">Суммы на момент покупки</span></div>
+      <div class="cart-list">
+      {% for item in order_items %}
+        {% set p = item.product|default(none) %}
+        {% set variant = item.variant|default(none) %}
+        {% set name = item.product_name|default(item.name_snapshot|default(p.name|default('Парфюмерная композиция') if p else 'Парфюмерная композиция',true),true) %}
+        {% set qty = item.quantity|default(1,true) %}
+        <article class="cart-item">
+          <div class="cart-item__image">{% if p and p.image_url %}<img src="{{ p.image_url }}" alt="{{ name }}" loading="lazy" data-image-fallback>{% else %}<span class="overline" aria-label="Изображение отсутствует">ÉLIXIR</span>{% endif %}</div>
+          <div><p class="overline muted">{{ item.brand_name|default('ÉLIXIR',true) }}</p><h3 class="cart-item__title">{{ name }}</h3><p class="cart-item__meta">{% if item.volume_ml|default(0) %}{{ item.volume_ml }} мл · {% endif %}{{ qty }} шт.</p><p class="cart-item__unit-price">Цена за единицу: {{ money(item.unit_price_tyiyn|default(0,true)) }}</p></div>
+          <strong class="cart-item__price">{{ money(item.line_total_tyiyn|default(0,true)) }}</strong>
+        </article>
+      {% endfor %}
+      </div>
+      <div class="order-detail__total"><span>Итого</span><strong>{{ money(order.total_tyiyn|default(0,true)) }}</strong></div>
+    </section>
+    <section class="section order-detail__section">
+      <div class="order-detail__head"><h2>Получение заказа</h2></div>
+      <dl class="product-details-list">
+        <div><dt>Получатель</dt><dd>{{ order.recipient_name|default(order.full_name|default('Не указан',true),true) }}</dd></div>
+        {% if order.contact_phone|default('') %}<div><dt>Контакт</dt><dd>{{ order.contact_phone }}</dd></div>{% endif %}
+        {% if order.delivery_city|default('') or order.delivery_address|default('') %}<div><dt>Адрес</dt><dd>{{ order.delivery_city|default('') }} · {{ order.delivery_address|default('') }}</dd></div>{% endif %}
+        <div><dt>Способ получения</dt><dd>{{ order.delivery_method|status_ru }}</dd></div>
+        <div><dt>Оплата</dt><dd>{{ order.payment_method|status_ru }}</dd></div>
+      </dl>
+    </section>
+    {% if history|default([],true) %}
+    <section class="section order-detail__section">
+      <div class="order-detail__head"><h2>История статусов</h2></div>
+      <ol class="timeline">{% for entry in history %}<li><strong>{{ entry.status_label|default(entry.new_status|default('Обновлён',true),true) }}</strong>{% if entry.created_at|default('') %}<p class="muted">{{ entry.created_at.strftime('%d.%m.%Y %H:%M') if entry.created_at.strftime is defined else entry.created_at }}</p>{% endif %}</li>{% endfor %}</ol>
+    </section>
+    {% endif %}
+    {% if order.status|default('') in ['pending', 'confirmed'] %}
+    <form action="/orders/{{ order.id }}/cancel" method="post" class="order-detail__action">{{ csrf() }}<button type="submit" class="button button--outline">Отменить заказ</button></form>
+    {% endif %}
+    {% if order.payment_method|default('') == 'demo_online' and order.payment_status|default('') == 'demo_pending' and order.status|default('') != 'cancelled' %}
+    <form class="order-detail__action" action="/orders/{{ order.id }}/demo-pay" method="post">{{ csrf() }}<p class="muted">Демонстрационная оплата без списания средств и ввода банковских реквизитов.</p><button type="submit" class="button button--dark">Подтвердить демо-оплату {{ icon('arrow-right',16) }}</button></form>
+    {% endif %}
+    <a class="text-link" href="/orders">{{ icon('arrow-left',17) }} Вернуться к заказам</a>
+  </div>
+</div>
+{% endblock %}

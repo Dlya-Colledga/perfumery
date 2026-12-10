@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, csrf, breadcrumb, flash_messages with context %}
+{% block title %}Подбор аромата — ÉLIXIR{% endblock %}
+{% block meta_description %}Поможем выбрать парфюм под ваш характер, настроение и бюджет. Подборщик ароматов ÉLIXIR.{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Подбор аромата'}]) }}
+  {{ flash_messages() }}
+  <div class="finder-hero">
+    <div><p class="eyebrow">Парфюмерный гид ÉLIXIR</p><h1>Какой аромат — <em>ваш?</em></h1><p>У каждого свой характер. Расскажите, какое настроение и впечатление вам близки, и мы предложим подходящие композиции.</p></div>
+    <div class="finder-index" aria-hidden="true">É.</div>
+  </div>
+  <form class="finder-form" action="/finder" method="post">
+    {{ csrf() }}
+    <fieldset class="finder-question">
+      <legend>01. Для кого выбираете аромат?</legend>
+      <div class="finder-choice-grid">
+        <label class="finder-choice"><input type="radio" name="category" value="women" required><span>Для неё</span></label>
+        <label class="finder-choice"><input type="radio" name="category" value="men"><span>Для него</span></label>
+        <label class="finder-choice"><input type="radio" name="category" value="unisex"><span>Унисекс</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="finder-question">
+      <legend>02. Какие ноты вам ближе?</legend>
+      <div class="finder-choice-grid">
+        {% for family in families|default([],true) %}
+        <label class="finder-choice"><input type="radio" name="family" value="{{ family.slug }}" required><span>{{ family.name }}</span></label>
+        {% endfor %}
+      </div>
+      {% if not families|default([],true) %}<p class="form-field__hint">Подбор по семейству временно недоступен — перейдите к следующему вопросу.</p>{% endif %}
+    </fieldset>
+    <fieldset class="finder-question">
+      <legend>03. Какое настроение ближе?</legend>
+      <div class="finder-choice-grid">
+        <label class="finder-choice"><input type="radio" name="occasion" value="daily" required><span>На каждый день</span></label>
+        <label class="finder-choice"><input type="radio" name="occasion" value="evening"><span>Для вечера</span></label>
+        <label class="finder-choice"><input type="radio" name="occasion" value="celebration"><span>Особый случай</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="finder-question">
+      <legend>04. В какое время года?</legend>
+      <div class="finder-choice-grid">
+        <label class="finder-choice"><input type="radio" name="season" value="all" required><span>Круглый год</span></label>
+        <label class="finder-choice"><input type="radio" name="season" value="summer"><span>Лето</span></label>
+        <label class="finder-choice"><input type="radio" name="season" value="winter"><span>Зима</span></label>
+        <label class="finder-choice"><input type="radio" name="season" value="spring"><span>Весна</span></label>
+        <label class="finder-choice"><input type="radio" name="season" value="autumn"><span>Осень</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="finder-question">
+      <legend>05. Насколько выразительным должен быть аромат?</legend>
+      <div class="finder-choice-grid">
+        <label class="finder-choice"><input type="radio" name="intensity" value="1" required><span>Лёгкий</span></label>
+        <label class="finder-choice"><input type="radio" name="intensity" value="3"><span>Умеренный</span></label>
+        <label class="finder-choice"><input type="radio" name="intensity" value="5"><span>Насыщенный</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="finder-question">
+      <legend>06. Какой бюджет комфортен?</legend>
+      <div class="finder-choice-grid">
+        <label class="finder-choice"><input type="radio" name="budget" value="3000" required><span>До 3 000 сом</span></label>
+        <label class="finder-choice"><input type="radio" name="budget" value="7000"><span>До 7 000 сом</span></label>
+        <label class="finder-choice"><input type="radio" name="budget" value="999999999"><span>Без ограничения</span></label>
+      </div>
+    </fieldset>
+    <div class="finder-form__submit"><button class="button button--dark" type="submit">Показать подходящие ароматы {{ icon('arrow-right',18) }}</button></div>
+  </form>
+</div>
+{% endblock %}

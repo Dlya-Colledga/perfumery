@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, breadcrumb, product_card, empty_state with context %}
+{% block title %}{{ brand.name|default('Парфюмерный дом') }} — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Парфюмерные дома','href':'/brands'},{'title':brand.name|default('Коллекция')}]) }}
+  <div class="page-heading">
+    <p class="eyebrow">Парфюмерный дом{% if brand.country|default('') %} · {{ brand.country }}{% endif %}</p>
+    <h1 class="display">{{ brand.name|default('Коллекция ароматов') }}</h1>
+    {% if brand.description|default('') %}<p class="section-lead">{{ brand.description }}</p>{% endif %}
+  </div>
+  {% if products|default([],true) %}
+  <section class="section product-list-section">
+    <div class="section-head"><div class="section-head__copy"><p class="eyebrow">Ароматы бренда</p><h2 class="section-title">Исследуйте коллекцию</h2></div><a class="text-link" href="/catalog">Весь каталог {{ icon('arrow-up-right',17) }}</a></div>
+    <div class="product-grid">{% for p in products %}{{ product_card(p,loop.index0,csrf_token|default('')) }}{% endfor %}</div>
+  </section>
+  {% else %}
+    {{ empty_state('В этой коллекции пока нет ароматов', 'В каталоге ÉLIXIR есть другие композиции на любой вкус.') }}
+  {% endif %}
+</div>
+{% endblock %}

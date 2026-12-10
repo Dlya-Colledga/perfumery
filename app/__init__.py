@@ -1,0 +1,1 @@
+"""ÉLIXIR shop application."""

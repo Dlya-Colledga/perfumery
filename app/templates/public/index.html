@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import product_card, icon with context %}
+{% block title %}ÉLIXIR — искусство вашего аромата{% endblock %}
+{% block meta_description %}Парфюмерный магазин ÉLIXIR. Откройте коллекцию ароматов, новинки и подбор по характеру.{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div class="hero__copy" data-enter>
+      <span class="eyebrow">Парфюмерная галерея · Кыргызстан</span>
+      <h1 id="hero-title">Ваш аромат. <em>Ваша история.</em></h1>
+      <p>Тонкие детали, незабываемые впечатления. Откройте аромат, который звучит именно как вы.</p>
+      <div class="hero__actions">
+        <a href="/catalog" class="button button--dark">Смотреть коллекцию {{ icon('arrow-up-right', 18) }}</a>
+        <a href="/finder" class="button button--outline">Подобрать аромат</a>
+      </div>
+      <span class="hero__number" aria-hidden="true">01 / ÉLIXIR</span>
+    </div>
+    <div class="hero__visual">
+      <img src="/static/images/hero-editorial.webp" alt="Парфюмерная композиция ÉLIXIR в мягком дневном свете" fetchpriority="high" decoding="async" data-image-fallback>
+      <span class="hero__stamp" aria-hidden="true">La beauté du parfum</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="page-width">
+    <div class="home-intro">
+      <div><p class="eyebrow">01 — Философия</p><h2 class="section-title">Искусство оставлять впечатление.</h2></div>
+      <p>Аромат может сказать больше, чем слова. Мы собрали коллекцию для самых разных характеров: от прозрачных, воздушных композиций до глубоких и чувственных аккордов.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="featured">
+  <div class="page-width">
+    <div class="section-head">
+      <div class="section-head__copy"><p class="eyebrow">Кураторская подборка</p><h2 class="section-title">Особенные ароматы</h2></div>
+      <a class="text-link" href="/catalog">Вся коллекция {{ icon('arrow-up-right', 18) }}</a>
+    </div>
+    {% if featured|default([], true) %}
+      <div class="product-grid">
+        {% for p in featured[:4] %}{{ product_card(p, loop.index0, csrf_token|default('')) }}{% endfor %}
+      </div>
+    {% else %}
+      <p class="section-lead">Коллекция готовится к публикации. Пока можно открыть каталог и найти любимые ноты.</p>
+      <a class="text-link" href="/catalog">Открыть каталог {{ icon('arrow-up-right', 18) }}</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="editorial-split" aria-labelledby="finder-title">
+  <div class="editorial-split__visual"><img src="/static/images/ritual.webp" alt="Флакон парфюма в деталях повседневного ритуала" loading="lazy" decoding="async" data-image-fallback></div>
+  <div class="editorial-split__copy">
+    <p class="eyebrow">Ваш характер в нотах</p>
+    <h2 class="section-title" id="finder-title">Аромат начинается с ощущения.</h2>
+    <p>Не знаете, с чего начать? Ответьте на несколько вопросов о своём настроении, любимом звучании и планируемом бюджете.</p>
+    <a class="button button--dark" href="/finder">Найти свой аромат {{ icon('arrow-up-right', 18) }}</a>
+  </div>
+</section>
+
+{% if new_arrivals|default([], true) %}
+<section class="section">
+  <div class="page-width">
+    <div class="section-head">
+      <div class="section-head__copy"><p class="eyebrow">Только что в коллекции</p><h2 class="section-title">Новые впечатления</h2></div>
+      <a class="text-link" href="/catalog?sort=new">Смотреть новинки {{ icon('arrow-up-right', 18) }}</a>
+    </div>
+    <div class="product-grid">
+      {% for p in new_arrivals[:4] %}{{ product_card(p, loop.index0, csrf_token|default('')) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="statement">
+  <div class="page-width">
+    <span class="eyebrow">Манифест ÉLIXIR</span>
+    <p>У каждого человека есть история. <em>У каждой истории — свой аромат.</em></p>
+    <a href="/catalog" class="button button--light">Открыть коллекцию {{ icon('arrow-up-right', 18) }}</a>
+  </div>
+</section>
+
+<section class="editorial-split" aria-labelledby="gift-title">
+  <div class="editorial-split__visual"><img src="/static/images/gift-editorial.webp" alt="Парфюмерные флаконы, выбранные для особенного случая" loading="lazy" decoding="async" data-image-fallback></div>
+  <div class="editorial-split__copy">
+    <p class="eyebrow">Для неё. Для него. Для себя.</p>
+    <h2 class="section-title" id="gift-title">Ароматы для любого настроения.</h2>
+    <p>Выбирайте композицию по любимым нотам или по тому, какое впечатление хотите оставить.</p>
+    <a class="text-link" href="/catalog">Исследовать ароматы {{ icon('arrow-up-right', 18) }}</a>
+  </div>
+</section>
+{% endblock %}

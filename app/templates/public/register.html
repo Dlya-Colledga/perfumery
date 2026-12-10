@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, csrf, field, flash_messages with context %}
+{% block title %}Создать аккаунт — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel">
+    <div class="auth-panel__inner">
+      <p class="eyebrow">Добро пожаловать</p>
+      <h1>Знакомство с ÉLIXIR</h1>
+      <p class="auth-panel__lead">Создайте личный кабинет. Любимые ароматы, корзина и история заказов будут всегда рядом.</p>
+      {{ flash_messages() }}
+      <form class="form-stack" action="/auth/register" method="post">
+        {{ csrf() }}
+        {{ field('full_name','Ваше имя',form.full_name|default('',true) if form is defined else '','text',true,'name','Как к вам обращаться') }}
+        {{ field('email','Электронная почта',form.email|default('',true) if form is defined else '','email',true,'email','name@example.com') }}
+        {{ field('password','Пароль','','password',true,'new-password','Не менее 10 символов') }}
+        {{ field('password_confirm','Повторите пароль','','password',true,'new-password') }}
+        <button class="button button--dark button--wide" type="submit">Создать аккаунт {{ icon('arrow-right',18) }}</button>
+      </form>
+      <p class="auth-panel__switch">Уже есть аккаунт? <a href="/auth/login">Войти</a></p>
+    </div>
+  </section>
+  <aside class="auth-art" aria-label="Парфюмерная коллекция ÉLIXIR">
+    <img src="/static/images/hero-editorial.webp" alt="Коллекция парфюмерии ÉLIXIR" loading="lazy" data-image-fallback>
+    <p class="auth-art__quote">У каждого человека есть своя история.</p>
+  </aside>
+</div>
+{% endblock %}

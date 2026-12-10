@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, money, breadcrumb, csrf, field, flash_messages with context %}
+{% block title %}Личный кабинет — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Личный кабинет'}]) }}
+  <div class="page-heading"><p class="eyebrow">Ваше пространство</p><h1 class="display">Личный кабинет</h1><p class="section-lead">Заказы, любимые композиции и ваши данные — в одном месте.</p></div>
+  {{ flash_messages() }}
+  <div class="profile-grid">
+    <aside class="profile-sidebar">
+      <nav class="profile-links" aria-label="Разделы личного кабинета">
+        <a href="#personal-details">Мои данные {{ icon('arrow-up-right',16) }}</a>
+        <a href="#recent-orders">Заказы {{ icon('arrow-up-right',16) }}</a>
+        <a href="/favorites">Избранное {{ icon('arrow-up-right',16) }}</a>
+        <a href="#change-password">Сменить пароль {{ icon('arrow-up-right',16) }}</a>
+        <form action="/auth/logout" method="post">{{ csrf() }}<button type="submit">Выйти из аккаунта {{ icon('arrow-up-right',16) }}</button></form>
+      </nav>
+    </aside>
+    <div class="profile-panel">
+      <section class="form-card" id="personal-details">
+        <h2>Личные данные</h2>
+        <form class="form-stack" action="/profile" method="post">
+          {{ csrf() }}
+          <div class="form-grid">
+            {{ field('full_name','Ваше имя',((user.first_name|default('',true)) ~ ' ' ~ (user.last_name|default('',true)))|trim if user is defined and user else '','text',true,'name') }}
+            {{ field('phone','Телефон',user.phone|default('',true) if user is defined and user else '','tel',false,'tel','+996 …') }}
+            <div class="form-field form-grid__full"><label for="profile-email">Электронная почта</label><input id="profile-email" type="email" value="{{ user.email|default('',true) if user is defined and user else '' }}" readonly aria-describedby="email-hint"><p class="form-field__hint" id="email-hint">Адрес используется для входа в аккаунт.</p></div>
+          </div>
+          <div><button class="button button--dark" type="submit">Сохранить изменения {{ icon('arrow-right',16) }}</button></div>
+        </form>
+      </section>
+      <section id="recent-orders">
+        <div class="section-head"><div class="section-head__copy"><p class="eyebrow">История покупок</p><h2 class="section-title">Мои заказы</h2></div><a class="text-link" href="/orders">Все заказы {{ icon('arrow-up-right',16) }}</a></div>
+        {% if orders|default([],true) %}
+        <div class="order-list">
+          {% for order in orders[:4] %}
+          <article class="order-card">
+            <div>
+              <h3 class="order-card__title">Заказ № {{ order.order_number|default(order.id,true) }}</h3>
+              <p class="order-card__date">{{ order.created_at.strftime('%d.%m.%Y') if order.created_at|default(none) and order.created_at.strftime is defined else order.created_at|default('') }}</p>
+              <p class="order-card__status">{{ order.status|status_ru }}</p>
+            </div>
+            <div class="order-card__right"><strong>{{ money(order.total_tiyn|default(order.total|default(0,true),true)) }}</strong><p><a href="/orders/{{ order.id }}">Подробнее о заказе</a></p></div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="section-lead">Вы ещё ничего не заказывали. Самое время познакомиться с нашей коллекцией.</p><p class="profile-empty-action"><a href="/catalog" class="text-link">Перейти к ароматам {{ icon('arrow-up-right',16) }}</a></p>
+        {% endif %}
+      </section>
+      <section class="form-card" id="change-password">
+        <h2>Смена пароля</h2>
+        <form class="form-stack" method="post" action="/profile/password">
+          {{ csrf() }}
+          {{ field('current_password','Текущий пароль','','password',true,'current-password') }}
+          {{ field('new_password','Новый пароль','','password',true,'new-password') }}
+          {{ field('new_password_confirm','Повторите новый пароль','','password',true,'new-password') }}
+          <div><button class="button button--dark" type="submit">Изменить пароль {{ icon('arrow-right',16) }}</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

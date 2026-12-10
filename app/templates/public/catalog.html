@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import product_card, icon, breadcrumb, empty_state with context %}
+{% block title %}Каталог парфюмерии — ÉLIXIR{% endblock %}
+{% block meta_description %}Коллекция парфюмерии ÉLIXIR: фильтры по бренду, семейству ароматов, назначению и цене.{% endblock %}
+{% block content %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Каталог'}]) }}
+  <div class="page-heading">
+    <p class="eyebrow">Парфюмерная галерея</p>
+    <h1 class="display">Коллекция ароматов</h1>
+    <p class="section-lead">Найдите звучание, которое подходит вашему настроению.</p>
+  </div>
+  <div class="catalog-tools">
+    <span class="catalog-count" id="catalog-count">{% if total is defined %}Найдено: {{ total }}{% else %}Ароматы в коллекции{% endif %}</span>
+    <form class="catalog-sort" method="get" action="/catalog" data-sort-form>
+      {% if request is defined %}{% for key,value in request.query_params.multi_items() %}{% if key not in ['sort','page'] %}<input type="hidden" name="{{ key }}" value="{{ value }}" data-filter-param>{% endif %}{% endfor %}{% endif %}
+      <label for="catalog-sort">Сортировать</label>
+      <select id="catalog-sort" name="sort">
+        {% set current_sort = filters.sort|default(request.query_params.get('sort', '') if request is defined else '', true) if filters is defined else (request.query_params.get('sort', '') if request is defined else '') %}
+        <option value="popular" {{ 'selected' if current_sort == 'popular' else '' }}>Популярные</option>
+        <option value="new" {{ 'selected' if current_sort == 'new' else '' }}>Новинки</option>
+        <option value="price_asc" {{ 'selected' if current_sort == 'price_asc' else '' }}>Сначала дешевле</option>
+        <option value="price_desc" {{ 'selected' if current_sort == 'price_desc' else '' }}>Сначала дороже</option>
+      </select>
+      <button class="sr-only" type="submit">Применить сортировку</button>
+    </form>
+  </div>
+  <div class="catalog-layout">
+    <details class="catalog-sidebar" open>
+      <summary class="filter-mobile-trigger">{{ icon('filter', 18) }} Фильтры <span>Показать / скрыть {{ icon('chevron-down', 16) }}</span></summary>
+      <form class="filter-panel" method="get" action="/catalog" hx-get="/catalog" hx-target="#catalog-results" hx-select="#catalog-results" hx-swap="outerHTML" hx-push-url="true">
+        <div class="filter-panel__head"><strong class="overline">Уточнить выбор</strong><a href="/catalog" class="muted filter-reset">Сбросить</a></div>
+        <div class="filter-group">
+          <h3>Поиск</h3>
+          <label class="sr-only" for="filter-query">Название или нота</label>
+          <input class="form-input" type="search" name="q" id="filter-query" value="{{ filters.q|default(request.query_params.get('q','') if request is defined else '',true) if filters is defined else '' }}" placeholder="Название или нота">
+        </div>
+        <div class="filter-group">
+          <h3>Для кого</h3>
+          {% set gender_value = filters.gender|default(request.query_params.get('gender','') if request is defined else '',true) if filters is defined else '' %}
+          <div class="filter-options">
+            <label class="filter-check"><input type="radio" name="gender" value="" {{ 'checked' if not gender_value else '' }}> Для всех</label>
+            <label class="filter-check"><input type="radio" name="gender" value="female" {{ 'checked' if gender_value == 'female' else '' }}> Для неё</label>
+            <label class="filter-check"><input type="radio" name="gender" value="male" {{ 'checked' if gender_value == 'male' else '' }}> Для него</label>
+            <label class="filter-check"><input type="radio" name="gender" value="unisex" {{ 'checked' if gender_value == 'unisex' else '' }}> Унисекс</label>
+          </div>
+        </div>
+        {% if brands|default([],true) %}
+        <div class="filter-group">
+          <h3>Бренд</h3>
+          {% set current_brand = filters.brand|default('',true) if filters is defined else (request.query_params.get('brand','') if request is defined else '') %}
+          <div class="form-field"><label class="sr-only" for="filter-brand">Бренд</label><select name="brand" id="filter-brand"><option value="">Любой бренд</option>
+            {% for brand in brands %}{% set brand_value=brand.slug|default(brand.id|default(brand.name|default(brand,true),true),true) %}<option value="{{ brand_value }}" {{ 'selected' if current_brand|string == brand_value|string else '' }}>{{ brand.name|default(brand,true) }}</option>{% endfor %}
+          </select></div>
+        </div>
+        {% endif %}
+        {% if families|default([],true) %}
+        <div class="filter-group">
+          <h3>Семейство</h3>
+          {% set current_family = filters.family|default('',true) if filters is defined else (request.query_params.get('family','') if request is defined else '') %}
+          <div class="form-field"><label class="sr-only" for="filter-family">Семейство аромата</label><select name="family" id="filter-family"><option value="">Любое семейство</option>
+            {% for family in families %}{% set family_value=family.slug|default(family.name|default(family,true),true) %}<option value="{{ family_value }}" {{ 'selected' if current_family|string == family_value|string else '' }}>{{ family.name|default(family,true) }}</option>{% endfor %}
+          </select></div>
+        </div>
+        {% endif %}
+        <div class="filter-group">
+          <h3>Цена, сом</h3>
+          <div class="filter-range">
+            <div><label for="min_price">От</label><input type="number" min="0" step="1" id="min_price" name="min_price" placeholder="0" value="{{ filters.min_price|default('',true) if filters is defined else (request.query_params.get('min_price','') if request is defined else '') }}"></div>
+            <div><label for="max_price">До</label><input type="number" min="0" step="1" id="max_price" name="max_price" placeholder="Любая" value="{{ filters.max_price|default('',true) if filters is defined else (request.query_params.get('max_price','') if request is defined else '') }}"></div>
+          </div>
+        </div>
+        <button class="button button--dark" type="submit">Показать ароматы {{ icon('arrow-right', 17) }}</button>
+      </form>
+    </details>
+    {% include 'public/_catalog_results.html' %}
+  </div>
+</div>
+{% endblock %}

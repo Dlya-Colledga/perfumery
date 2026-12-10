@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, csrf, field, flash_messages with context %}
+{% block title %}Войти — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel">
+    <div class="auth-panel__inner">
+      <p class="eyebrow">С возвращением</p>
+      <h1>Ваш мир ароматов</h1>
+      <p class="auth-panel__lead">Войдите в личный кабинет, чтобы видеть заказы, сохранять любимые ароматы и оформлять покупки.</p>
+      {{ flash_messages() }}
+      <form class="form-stack" action="/auth/login" method="post">
+        {{ csrf() }}
+        {{ field('email','Электронная почта', email|default('',true),'email',true,'email','name@example.com') }}
+        {{ field('password','Пароль','','password',true,'current-password') }}
+        {% if next|default('') %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="button button--dark button--wide" type="submit">Войти {{ icon('arrow-right',18) }}</button>
+      </form>
+      <p class="auth-panel__switch">Ещё нет аккаунта? <a href="/auth/register">Создать аккаунт</a></p>
+    </div>
+  </section>
+  <aside class="auth-art" aria-label="Парфюмерная коллекция ÉLIXIR">
+    <img src="/static/images/ritual.webp" alt="Парфюмерная композиция ÉLIXIR" loading="lazy" data-image-fallback>
+    <p class="auth-art__quote">Каждая встреча начинается с впечатления.</p>
+  </aside>
+</div>
+{% endblock %}

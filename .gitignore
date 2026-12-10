@@ -1,0 +1,68 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and uv
+.venv/
+.agents/skills/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Local DB, sessions, SQLite WAL/journal and temporary copies
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Local QA and test artifacts
+.qa-worker*/
+playwright-report/
+test-results/
+artifacts/
+screenshots/
+*.log
+tmp/
+.tmp/
+*.tmp
+
+# Editor, OS and local system state
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Repository contains code and image attribution, but no photographs.
+# Keep favicon.svg and text attribution/manifest; omit raster product,
+# editorial, category, source, and screenshot files.
+/app/static/images/**/*.webp
+/app/static/images/**/*.jpg
+/app/static/images/**/*.jpeg
+/app/static/images/**/*.png
+/app/static/images/**/*.gif
+/app/static/images/**/*.avif
+/docs/screenshots/

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import money, icon, product_card, csrf, breadcrumb, flash_messages with context %}
+{% block title %}{{ product.name|default('Аромат') }} — ÉLIXIR{% endblock %}
+{% block meta_description %}{{ product.description|default('Подробности об аромате и заказ парфюмерии в ÉLIXIR.')|truncate(155) }}{% endblock %}
+{% block content %}
+{% set p_id = product.id|default(0,true) %}
+{% set p_slug = product.slug|default(p_id,true) %}
+{% set p_name = product.name|default('Аромат',true) %}
+{% set p_price = product.price_tiyn|default(product.price|default(0,true),true) %}
+{% set p_image = product.image_url|default(product.image|default('/static/images/products/' ~ p_slug ~ '.webp',true),true) %}
+{% set p_brand = product.brand.name|default(product.brand|default('ÉLIXIR',true),true) %}
+{% set available = product.in_stock|default(true) %}
+{% set variants = product.variants|default([],true) %}
+<div class="page-width">
+  {{ breadcrumb([{'title':'Каталог','href':'/catalog'},{'title':p_brand,'href':''},{'title':p_name}]) }}
+  {{ flash_messages() }}
+  <section class="product-layout">
+    <div class="product-gallery">
+      <div class="product-main-image" id="product-main-image"><img id="product-main-photo" src="{{ p_image }}" alt="Флакон {{ p_name }}" decoding="async" fetchpriority="high" data-image-fallback></div>
+      {% if images|default([], true) %}
+      <nav class="product-thumbnails" aria-label="Фотографии аромата">
+        <a href="{{ p_image }}" data-gallery-thumb aria-current="true"><img src="{{ p_image }}" alt="{{ p_name }} — основной вид" loading="lazy"></a>
+        {% for image in images %}
+          {% set image_url=image.path|default(image.url|default(image.image_url|default(image,true),true),true) %}
+          {% if image_url != p_image %}
+          <a href="{{ image_url }}" data-gallery-thumb><img src="{{ image_url }}" alt="{{ p_name }} — фото {{ loop.index + 1 }}" loading="lazy"></a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+      {% endif %}
+    </div>
+    <div class="product-info">
+      <p class="eyebrow">{{ p_brand }}</p>
+      <h1>{{ p_name }}</h1>
+      <p class="muted">{% if product.concentration|default('') %}{{ product.concentration }}{% else %}Парфюмерная композиция{% endif %}{% if product.volume_ml|default(0) and not variants %} · {{ product.volume_ml }} мл{% endif %}</p>
+      {% if product.description|default('') %}<p class="product-info__description">{{ product.description }}</p>{% endif %}
+      <p class="product-info__price" data-product-price>{{ money(p_price) }}</p>
+      <p class="product-info__meta" data-product-stock>{% if available %}В наличии · Доступен к заказу{% else %}Временно нет в наличии{% endif %}</p>
+      <form class="product-purchase" method="post" action="/cart/add">
+        {{ csrf() }}
+        {% if variants %}
+          <div class="form-field form-grid__full">
+            <label for="product-variant">Объём / вариант</label>
+            <select name="variant_id" id="product-variant" required>
+              {% for variant in variants %}
+              <option value="{{ variant.id }}" data-price-tyiyn="{{ variant.price_tyiyn|default(p_price,true) }}" data-stock="{{ variant.stock|default(0) }}" {% if variant.stock|default(0)|int < 1 or not variant.is_active|default(true) %}disabled{% endif %}>{{ variant.volume_ml|default(product.volume_ml|default(''),true) }}{% if variant.volume_ml|default(none) %} мл{% endif %}{% if variant.name|default('') %} · {{ variant.name }}{% endif %} — {{ money(variant.price_tyiyn|default(p_price,true)) }}{% if variant.stock|default(0)|int < 1 %} · нет в наличии{% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% else %}
+          <input type="hidden" name="variant_id" value="{{ product.default_variant_id|default(0,true) }}">
+        {% endif %}
+        <div class="quantity-control" data-quantity-control>
+          <button type="button" data-step="-1" aria-label="Уменьшить количество">{{ icon('minus', 15) }}</button>
+          <label for="product-quantity" class="sr-only">Количество</label>
+          <input type="number" name="quantity" id="product-quantity" min="1" max="{{ product.stock_qty|default(product.stock|default(99,true),true) if available else 0 }}" value="1" inputmode="numeric">
+          <button type="button" data-step="1" aria-label="Увеличить количество">{{ icon('plus', 15) }}</button>
+        </div>
+        <button class="button button--dark" type="submit" {% if not available %}disabled{% endif %}>Добавить в корзину {{ icon('bag', 18) }}</button>
+      </form>
+      <div class="product-secondary">
+        <form method="post" action="/favorites/toggle">{{ csrf() }}<input type="hidden" name="product_id" value="{{ p_id }}"><button class="button button--outline" type="submit">{{ icon('heart', 18) }} Сохранить в избранное</button></form>
+      </div>
+      <ul class="product-benefits">
+        <li>{{ icon('check', 18) }} Актуальная цена в сомах</li>
+        <li>{{ icon('check', 18) }} Подтверждение заказа после оформления</li>
+        <li>{{ icon('check', 18) }} Подробности заказа в личном кабинете</li>
+      </ul>
+    </div>
+  </section>
+  {% if product.top_notes|default('') or product.heart_notes|default('') or product.base_notes|default('') or notes|default([]) %}
+  <section class="section">
+    <div class="section-head"><div class="section-head__copy"><p class="eyebrow">Парфюмерная пирамида</p><h2 class="section-title">Как раскрывается аромат</h2></div></div>
+    <dl class="product-details-list">
+      {% if product.top_notes|default('') %}<div><dt>Верхние ноты</dt><dd>{{ product.top_notes }}</dd></div>{% endif %}
+      {% if product.heart_notes|default('') %}<div><dt>Ноты сердца</dt><dd>{{ product.heart_notes }}</dd></div>{% endif %}
+      {% if product.base_notes|default('') %}<div><dt>Базовые ноты</dt><dd>{{ product.base_notes }}</dd></div>{% endif %}
+      {% for phase,label in [('top','Верхние ноты'),('heart','Ноты сердца'),('base','Базовые ноты')] %}
+        {% set phase_notes = notes|default([],true)|selectattr('phase','equalto',phase)|map(attribute='note.name')|list %}
+        {% if phase_notes %}<div><dt>{{ label }}</dt><dd>{{ phase_notes|join(', ') }}</dd></div>{% endif %}
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  <section class="section">
+    <div class="section-head"><div class="section-head__copy"><p class="eyebrow">Впечатления покупателей</p><h2 class="section-title">Отзывы об аромате</h2></div></div>
+    {% if reviews|default([],true) %}
+      <div class="review-list">
+      {% for review in reviews %}
+      <article class="review"><div class="review__head"><div><strong>{{ review.user.first_name|default(review.user_name|default('Покупатель',true),true) }}</strong> <span class="review__stars" aria-label="Оценка {{ review.rating|default(5) }} из 5">{{ '★' * review.rating|default(5)|int }}</span></div><time>{{ review.created_at.strftime('%d.%m.%Y') if review.created_at|default(none) and review.created_at.strftime is defined else review.created_at|default('') }}</time></div><p>{{ review.text|default('') }}</p></article>
+      {% endfor %}
+      </div>
+    {% else %}<p class="section-lead">У этого аромата пока нет отзывов. Вы можете поделиться первым впечатлением.</p>{% endif %}
+    {% if user is defined and user %}
+    <form class="form-card form-stack product-review-form" action="/reviews" method="post">
+      {{ csrf() }}<input type="hidden" name="product_id" value="{{ p_id }}">
+      <h2>Поделитесь впечатлением</h2>
+      <div class="form-field"><label for="rating">Оценка</label><select name="rating" id="rating" required><option value="5">5 — превосходно</option><option value="4">4 — очень хорошо</option><option value="3">3 — хорошо</option><option value="2">2 — средне</option><option value="1">1 — не понравился</option></select></div>
+      <div class="form-field"><label for="review-text">Ваш отзыв</label><textarea name="text" id="review-text" rows="4" minlength="10" maxlength="2000" required placeholder="Что вам особенно запомнилось?"></textarea></div>
+      <button class="button button--dark" type="submit">Отправить отзыв {{ icon('arrow-right',17) }}</button>
+    </form>
+    {% else %}<p class="product-review-login"><a class="text-link" href="/auth/login">Войти, чтобы оставить отзыв {{ icon('arrow-up-right',17) }}</a></p>{% endif %}
+  </section>
+</div>
+{% if related|default([], true) %}
+<section class="section section--sand">
+  <div class="page-width"><div class="section-head"><div class="section-head__copy"><p class="eyebrow">Возможно, вам понравится</p><h2 class="section-title">В том же настроении</h2></div></div>
+    <div class="product-grid">{% for p in related[:4] %}{{ product_card(p, loop.index0, csrf_token|default('')) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

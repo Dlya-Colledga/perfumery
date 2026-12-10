@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon with context %}
+{% block title %}{{ code|default(404) }} — ÉLIXIR{% endblock %}
+{% block content %}
+<section class="error-page page-width">
+  <p class="eyebrow">ÉLIXIR · {{ code|default(404) }}</p>
+  <h1>{{ 'Страница не найдена' if code|default(404)|int == 404 else 'Что-то пошло не так' }}</h1>
+  <p>{{ error|default('Попробуйте повторить действие или вернитесь к коллекции ароматов.',true) }}</p>
+  <a class="button button--dark" href="/catalog">Вернуться к ароматам {{ icon('arrow-right',18) }}</a>
+</section>
+{% endblock %}

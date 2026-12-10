@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">ОБРАБОТКА ПОКУПОК</p><h1>Заказы</h1><p>Статусы проходят проверяемый маршрут от подтверждения до доставки.</p></div></div>
+<form class="admin-filter" method="get"><label for="order-id">Поиск и фильтрация</label><div><input id="order-id" name="q" value="{{ q }}" placeholder="Номер заказа"><select name="status"><option value="">Все статусы</option>{% for state, label in [('pending','Ожидает'),('confirmed','Подтверждён'),('processing','Комплектуется'),('shipped','Передан в доставку'),('delivered','Доставлен'),('cancelled','Отменён')] %}<option value="{{ state }}" {{ 'selected' if state == status else '' }}>{{ label }}</option>{% endfor %}</select><button type="submit">Найти</button></div></form>
+<div class="admin-panel table-scroll"><table class="admin-table"><thead><tr><th>Номер</th><th>Дата</th><th>Покупатель</th><th>Оплата</th><th>Статус</th><th>Итог</th><th></th></tr></thead><tbody>{% for order in orders %}<tr><td>{{ order.order_number or order.id }}</td><td>{{ order.created_at.strftime('%d.%m.%Y') if order.created_at else '' }}</td><td>{{ order.recipient_name }}</td><td>{{ order.payment_status|status_ru }}</td><td><span class="status">{{ order.status|status_ru }}</span></td><td>{{ order.total_tyiyn|som }}</td><td><a href="/admin/orders/{{ order.id }}">Открыть ↗</a></td></tr>{% else %}<tr><td colspan="7">Заказов нет</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% from 'components/ui.html' import product_card, empty_state with context %}
+<div id="catalog-results" class="catalog-results" aria-live="polite" data-results-count="{{ total|default(0) }}">
+  {% if products|default([],true) %}
+    <div class="product-grid">
+      {% for p in products %}{{ product_card(p, loop.index0, csrf_token|default('')) }}{% endfor %}
+    </div>
+  {% else %}
+    {{ empty_state('Пока ничего не найдено', 'Попробуйте изменить фильтры или посмотреть все ароматы.', 'Сбросить фильтры', '/catalog') }}
+  {% endif %}
+  {% if pages|default(1)|int > 1 %}
+  <nav class="pagination" aria-label="Страницы каталога">
+    {% for n in range(1, pages+1) %}
+      {% if n == page|default(1)|int or n == 1 or n == pages or ((n - (page|default(1)|int))|abs <= 2) %}
+        <a href="{{ request.url.include_query_params(page=n) if request is defined else '?page=' ~ n }}" {% if n == page|default(1)|int %}aria-current="page"{% endif %}>{{ n }}</a>
+      {% elif n == 2 or n == pages-1 %}<span aria-hidden="true">…</span>{% endif %}
+    {% endfor %}
+  </nav>
+  {% endif %}
+</div>

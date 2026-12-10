@@ -1,0 +1,4 @@
+ÉLIXIR database schema migrations managed by Alembic.
+
+DATABASE_URL=sqlite:///./elixir.db uv run alembic upgrade head
+DATABASE_URL=sqlite:///./elixir.db uv run alembic downgrade base
