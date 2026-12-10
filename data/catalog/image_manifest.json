@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "brand": "Dior",
+    "product_name": "Fahrenheit EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/dior-fahrenheit-edt.webp",
+    "source_page_url": "https://pngimg.com/image/10287",
+    "source_image_url": "https://pngimg.com/d/perfume_PNG10287.png",
+    "source_name": "PNGimg",
+    "license_or_usage_notes": "PNGimg identifies this image as CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Attribution: PNGimg, image 10287, linked source. Used only in this noncommercial educational demo; no endorsement by Dior. Adaptation: proportional downscale, white canvas and WebP conversion. Commercial reuse requires separate permission.",
+    "sha256": "fe63f9dc9dac23af5e4ae4351d066834c5c326c3b05c41dccefc390412c62af9",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Флакон Dior Fahrenheit EDT",
+    "verified_at": "2026-12-10T16:48:00.256194+00:00",
+    "verification_page_url": "https://www.dior.com/en_us/beauty/products/fahrenheit-eau-de-toilette-Y0066001.html",
+    "verification_notes": "Visually compared with Dior's EDT packshot Y0066001_F006624009_E01_RHC: rounded shoulders, cylindrical black cap, black/red/amber gradient and Fahrenheit/Dior lettering match. This is the EDT bottle, not the shorter Parfum bottle.",
+    "source_sha256": "8d0bb38f19ccebd4cfa7ec5c61d89d2fb88013399ee3976a6df8959ebd5157b6",
+    "processing_notes": "Centered on a white 1200x1500 canvas; proportional downscale only; WebP quality 90. No generative editing, label changes or background removal."
+  }
+]
