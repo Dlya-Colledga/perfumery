@@ -74,12 +74,19 @@ def test_search_and_role_privacy(browser):
 def test_dashboard_browser_shell(tmp_path):
     from playwright.sync_api import sync_playwright
 
-    from tests.test_browser_e2e import ADMIN_PASSWORD, VIEWPORTS, _chromium, _live_server, _login
+    from tests.test_browser_e2e import (
+        ADMIN_PASSWORD,
+        VIEWPORTS,
+        _catalog_products,
+        _chromium,
+        _live_server,
+        _login,
+    )
 
     with sync_playwright() as playwright:
         browser = _chromium(playwright)
         try:
-            with _live_server(tmp_path) as base_url:
+            with _live_server(tmp_path, _catalog_products()) as (base_url, *_):
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
                 page = context.new_page()
                 errors = []
@@ -109,9 +116,9 @@ def test_dashboard_browser_shell(tmp_path):
                 page.locator(".admin-period button").click()
                 page.wait_for_url("**/admin?period=30days*")
                 assert page.locator(".admin-chart-data tbody tr").count() == 30
-                page.locator("#admin-search").fill("elune")
+                page.locator("#admin-search").fill("dior")
                 page.locator(".admin-global-search button").click()
-                page.wait_for_url("**/admin/search?q=elune")
+                page.wait_for_url("**/admin/search?q=dior")
                 assert page.locator("main tbody a").count() > 0
                 assert not errors
                 context.close()

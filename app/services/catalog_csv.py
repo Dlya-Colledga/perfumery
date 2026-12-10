@@ -166,7 +166,16 @@ def _validate(row, mode, brands, categories, families, products, variants, volum
             if key == "status" and value not in {"draft", "published", "archived"}:
                 raise CsvError("Недопустимый status")
             choices = {
-                "concentration": {"EDT", "EDP", "Parfum", "Extrait", "Cologne", "Cologne Intense"},
+                "concentration": {
+                    "EDT",
+                    "EDP",
+                    "EDT Intense",
+                    "EDP Intense",
+                    "Parfum",
+                    "Extrait",
+                    "Cologne",
+                    "Cologne Intense",
+                },
                 "season": {"all", "spring", "summer", "autumn", "winter"},
                 "occasion": {"daily", "office", "evening", "special", "celebration"},
             }

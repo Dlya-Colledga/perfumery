@@ -1,0 +1,145 @@
+{
+  "chanel": {
+    "logo": {
+      "source": "Chanel_logo_interlocking_cs.svg.webp",
+      "sha256": "943523e7f3bd620e2f0c85dc5313c00dff6c6eb1dbe3a15f4381b0f770b0b0a6"
+    },
+    "cover": {
+      "source": "chanel-banner.jpg",
+      "fallback": false,
+      "sha256": "36ea5793780e0aa6577508b46b70c2fd8354d279d7a4aa1745625a9bdbba69a2"
+    }
+  },
+  "dior": {
+    "logo": {
+      "source": "Dior_Logo.svg.webp",
+      "sha256": "1f3f5005e99ab416b68dbbf92102a613caf48a2bd230c55034233b5e4c30085d"
+    },
+    "cover": {
+      "source": "dior-banner.jpg",
+      "fallback": false,
+      "sha256": "fd9b917d8bfec21646073dbab0d7fcf7fe5ba4649751a590edc034a36c9a60fc"
+    }
+  },
+  "yves-saint-laurent": {
+    "logo": {
+      "source": "Yves Saint Laurent logo.png",
+      "sha256": "8e5ea8fce3940cea52fb489d639b55e8d1df8ae88f7fec002a6688490db854d4"
+    },
+    "cover": {
+      "source": "Yves Saint Laurent banner.webp",
+      "fallback": false,
+      "sha256": "703448d731499230fa0b0adb58dbea3419eefe438efcfcef7bb20f367099e62f"
+    }
+  },
+  "giorgio-armani": {
+    "logo": {
+      "source": "Giorgio Armani logo.png",
+      "sha256": "09be2bf119abbe9ce8d15bb802893fcb5ddd0f8085ce6cf084d185b3a98cc48e"
+    },
+    "cover": {
+      "source": "giorgio-armani banner.svg",
+      "fallback": false,
+      "sha256": "5db0d9d051a4b636b27c9b895e1c35487b2f875f5d869127e425d32989a1e03b"
+    }
+  },
+  "tom-ford": {
+    "logo": {
+      "source": "Tom-Ford-logo.png",
+      "sha256": "51059524d7fae1e594d1ef140ea4653b96ecf0097320fee9e298eb5ea316daa1"
+    },
+    "cover": {
+      "source": "Tom-Ford-logo.png",
+      "fallback": true,
+      "sha256": "92c4ce6805b5f491264df326d45ea84558029325d5b38d4588b4794be72a7657"
+    }
+  },
+  "versace": {
+    "logo": {
+      "source": "Versace logo.png",
+      "sha256": "f765024a5c41e1d96872436b5852af871662dd7de01b41cdd430ae9b8130c78f"
+    },
+    "cover": {
+      "source": "Versace banner.jpg",
+      "fallback": false,
+      "sha256": "18c0f22d1100f70b392aa248888eb6a909daaeab8fe3b46d31e38dc4d3fa299e"
+    }
+  },
+  "jean-paul-gaultier": {
+    "logo": {
+      "source": "jean-paul-gaultier-logo.png",
+      "sha256": "b1ed3b5389271f173f4a71f2f65bebf791bd93605c4a943035a8cab01b46acd6"
+    },
+    "cover": {
+      "source": "jean-paul-gaultier-banner.png",
+      "fallback": false,
+      "sha256": "68bedf0a43ef4004e16f20ae0fcfed2068b03c9aeca6c50106b6d72c5edfa236"
+    }
+  },
+  "carolina-herrera": {
+    "logo": {
+      "source": "Carolina Herrera logo.png",
+      "sha256": "3f20bc540b24ba8776e8ce0f2f46b1b4ad6da647b8422fb7c8fa4ae1030b1d66"
+    },
+    "cover": {
+      "source": "t_carolina-herrera-new-york-icon3537.logowik.com.webp",
+      "fallback": false,
+      "sha256": "45589e500489917ebe34eb937ff0d6521391a5bdea3a26448de478fe552f9091"
+    }
+  },
+  "rabanne": {
+    "logo": {
+      "source": "Rabanne.png",
+      "sha256": "6feb335fd10fce3321ea6bb1fe2359192004f54707eb68d680d43d15076b33d7"
+    },
+    "cover": {
+      "source": "Rabanne banner.jpg",
+      "fallback": false,
+      "sha256": "4863b839b4dbe49fb3e480fabcb7dbbb0020203bde5b532e12b743096e8bb4ee"
+    }
+  },
+  "maison-francis-kurkdjian": {
+    "logo": {
+      "source": "Maison_Francis_Kurkdjian.avif",
+      "sha256": "a611c518f649f9147ece5ceae769d21faa164a834226fb73b4540aa25cf5ff3d"
+    },
+    "cover": {
+      "source": "Maison_Francis_Kurkdjian.avif",
+      "fallback": true,
+      "sha256": "1e80a99b3709154e0c4bab781d5bc7c8085b3ae3801580c4f36d6ae16bcd999f"
+    }
+  },
+  "maison-margiela": {
+    "logo": {
+      "source": "Maison_Margiela_logo.svg.webp",
+      "sha256": "1de0ddfd9a8edda890cfa40b704ec2f0868b95ffc756d4c11dbe60966bee0b79"
+    },
+    "cover": {
+      "source": "Maison_Margiela_logo.svg.webp",
+      "fallback": true,
+      "sha256": "9fab4e4bb945c88dad5a89313ab1ec1718d0b1180fd51bafbfb293b7ae1e6151"
+    }
+  },
+  "jo-malone-london": {
+    "logo": {
+      "source": "JoMalone_Logo.jpg",
+      "sha256": "8a82ff982034acdba2daf6a6856fcfeb0c6b4870935ba1329964fc4e636c5e6e"
+    },
+    "cover": {
+      "source": "JoMalone_Logo.jpg",
+      "fallback": true,
+      "sha256": "8f2bdf5a98f2b557c24f392ba4697092a8cf9b40d5a2d0490ec0c012b0c0594f"
+    }
+  },
+  "lattafa": {
+    "logo": {
+      "source": "LOGO-Lattafa.webp",
+      "sha256": "787810aa7bc9d5f794b7b2c45b0142cc65dd785d02d6d4b912139c9020e9bf8a"
+    },
+    "cover": {
+      "source": "LOGO-Lattafa.webp",
+      "fallback": true,
+      "sha256": "107c2bf2815b16378dfe0adf714ca82ca7bb8a488fc4a0d5c88a1336fcac205d"
+    }
+  }
+}

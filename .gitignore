@@ -25,12 +25,13 @@ coverage.xml
 .tox/
 .nox/
 
-# Local DB, sessions, SQLite WAL/journal and temporary copies
-/data/media/
+# SQLite snapshots and catalog images are included for classroom use.
+# Keep backups, journals and local maintenance files private.
 /data/backups/
-/data/tmp/
 /data/.maintenance
 *.db
+!elixir.db
+!elixir-fictional.db
 *.db-*
 *.sqlite
 *.sqlite3
@@ -49,7 +50,7 @@ artifacts/
 screenshots/
 /screenshots/
 *.log
-tmp/
+/tmp/
 .tmp/
 *.tmp
 
@@ -62,13 +63,5 @@ Thumbs.db
 *.swo
 *~
 
-# Repository contains code and image attribution, but no photographs.
-# Keep favicon.svg and text attribution/manifest; omit raster product,
-# editorial, category, source, and screenshot files.
-/app/static/images/**/*.webp
-/app/static/images/**/*.jpg
-/app/static/images/**/*.jpeg
-/app/static/images/**/*.png
-/app/static/images/**/*.gif
-/app/static/images/**/*.avif
+# Catalog photographs and branded assets are included in the educational demo.
 /docs/screenshots/

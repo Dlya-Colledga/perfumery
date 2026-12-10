@@ -1,0 +1,1012 @@
+[
+  {
+    "product_slug": "dior-sauvage-edt",
+    "sku": "ELX-DIOR-SAUVAGE-EDT-60",
+    "volume_ml": 60,
+    "price_tyiyn": 920000,
+    "compare_at_price_tyiyn": null,
+    "stock": 8,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "sku": "ELX-DIOR-SAUVAGE-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1280000,
+    "compare_at_price_tyiyn": null,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "sku": "ELX-DIOR-FAHRENHEIT-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 15,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "sku": "ELX-DIOR-FAHRENHEIT-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1280000,
+    "compare_at_price_tyiyn": null,
+    "stock": 0,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "sku": "ELX-DIOR-JADORE-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1130000,
+    "compare_at_price_tyiyn": null,
+    "stock": 5,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "sku": "ELX-DIOR-JADORE-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1550000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "sku": "ELX-DIOR-MISS-DIOR-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1150000,
+    "compare_at_price_tyiyn": null,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "sku": "ELX-DIOR-MISS-DIOR-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": null,
+    "stock": 14,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "sku": "ELX-CHANEL-BLEU-DE-CHANEL-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1180000,
+    "compare_at_price_tyiyn": null,
+    "stock": 18,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "sku": "ELX-CHANEL-BLEU-DE-CHANEL-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1640000,
+    "compare_at_price_tyiyn": null,
+    "stock": 5,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "sku": "ELX-CHANEL-COCO-MADEMOISELLE-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1350000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "sku": "ELX-CHANEL-COCO-MADEMOISELLE-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 10,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "sku": "ELX-CHANEL-CHANCE-EAU-TENDRE-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1050000,
+    "compare_at_price_tyiyn": null,
+    "stock": 14,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "sku": "ELX-CHANEL-CHANCE-EAU-TENDRE-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1490000,
+    "compare_at_price_tyiyn": null,
+    "stock": 0,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "sku": "ELX-CHANEL-NO5-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1360000,
+    "compare_at_price_tyiyn": null,
+    "stock": 21,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "sku": "ELX-CHANEL-NO5-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1850000,
+    "compare_at_price_tyiyn": null,
+    "stock": 24,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "sku": "ELX-YVES-SAINT-LAURENT-Y-EDP-60",
+    "volume_ml": 60,
+    "price_tyiyn": 910000,
+    "compare_at_price_tyiyn": null,
+    "stock": 10,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "sku": "ELX-YVES-SAINT-LAURENT-Y-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1240000,
+    "compare_at_price_tyiyn": null,
+    "stock": 13,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "sku": "ELX-YVES-SAINT-LAURENT-LA-NUIT-DE-LHOMME-EDT-60",
+    "volume_ml": 60,
+    "price_tyiyn": 840000,
+    "compare_at_price_tyiyn": 990000,
+    "stock": 17,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "sku": "ELX-YVES-SAINT-LAURENT-LA-NUIT-DE-LHOMME-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1140000,
+    "compare_at_price_tyiyn": 1350000,
+    "stock": 20,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "sku": "ELX-YVES-SAINT-LAURENT-LIBRE-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1060000,
+    "compare_at_price_tyiyn": null,
+    "stock": 24,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "sku": "ELX-YVES-SAINT-LAURENT-LIBRE-EDP-90",
+    "volume_ml": 90,
+    "price_tyiyn": 1480000,
+    "compare_at_price_tyiyn": null,
+    "stock": 9,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "sku": "ELX-YVES-SAINT-LAURENT-BLACK-OPIUM-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1030000,
+    "compare_at_price_tyiyn": null,
+    "stock": 13,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "sku": "ELX-YVES-SAINT-LAURENT-BLACK-OPIUM-EDP-90",
+    "volume_ml": 90,
+    "price_tyiyn": 1430000,
+    "compare_at_price_tyiyn": null,
+    "stock": 4,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "sku": "ELX-GIORGIO-ARMANI-ACQUA-DI-GIO-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 790000,
+    "compare_at_price_tyiyn": null,
+    "stock": 20,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "sku": "ELX-GIORGIO-ARMANI-ACQUA-DI-GIO-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1120000,
+    "compare_at_price_tyiyn": null,
+    "stock": 23,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "sku": "ELX-GIORGIO-ARMANI-STRONGER-WITH-YOU-INTENSELY-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 930000,
+    "compare_at_price_tyiyn": null,
+    "stock": 9,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "sku": "ELX-GIORGIO-ARMANI-STRONGER-WITH-YOU-INTENSELY-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1350000,
+    "compare_at_price_tyiyn": null,
+    "stock": 3,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "sku": "ELX-GIORGIO-ARMANI-SI-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 990000,
+    "compare_at_price_tyiyn": null,
+    "stock": 16,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "sku": "ELX-GIORGIO-ARMANI-SI-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1380000,
+    "compare_at_price_tyiyn": null,
+    "stock": 19,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "sku": "ELX-GIORGIO-ARMANI-MY-WAY-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 980000,
+    "compare_at_price_tyiyn": 1160000,
+    "stock": 23,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "sku": "ELX-GIORGIO-ARMANI-MY-WAY-EDP-90",
+    "volume_ml": 90,
+    "price_tyiyn": 1390000,
+    "compare_at_price_tyiyn": 1640000,
+    "stock": 8,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "sku": "ELX-VERSACE-EROS-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 650000,
+    "compare_at_price_tyiyn": null,
+    "stock": 12,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "sku": "ELX-VERSACE-EROS-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 15,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "sku": "ELX-VERSACE-DYLAN-BLUE-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 620000,
+    "compare_at_price_tyiyn": null,
+    "stock": 19,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "sku": "ELX-VERSACE-DYLAN-BLUE-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 860000,
+    "compare_at_price_tyiyn": null,
+    "stock": 22,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "sku": "ELX-VERSACE-BRIGHT-CRYSTAL-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 650000,
+    "compare_at_price_tyiyn": 770000,
+    "stock": 8,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "sku": "ELX-VERSACE-BRIGHT-CRYSTAL-EDT-90",
+    "volume_ml": 90,
+    "price_tyiyn": 880000,
+    "compare_at_price_tyiyn": 1040000,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "sku": "ELX-VERSACE-CRYSTAL-NOIR-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 690000,
+    "compare_at_price_tyiyn": null,
+    "stock": 15,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "sku": "ELX-VERSACE-CRYSTAL-NOIR-EDT-90",
+    "volume_ml": 90,
+    "price_tyiyn": 940000,
+    "compare_at_price_tyiyn": null,
+    "stock": 5,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "sku": "ELX-RABANNE-1-MILLION-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 690000,
+    "compare_at_price_tyiyn": null,
+    "stock": 22,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "sku": "ELX-RABANNE-1-MILLION-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 940000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "sku": "ELX-RABANNE-INVICTUS-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 690000,
+    "compare_at_price_tyiyn": 820000,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "sku": "ELX-RABANNE-INVICTUS-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 930000,
+    "compare_at_price_tyiyn": 1100000,
+    "stock": 14,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "sku": "ELX-RABANNE-LADY-MILLION-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 760000,
+    "compare_at_price_tyiyn": null,
+    "stock": 18,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "sku": "ELX-RABANNE-LADY-MILLION-EDP-80",
+    "volume_ml": 80,
+    "price_tyiyn": 990000,
+    "compare_at_price_tyiyn": null,
+    "stock": 21,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "sku": "ELX-RABANNE-FAME-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 830000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "sku": "ELX-RABANNE-FAME-EDP-80",
+    "volume_ml": 80,
+    "price_tyiyn": 1090000,
+    "compare_at_price_tyiyn": null,
+    "stock": 3,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-LE-MALE-LE-PARFUM-75",
+    "volume_ml": 75,
+    "price_tyiyn": 990000,
+    "compare_at_price_tyiyn": null,
+    "stock": 14,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-LE-MALE-LE-PARFUM-125",
+    "volume_ml": 125,
+    "price_tyiyn": 1390000,
+    "compare_at_price_tyiyn": null,
+    "stock": 17,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-ULTRA-MALE-75",
+    "volume_ml": 75,
+    "price_tyiyn": 930000,
+    "compare_at_price_tyiyn": null,
+    "stock": 21,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-ULTRA-MALE-125",
+    "volume_ml": 125,
+    "price_tyiyn": 1280000,
+    "compare_at_price_tyiyn": null,
+    "stock": 2,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-LA-BELLE-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 880000,
+    "compare_at_price_tyiyn": null,
+    "stock": 10,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-LA-BELLE-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1240000,
+    "compare_at_price_tyiyn": null,
+    "stock": 13,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-SCANDAL-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 880000,
+    "compare_at_price_tyiyn": null,
+    "stock": 17,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "sku": "ELX-JEAN-PAUL-GAULTIER-SCANDAL-EDP-80",
+    "volume_ml": 80,
+    "price_tyiyn": 1170000,
+    "compare_at_price_tyiyn": null,
+    "stock": 20,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "sku": "ELX-CAROLINA-HERRERA-BAD-BOY-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 750000,
+    "compare_at_price_tyiyn": null,
+    "stock": 24,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "sku": "ELX-CAROLINA-HERRERA-BAD-BOY-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1020000,
+    "compare_at_price_tyiyn": null,
+    "stock": 9,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "sku": "ELX-CAROLINA-HERRERA-212-VIP-MEN-EDT-50",
+    "volume_ml": 50,
+    "price_tyiyn": 650000,
+    "compare_at_price_tyiyn": 770000,
+    "stock": 13,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "sku": "ELX-CAROLINA-HERRERA-212-VIP-MEN-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 880000,
+    "compare_at_price_tyiyn": 1040000,
+    "stock": 16,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "sku": "ELX-CAROLINA-HERRERA-GOOD-GIRL-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 950000,
+    "compare_at_price_tyiyn": null,
+    "stock": 20,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "sku": "ELX-CAROLINA-HERRERA-GOOD-GIRL-EDP-80",
+    "volume_ml": 80,
+    "price_tyiyn": 1260000,
+    "compare_at_price_tyiyn": null,
+    "stock": 23,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "sku": "ELX-CAROLINA-HERRERA-VERY-GOOD-GIRL-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 960000,
+    "compare_at_price_tyiyn": null,
+    "stock": 9,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "sku": "ELX-CAROLINA-HERRERA-VERY-GOOD-GIRL-EDP-80",
+    "volume_ml": 80,
+    "price_tyiyn": 1270000,
+    "compare_at_price_tyiyn": null,
+    "stock": 4,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "sku": "ELX-TOM-FORD-OUD-WOOD-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 2690000,
+    "compare_at_price_tyiyn": null,
+    "stock": 16,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "sku": "ELX-TOM-FORD-OUD-WOOD-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 3990000,
+    "compare_at_price_tyiyn": null,
+    "stock": 19,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "sku": "ELX-TOM-FORD-TOBACCO-VANILLE-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 2950000,
+    "compare_at_price_tyiyn": null,
+    "stock": 23,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "sku": "ELX-TOM-FORD-TOBACCO-VANILLE-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 4390000,
+    "compare_at_price_tyiyn": null,
+    "stock": 0,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "sku": "ELX-TOM-FORD-LOST-CHERRY-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 3150000,
+    "compare_at_price_tyiyn": null,
+    "stock": 12,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "sku": "ELX-TOM-FORD-LOST-CHERRY-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 4650000,
+    "compare_at_price_tyiyn": null,
+    "stock": 15,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "sku": "ELX-TOM-FORD-OMBRE-LEATHER-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 1390000,
+    "compare_at_price_tyiyn": null,
+    "stock": 19,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "sku": "ELX-TOM-FORD-OMBRE-LEATHER-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 2050000,
+    "compare_at_price_tyiyn": null,
+    "stock": 22,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "sku": "ELX-MAISON-MARGIELA-BY-THE-FIREPLACE-EDT-30",
+    "volume_ml": 30,
+    "price_tyiyn": 690000,
+    "compare_at_price_tyiyn": null,
+    "stock": 8,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "sku": "ELX-MAISON-MARGIELA-BY-THE-FIREPLACE-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1430000,
+    "compare_at_price_tyiyn": null,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "sku": "ELX-MAISON-MARGIELA-JAZZ-CLUB-EDT-30",
+    "volume_ml": 30,
+    "price_tyiyn": 690000,
+    "compare_at_price_tyiyn": null,
+    "stock": 15,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "sku": "ELX-MAISON-MARGIELA-JAZZ-CLUB-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1430000,
+    "compare_at_price_tyiyn": null,
+    "stock": 18,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "sku": "ELX-MAISON-MARGIELA-LAZY-SUNDAY-MORNING-EDT-30",
+    "volume_ml": 30,
+    "price_tyiyn": 660000,
+    "compare_at_price_tyiyn": null,
+    "stock": 22,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "sku": "ELX-MAISON-MARGIELA-LAZY-SUNDAY-MORNING-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1370000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "sku": "ELX-MAISON-MARGIELA-BEACH-WALK-EDT-30",
+    "volume_ml": 30,
+    "price_tyiyn": 660000,
+    "compare_at_price_tyiyn": 780000,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "sku": "ELX-MAISON-MARGIELA-BEACH-WALK-EDT-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1370000,
+    "compare_at_price_tyiyn": 1620000,
+    "stock": 0,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-WOOD-SAGE-SEA-SALT-COLOGNE-30",
+    "volume_ml": 30,
+    "price_tyiyn": 890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 8,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-WOOD-SAGE-SEA-SALT-COLOGNE-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": null,
+    "stock": 2,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-ENGLISH-PEAR-FREESIA-COLOGNE-30",
+    "volume_ml": 30,
+    "price_tyiyn": 890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 15,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-ENGLISH-PEAR-FREESIA-COLOGNE-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": null,
+    "stock": 18,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-PEONY-BLUSH-SUEDE-COLOGNE-30",
+    "volume_ml": 30,
+    "price_tyiyn": 890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 22,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-PEONY-BLUSH-SUEDE-COLOGNE-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-LIME-BASIL-MANDARIN-COLOGNE-30",
+    "volume_ml": 30,
+    "price_tyiyn": 890000,
+    "compare_at_price_tyiyn": 1050000,
+    "stock": 11,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "sku": "ELX-JO-MALONE-LONDON-LIME-BASIL-MANDARIN-COLOGNE-100",
+    "volume_ml": 100,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": 1880000,
+    "stock": 14,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-BACCARAT-ROUGE-540-EDP-35",
+    "volume_ml": 35,
+    "price_tyiyn": 1890000,
+    "compare_at_price_tyiyn": null,
+    "stock": 18,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-BACCARAT-ROUGE-540-EDP-70",
+    "volume_ml": 70,
+    "price_tyiyn": 2950000,
+    "compare_at_price_tyiyn": null,
+    "stock": 21,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-GRAND-SOIR-EDP-35",
+    "volume_ml": 35,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": null,
+    "stock": 25,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-GRAND-SOIR-EDP-70",
+    "volume_ml": 70,
+    "price_tyiyn": 2490000,
+    "compare_at_price_tyiyn": null,
+    "stock": 2,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-GENTLE-FLUIDITY-GOLD-EDP-35",
+    "volume_ml": 35,
+    "price_tyiyn": 1590000,
+    "compare_at_price_tyiyn": null,
+    "stock": 14,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-GENTLE-FLUIDITY-GOLD-EDP-70",
+    "volume_ml": 70,
+    "price_tyiyn": 2490000,
+    "compare_at_price_tyiyn": null,
+    "stock": 17,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-AQUA-UNIVERSALIS-EDT-35",
+    "volume_ml": 35,
+    "price_tyiyn": 1390000,
+    "compare_at_price_tyiyn": null,
+    "stock": 21,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "sku": "ELX-MAISON-FRANCIS-KURKDJIAN-AQUA-UNIVERSALIS-EDT-70",
+    "volume_ml": 70,
+    "price_tyiyn": 2190000,
+    "compare_at_price_tyiyn": null,
+    "stock": 24,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "sku": "ELX-LATTAFA-ASAD-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 489000,
+    "compare_at_price_tyiyn": 580000,
+    "stock": 13,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "sku": "ELX-LATTAFA-YARA-EDP-50",
+    "volume_ml": 50,
+    "price_tyiyn": 289000,
+    "compare_at_price_tyiyn": 340000,
+    "stock": 17,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "sku": "ELX-LATTAFA-YARA-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 429000,
+    "compare_at_price_tyiyn": 510000,
+    "stock": 20,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "sku": "ELX-LATTAFA-KHAMRAH-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 529000,
+    "compare_at_price_tyiyn": null,
+    "stock": 9,
+    "low_stock_threshold": 5,
+    "is_active": true
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "sku": "ELX-LATTAFA-BADEE-AL-OUD-OUD-FOR-GLORY-EDP-100",
+    "volume_ml": 100,
+    "price_tyiyn": 489000,
+    "compare_at_price_tyiyn": null,
+    "stock": 13,
+    "low_stock_threshold": 5,
+    "is_active": true
+  }
+]

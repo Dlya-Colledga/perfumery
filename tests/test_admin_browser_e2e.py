@@ -17,7 +17,9 @@ from tests.test_browser_e2e import (
     ADMIN_PASSWORD,
     BUYER_PASSWORD,
     VIEWPORTS,
-    _buy_product,
+    _add_product,
+    _catalog_products,
+    _checkout,
     _chromium,
     _live_server,
     _login,
@@ -72,7 +74,13 @@ def test_admin_browser_full_workflow(tmp_path):
     with sync_playwright() as playwright:
         browser = _chromium(playwright)
         try:
-            with _live_server(tmp_path) as base_url:
+            with _live_server(tmp_path, _catalog_products()) as (
+                base_url,
+                _media_url,
+                _thumbnail_url,
+                product_route,
+                purchase_variant,
+            ):
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
                 context.grant_permissions(["clipboard-read", "clipboard-write"])
                 buyer_context = browser.new_context(viewport={"width": 390, "height": 844})
@@ -162,7 +170,8 @@ def test_admin_browser_full_workflow(tmp_path):
                 page.wait_for_url(re.compile(r".*/admin/inventory/\d+\?saved=1$"))
                 assert "Браузерный приёмочный тест поставки" in page.content()
 
-                _buy_product(buyer, base_url, javascript=True)
+                _add_product(buyer, base_url, product_route, purchase_variant)
+                _checkout(buyer, javascript=True)
                 page.goto(base_url + "/admin/orders")
                 page.locator('a[href^="/admin/orders/"]').first.click()
                 assert page.locator('form[action$="/status"] select[name=status]').count() == 1
@@ -215,7 +224,7 @@ def test_admin_all_sections_responsive(tmp_path):
     with sync_playwright() as playwright:
         browser = _chromium(playwright)
         try:
-            with _live_server(tmp_path) as base_url:
+            with _live_server(tmp_path, _catalog_products()) as (base_url, *_):
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
                 page = context.new_page()
                 errors = []

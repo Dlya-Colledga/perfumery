@@ -1,0 +1,2998 @@
+[
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "top",
+    "slug": "pepper",
+    "name": "Перец",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "heart",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "heart",
+    "slug": "sichuan_pepper",
+    "name": "Сычуаньский перец",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "heart",
+    "slug": "geranium",
+    "name": "Герань",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "heart",
+    "slug": "elemi",
+    "name": "Элеми",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "base",
+    "slug": "ambroxan",
+    "name": "Амброксан",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-sauvage-edt",
+    "phase": "base",
+    "slug": "labdanum",
+    "name": "Лабданум",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "top",
+    "slug": "mandarin",
+    "name": "Мандарин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "top",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "top",
+    "slug": "hawthorn",
+    "name": "Боярышник",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "heart",
+    "slug": "violet_leaf",
+    "name": "Лист фиалки",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "heart",
+    "slug": "nutmeg",
+    "name": "Мускатный орех",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "heart",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "base",
+    "slug": "leather",
+    "name": "Кожа",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "top",
+    "slug": "pear",
+    "name": "Груша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "top",
+    "slug": "melon",
+    "name": "Дыня",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "heart",
+    "slug": "ylang_ylang",
+    "name": "Иланг-иланг",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "heart",
+    "slug": "tuberose",
+    "name": "Тубероза",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "top",
+    "slug": "iris",
+    "name": "Ирис",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "top",
+    "slug": "peony",
+    "name": "Пион",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "top",
+    "slug": "lily_of_the_valley",
+    "name": "Ландыш",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "heart",
+    "slug": "peach",
+    "name": "Персик",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "heart",
+    "slug": "apricot",
+    "name": "Абрикос",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "top",
+    "slug": "grapefruit",
+    "name": "Грейпфрут",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "top",
+    "slug": "mint",
+    "name": "Мята",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "top",
+    "slug": "pink_pepper",
+    "name": "Розовый перец",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "heart",
+    "slug": "ginger",
+    "name": "Имбирь",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "heart",
+    "slug": "nutmeg",
+    "name": "Мускатный орех",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "base",
+    "slug": "incense",
+    "name": "Ладан",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "top",
+    "slug": "orange",
+    "name": "Апельсин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "top",
+    "slug": "mandarin",
+    "name": "Мандарин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "heart",
+    "slug": "ylang_ylang",
+    "name": "Иланг-иланг",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "top",
+    "slug": "quince",
+    "name": "Айва",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "top",
+    "slug": "grapefruit",
+    "name": "Грейпфрут",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "heart",
+    "slug": "hyacinth",
+    "name": "Гиацинт",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "base",
+    "slug": "iris",
+    "name": "Ирис",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "top",
+    "slug": "aldehydes",
+    "name": "Альдегиды",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "top",
+    "slug": "neroli",
+    "name": "Нероли",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "top",
+    "slug": "ylang_ylang",
+    "name": "Иланг-иланг",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "heart",
+    "slug": "iris",
+    "name": "Ирис",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "top",
+    "slug": "apple",
+    "name": "Яблоко",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "top",
+    "slug": "ginger",
+    "name": "Имбирь",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "heart",
+    "slug": "sage",
+    "name": "Шалфей",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "heart",
+    "slug": "juniper",
+    "name": "Можжевельник",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "heart",
+    "slug": "geranium",
+    "name": "Герань",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "base",
+    "slug": "amberwood",
+    "name": "Амбровая древесина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "phase": "top",
+    "slug": "cardamom",
+    "name": "Кардамон",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "phase": "heart",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "phase": "heart",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "phase": "heart",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "phase": "base",
+    "slug": "cumin",
+    "name": "Тмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "top",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "top",
+    "slug": "mandarin",
+    "name": "Мандарин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "top",
+    "slug": "blackcurrant",
+    "name": "Чёрная смородина",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "heart",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "heart",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "top",
+    "slug": "pear",
+    "name": "Груша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "top",
+    "slug": "pink_pepper",
+    "name": "Розовый перец",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "top",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "heart",
+    "slug": "coffee",
+    "name": "Кофе",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "heart",
+    "slug": "bitter_almond",
+    "name": "Горький миндаль",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "top",
+    "slug": "lime",
+    "name": "Лайм",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "heart",
+    "slug": "marine",
+    "name": "Морской аккорд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "heart",
+    "slug": "rosemary",
+    "name": "Розмарин",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "top",
+    "slug": "pink_pepper",
+    "name": "Розовый перец",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "top",
+    "slug": "juniper",
+    "name": "Можжевельник",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "top",
+    "slug": "violet",
+    "name": "Фиалка",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "heart",
+    "slug": "toffee",
+    "name": "Ириска",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "heart",
+    "slug": "cinnamon",
+    "name": "Корица",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "heart",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "heart",
+    "slug": "sage",
+    "name": "Шалфей",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "phase": "base",
+    "slug": "suede",
+    "name": "Замша",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "top",
+    "slug": "blackcurrant",
+    "name": "Чёрная смородина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "heart",
+    "slug": "freesia",
+    "name": "Фрезия",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "base",
+    "slug": "ambroxan",
+    "name": "Амброксан",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "phase": "base",
+    "slug": "woods",
+    "name": "Древесные ноты",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "top",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "heart",
+    "slug": "tuberose",
+    "name": "Тубероза",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "base",
+    "slug": "white_musk",
+    "name": "Белый мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "top",
+    "slug": "mint",
+    "name": "Мята",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "top",
+    "slug": "green_apple",
+    "name": "Зелёное яблоко",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "heart",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "heart",
+    "slug": "ambroxan",
+    "name": "Амброксан",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "heart",
+    "slug": "geranium",
+    "name": "Герань",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "phase": "base",
+    "slug": "oakmoss",
+    "name": "Дубовый мох",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "top",
+    "slug": "grapefruit",
+    "name": "Грейпфрут",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "top",
+    "slug": "fig_leaf",
+    "name": "Лист инжира",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "top",
+    "slug": "aquatic_notes",
+    "name": "Водные ноты",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "heart",
+    "slug": "violet_leaf",
+    "name": "Лист фиалки",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "heart",
+    "slug": "black_pepper",
+    "name": "Чёрный перец",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "heart",
+    "slug": "papyrus",
+    "name": "Папирус",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "heart",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "base",
+    "slug": "incense",
+    "name": "Ладан",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "phase": "base",
+    "slug": "saffron",
+    "name": "Шафран",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "top",
+    "slug": "yuzu",
+    "name": "Юдзу",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "top",
+    "slug": "pomegranate",
+    "name": "Гранат",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "top",
+    "slug": "ice",
+    "name": "Ледяной аккорд",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "heart",
+    "slug": "peony",
+    "name": "Пион",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "heart",
+    "slug": "lotus",
+    "name": "Лотос",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "heart",
+    "slug": "magnolia",
+    "name": "Магнолия",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "phase": "base",
+    "slug": "mahogany",
+    "name": "Махагони",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "top",
+    "slug": "ginger",
+    "name": "Имбирь",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "top",
+    "slug": "cardamom",
+    "name": "Кардамон",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "top",
+    "slug": "pepper",
+    "name": "Перец",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "heart",
+    "slug": "gardenia",
+    "name": "Гардения",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "heart",
+    "slug": "peony",
+    "name": "Пион",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "heart",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "heart",
+    "slug": "coconut",
+    "name": "Кокос",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "top",
+    "slug": "blood_mandarin",
+    "name": "Красный мандарин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "top",
+    "slug": "grapefruit",
+    "name": "Грейпфрут",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "top",
+    "slug": "mint",
+    "name": "Мята",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "heart",
+    "slug": "cinnamon",
+    "name": "Корица",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "heart",
+    "slug": "spices",
+    "name": "Пряности",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "base",
+    "slug": "leather",
+    "name": "Кожа",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "base",
+    "slug": "woods",
+    "name": "Древесные ноты",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "top",
+    "slug": "grapefruit",
+    "name": "Грейпфрут",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "top",
+    "slug": "marine",
+    "name": "Морской аккорд",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "top",
+    "slug": "mandarin",
+    "name": "Мандарин",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "heart",
+    "slug": "bay_leaf",
+    "name": "Лавровый лист",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "base",
+    "slug": "ambergris",
+    "name": "Серая амбра",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "base",
+    "slug": "guaiac",
+    "name": "Гваяковое дерево",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "phase": "base",
+    "slug": "oakmoss",
+    "name": "Дубовый мох",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "top",
+    "slug": "raspberry",
+    "name": "Малина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "top",
+    "slug": "neroli",
+    "name": "Нероли",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "heart",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "heart",
+    "slug": "gardenia",
+    "name": "Гардения",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "base",
+    "slug": "honey",
+    "name": "Мёд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "phase": "top",
+    "slug": "mango",
+    "name": "Манго",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "phase": "heart",
+    "slug": "incense",
+    "name": "Ладан",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "phase": "top",
+    "slug": "cardamom",
+    "name": "Кардамон",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "phase": "heart",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "phase": "heart",
+    "slug": "iris",
+    "name": "Ирис",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "phase": "base",
+    "slug": "woods",
+    "name": "Древесные ноты",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "top",
+    "slug": "pear",
+    "name": "Груша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "top",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "top",
+    "slug": "mint",
+    "name": "Мята",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "heart",
+    "slug": "cinnamon",
+    "name": "Корица",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "heart",
+    "slug": "clary_sage",
+    "name": "Мускатный шалфей",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "heart",
+    "slug": "cumin",
+    "name": "Тмин",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "base",
+    "slug": "black_vanilla",
+    "name": "Чёрная ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "top",
+    "slug": "pear",
+    "name": "Груша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "heart",
+    "slug": "floral_notes",
+    "name": "Цветочные ноты",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "heart",
+    "slug": "leather",
+    "name": "Кожа",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "top",
+    "slug": "blood_orange",
+    "name": "Красный апельсин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "top",
+    "slug": "mandarin",
+    "name": "Мандарин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "heart",
+    "slug": "honey",
+    "name": "Мёд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "heart",
+    "slug": "gardenia",
+    "name": "Гардения",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "base",
+    "slug": "beeswax",
+    "name": "Пчелиный воск",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "base",
+    "slug": "caramel",
+    "name": "Карамель",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "phase": "base",
+    "slug": "licorice",
+    "name": "Лакрица",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "top",
+    "slug": "black_pepper",
+    "name": "Чёрный перец",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "top",
+    "slug": "white_pepper",
+    "name": "Белый перец",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "heart",
+    "slug": "sage",
+    "name": "Шалфей",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "heart",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "base",
+    "slug": "cocoa",
+    "name": "Какао",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "phase": "base",
+    "slug": "amberwood",
+    "name": "Амбровая древесина",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "top",
+    "slug": "passion_fruit",
+    "name": "Маракуйя",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "top",
+    "slug": "lime",
+    "name": "Лайм",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "top",
+    "slug": "pepper",
+    "name": "Перец",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "top",
+    "slug": "ginger",
+    "name": "Имбирь",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "heart",
+    "slug": "vodka",
+    "name": "Водочный аккорд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "heart",
+    "slug": "gin",
+    "name": "Джин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "heart",
+    "slug": "mint",
+    "name": "Мята",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "heart",
+    "slug": "spices",
+    "name": "Пряности",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "base",
+    "slug": "leather",
+    "name": "Кожа",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "phase": "base",
+    "slug": "woods",
+    "name": "Древесные ноты",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "top",
+    "slug": "almond",
+    "name": "Миндаль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "top",
+    "slug": "coffee",
+    "name": "Кофе",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "heart",
+    "slug": "tuberose",
+    "name": "Тубероза",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "heart",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "base",
+    "slug": "cocoa",
+    "name": "Какао",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "phase": "top",
+    "slug": "redcurrant",
+    "name": "Красная смородина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "phase": "top",
+    "slug": "lychee",
+    "name": "Личи",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "phase": "base",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "top",
+    "slug": "rosewood",
+    "name": "Розовое дерево",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "top",
+    "slug": "cardamom",
+    "name": "Кардамон",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "top",
+    "slug": "sichuan_pepper",
+    "name": "Сычуаньский перец",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "heart",
+    "slug": "oud",
+    "name": "Уд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "heart",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "heart",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "top",
+    "slug": "tobacco",
+    "name": "Табак",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "top",
+    "slug": "spices",
+    "name": "Пряности",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "heart",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "heart",
+    "slug": "cocoa",
+    "name": "Какао",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "heart",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "heart",
+    "slug": "tobacco_blossom",
+    "name": "Цветок табака",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "base",
+    "slug": "dried_fruits",
+    "name": "Сухофрукты",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "phase": "base",
+    "slug": "woods",
+    "name": "Древесные ноты",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "top",
+    "slug": "black_cherry",
+    "name": "Чёрная вишня",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "top",
+    "slug": "bitter_almond",
+    "name": "Горький миндаль",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "top",
+    "slug": "liquor",
+    "name": "Ликёр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "heart",
+    "slug": "sour_cherry",
+    "name": "Вишня",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "heart",
+    "slug": "plum",
+    "name": "Слива",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "base",
+    "slug": "peru_balsam",
+    "name": "Перуанский бальзам",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "phase": "top",
+    "slug": "cardamom",
+    "name": "Кардамон",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "phase": "heart",
+    "slug": "leather",
+    "name": "Кожа",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "phase": "heart",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "phase": "base",
+    "slug": "moss",
+    "name": "Мох",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "top",
+    "slug": "clove",
+    "name": "Гвоздика",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "top",
+    "slug": "pink_pepper",
+    "name": "Розовый перец",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "top",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "heart",
+    "slug": "chestnut",
+    "name": "Каштан",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "heart",
+    "slug": "guaiac",
+    "name": "Гваяковое дерево",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "heart",
+    "slug": "juniper",
+    "name": "Можжевельник",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "base",
+    "slug": "peru_balsam",
+    "name": "Перуанский бальзам",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "phase": "base",
+    "slug": "cashmeran",
+    "name": "Кашмеран",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "top",
+    "slug": "pink_pepper",
+    "name": "Розовый перец",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "top",
+    "slug": "neroli",
+    "name": "Нероли",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "heart",
+    "slug": "rum",
+    "name": "Ром",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "heart",
+    "slug": "clary_sage",
+    "name": "Мускатный шалфей",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "heart",
+    "slug": "vetiver",
+    "name": "Ветивер",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "base",
+    "slug": "tobacco",
+    "name": "Табак",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "phase": "base",
+    "slug": "styrax",
+    "name": "Стиракс",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "top",
+    "slug": "pear",
+    "name": "Груша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "top",
+    "slug": "aldehydes",
+    "name": "Альдегиды",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "top",
+    "slug": "lily_of_the_valley",
+    "name": "Ландыш",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "heart",
+    "slug": "iris",
+    "name": "Ирис",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "heart",
+    "slug": "rose",
+    "name": "Роза",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "heart",
+    "slug": "orange_blossom",
+    "name": "Флердоранж",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "base",
+    "slug": "white_musk",
+    "name": "Белый мускус",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "base",
+    "slug": "ambrette",
+    "name": "Амбретта",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "top",
+    "slug": "pink_pepper",
+    "name": "Розовый перец",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "heart",
+    "slug": "ylang_ylang",
+    "name": "Иланг-иланг",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "heart",
+    "slug": "coconut",
+    "name": "Кокос",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "heart",
+    "slug": "heliotrope",
+    "name": "Гелиотроп",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "base",
+    "slug": "benzoin",
+    "name": "Бензоин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "phase": "top",
+    "slug": "ambrette",
+    "name": "Амбретта",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "phase": "heart",
+    "slug": "salt",
+    "name": "Морская соль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "phase": "base",
+    "slug": "sage",
+    "name": "Шалфей",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "phase": "top",
+    "slug": "pear",
+    "name": "Груша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "phase": "heart",
+    "slug": "freesia",
+    "name": "Фрезия",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "phase": "top",
+    "slug": "red_apple",
+    "name": "Красное яблоко",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "phase": "heart",
+    "slug": "peony",
+    "name": "Пион",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "phase": "base",
+    "slug": "suede",
+    "name": "Замша",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "phase": "top",
+    "slug": "mandarin",
+    "name": "Мандарин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "phase": "heart",
+    "slug": "basil",
+    "name": "Базилик",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "phase": "base",
+    "slug": "amberwood",
+    "name": "Амбровая древесина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "phase": "top",
+    "slug": "saffron",
+    "name": "Шафран",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "phase": "top",
+    "slug": "jasmine",
+    "name": "Жасмин",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "phase": "heart",
+    "slug": "amberwood",
+    "name": "Амбровая древесина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "phase": "heart",
+    "slug": "ambergris",
+    "name": "Серая амбра",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "phase": "base",
+    "slug": "fir_resin",
+    "name": "Еловая смола",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "phase": "base",
+    "slug": "cedar",
+    "name": "Кедр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "phase": "top",
+    "slug": "labdanum",
+    "name": "Лабданум",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "phase": "heart",
+    "slug": "benzoin",
+    "name": "Бензоин",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "phase": "top",
+    "slug": "juniper",
+    "name": "Можжевельник",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "phase": "top",
+    "slug": "coriander",
+    "name": "Кориандр",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "phase": "top",
+    "slug": "nutmeg",
+    "name": "Мускатный орех",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "phase": "heart",
+    "slug": "amberwood",
+    "name": "Амбровая древесина",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "phase": "top",
+    "slug": "lemon",
+    "name": "Лимон",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "phase": "heart",
+    "slug": "lily_of_the_valley",
+    "name": "Ландыш",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "phase": "heart",
+    "slug": "mock_orange",
+    "name": "Чубушник",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "top",
+    "slug": "black_pepper",
+    "name": "Чёрный перец",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "top",
+    "slug": "pineapple",
+    "name": "Ананас",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "top",
+    "slug": "tobacco",
+    "name": "Табак",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "heart",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "heart",
+    "slug": "coffee",
+    "name": "Кофе",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "heart",
+    "slug": "iris",
+    "name": "Ирис",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "base",
+    "slug": "amber",
+    "name": "Амбра",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "base",
+    "slug": "woods",
+    "name": "Древесные ноты",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "base",
+    "slug": "benzoin",
+    "name": "Бензоин",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "phase": "base",
+    "slug": "labdanum",
+    "name": "Лабданум",
+    "sort_order": 4
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "top",
+    "slug": "orchid",
+    "name": "Орхидея",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "top",
+    "slug": "heliotrope",
+    "name": "Гелиотроп",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "top",
+    "slug": "tangerine",
+    "name": "Танжерин",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "heart",
+    "slug": "gourmand_accord",
+    "name": "Гурманский аккорд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "heart",
+    "slug": "tropical_fruits",
+    "name": "Тропические фрукты",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "phase": "base",
+    "slug": "sandalwood",
+    "name": "Сандал",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "top",
+    "slug": "cinnamon",
+    "name": "Корица",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "top",
+    "slug": "nutmeg",
+    "name": "Мускатный орех",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "top",
+    "slug": "bergamot",
+    "name": "Бергамот",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "heart",
+    "slug": "dates",
+    "name": "Финики",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "heart",
+    "slug": "praline",
+    "name": "Пралине",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "heart",
+    "slug": "tuberose",
+    "name": "Тубероза",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "heart",
+    "slug": "mahonial",
+    "name": "Махониаль",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "base",
+    "slug": "vanilla",
+    "name": "Ваниль",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "base",
+    "slug": "tonka",
+    "name": "Бобы тонка",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "base",
+    "slug": "amberwood",
+    "name": "Амбровая древесина",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "base",
+    "slug": "myrrh",
+    "name": "Мирра",
+    "sort_order": 3
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "base",
+    "slug": "benzoin",
+    "name": "Бензоин",
+    "sort_order": 4
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "phase": "base",
+    "slug": "akigalawood",
+    "name": "Акигалавуд",
+    "sort_order": 5
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "top",
+    "slug": "saffron",
+    "name": "Шафран",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "top",
+    "slug": "nutmeg",
+    "name": "Мускатный орех",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "top",
+    "slug": "lavender",
+    "name": "Лаванда",
+    "sort_order": 2
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "heart",
+    "slug": "oud",
+    "name": "Уд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "heart",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "base",
+    "slug": "oud",
+    "name": "Уд",
+    "sort_order": 0
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "base",
+    "slug": "patchouli",
+    "name": "Пачули",
+    "sort_order": 1
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "phase": "base",
+    "slug": "musk",
+    "name": "Мускус",
+    "sort_order": 2
+  }
+]

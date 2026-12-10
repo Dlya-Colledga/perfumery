@@ -1,16 +1,18 @@
-"""Idempotent demonstration data for ÉLIXIR.
+"""Idempotent ÉLIXIR catalog initialization.
 
 Run after migrating:
 
     uv run alembic upgrade head
     ELIXIR_ADMIN_PASSWORD='strong-password' uv run python -m scripts.seed
 
-Optional ELIXIR_DEMO_PASSWORD sets a shared password for the four demo customers.
-Existing products, inventory, orders and reviews are never reset during re-seeding.
+The default catalog has real perfumes from data/catalog. Import keeps existing
+products, inventory, orders and reviews. A legacy fictional dataset remains
+available only for explicit --legacy-demo regression fixtures.
 """
 
 # ruff: noqa: E501  # Curated pipe-delimited perfume dataset keeps one scent per row.
 
+import argparse
 import os
 import secrets
 import sys
@@ -425,6 +427,44 @@ def _seed_products(
     return products
 
 
+def _seed_admin(db: Session) -> None:
+    """Create the configured shop administrator without demo customer accounts."""
+    admin_password = os.environ.get("ELIXIR_ADMIN_PASSWORD")
+    if not admin_password:
+        print("Администратор пропущен: задайте ELIXIR_ADMIN_PASSWORD (12+ символов).")
+        return
+    if len(admin_password) < 12:
+        raise ValueError("ELIXIR_ADMIN_PASSWORD must contain at least 12 characters")
+    email = os.environ.get("ELIXIR_ADMIN_EMAIL", "admin@elixir.example.test").strip().lower()
+    admin = db.scalar(select(User).where(User.email == email))
+    if admin is None:
+        db.add(
+            User(
+                email=email,
+                password_hash=PASSWORD_HASHER.hash(admin_password),
+                first_name="Администратор",
+                last_name="ÉLIXIR",
+                role="admin",
+                admin_role="owner",
+            )
+        )
+    else:
+        if admin.role != "admin":
+            raise ValueError(
+                "ELIXIR_ADMIN_EMAIL принадлежит покупателю; выберите другой email "
+                "для администратора"
+            )
+        if admin.admin_role is None:
+            admin.admin_role = "owner"
+        try:
+            password_matches = PASSWORD_HASHER.verify(admin.password_hash, admin_password)
+        except (InvalidHashError, VerificationError):
+            password_matches = False
+        if not password_matches:
+            admin.password_hash = PASSWORD_HASHER.hash(admin_password)
+    db.flush()
+
+
 def _seed_users(db: Session) -> tuple[list[User], set[int]]:
     raw_password = os.environ.get("ELIXIR_DEMO_PASSWORD")
     if raw_password is None:
@@ -451,41 +491,7 @@ def _seed_users(db: Session) -> tuple[list[User], set[int]]:
     if new_user_ids and not os.environ.get("ELIXIR_DEMO_PASSWORD"):
         print(f"Разовый пароль новых демо-клиентов: {raw_password}")
 
-    admin_password = os.environ.get("ELIXIR_ADMIN_PASSWORD")
-    if admin_password:
-        if len(admin_password) < 12:
-            raise ValueError("ELIXIR_ADMIN_PASSWORD must contain at least 12 characters")
-        email = os.environ.get("ELIXIR_ADMIN_EMAIL", "admin@elixir.example.test").strip().lower()
-        admin = db.scalar(select(User).where(User.email == email))
-        if admin is None:
-            db.add(
-                User(
-                    email=email,
-                    password_hash=PASSWORD_HASHER.hash(admin_password),
-                    first_name="Администратор",
-                    last_name="ÉLIXIR",
-                    role="admin",
-                    admin_role="owner",
-                )
-            )
-        else:
-            if admin.role != "admin":
-                raise ValueError(
-                    "ELIXIR_ADMIN_EMAIL принадлежит покупателю; выберите другой email "
-                    "для администратора"
-                )
-            if admin.admin_role is None:
-                admin.admin_role = "owner"
-            try:
-                password_matches = PASSWORD_HASHER.verify(admin.password_hash, admin_password)
-            except (InvalidHashError, VerificationError):
-                password_matches = False
-            if not password_matches:
-                admin.password_hash = PASSWORD_HASHER.hash(admin_password)
-        print(f"Демо-администратор: {email} (пароль из ELIXIR_ADMIN_PASSWORD)")
-    else:
-        print("Демо-администратор пропущен: задайте ELIXIR_ADMIN_PASSWORD (12+ символов).")
-    db.flush()
+    _seed_admin(db)
     return users, new_user_ids
 
 
@@ -676,8 +682,8 @@ def _seed_orders(db: Session, users: list[User], products: list[Product], promos
                 )
 
 
-def seed() -> dict[str, int]:
-    """Insert missing demonstration rows in one transaction, preserving live edits."""
+def seed_legacy() -> dict[str, int]:
+    """Legacy fixture for regression tests. Never invoked by default."""
     with SessionLocal() as db, db.begin():
         brands, categories, families, notes = _seed_reference_data(db)
         products = _seed_products(db, brands, categories, families, notes)
@@ -713,6 +719,21 @@ def seed() -> dict[str, int]:
     return counts
 
 
+def seed() -> dict[str, int]:
+    """Initialize the real catalog and an admin, preserving previous edits."""
+    from scripts.import_catalog import import_catalog, load_catalog
+
+    catalog = load_catalog()
+    with SessionLocal() as db, db.begin():
+        _seed_admin(db)
+    return import_catalog(catalog)
+
+
 if __name__ == "__main__":
-    totals = seed()
-    print("ÉLIXIR demo seed:", ", ".join(f"{key}={value}" for key, value in totals.items()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--legacy-demo", action="store_true", help="Вымышленный каталог для старых тестов"
+    )
+    options = parser.parse_args()
+    totals = seed_legacy() if options.legacy_demo else seed()
+    print("ÉLIXIR seed:", ", ".join(f"{key}={value}" for key, value in totals.items()))

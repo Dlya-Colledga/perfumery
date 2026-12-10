@@ -132,7 +132,16 @@ def apply_product_form(db: Session, product: Product, form) -> None:
     status = str(form.get("status", "draft"))
     if gender not in {"female", "male", "unisex"}:
         raise ProductError("gender", "Неверная категория")
-    if concentration not in {"EDT", "EDP", "Parfum", "Extrait", "Cologne", "Cologne Intense"}:
+    if concentration not in {
+        "EDT",
+        "EDP",
+        "EDT Intense",
+        "EDP Intense",
+        "Parfum",
+        "Extrait",
+        "Cologne",
+        "Cologne Intense",
+    }:
         raise ProductError("concentration", "Выберите концентрацию")
     if season not in {"all", "spring", "summer", "autumn", "winter"}:
         raise ProductError("season", "Выберите сезон")

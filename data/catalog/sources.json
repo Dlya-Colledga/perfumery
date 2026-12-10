@@ -1,0 +1,440 @@
+[
+  {
+    "product_slug": "dior-sauvage-edt",
+    "urls": [
+      "https://www.dior.com/en_us/beauty/products/sauvage-eau-de-toilette-F068524009.html",
+      "https://www.parfumo.com/Perfumes/Dior"
+    ],
+    "verification": "Ключевые ноты/версия сверены по карточке или обзору; полная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "dior-fahrenheit-edt",
+    "urls": [
+      "https://www.dior.com/en_int/beauty/fragrance/mens-fragrance/fahrenheit",
+      "https://www.parfumo.com/Perfumes/Dior"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Dior"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Dior"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Chanel"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "urls": [
+      "https://www.chanel.com/us/fragrance/p/116420/coco-mademoiselle-eau-de-parfum-spray/",
+      "https://www.parfumo.com/Perfumes/Chanel"
+    ],
+    "verification": "Ключевые ноты/версия сверены по карточке или обзору; полная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "urls": [
+      "https://www.chanel.com/us/fragrance/women/c/7x1x1/s/format_spray/",
+      "https://www.parfumo.com/Perfumes/Chanel"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Chanel"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent/Y_Eau_de_Parfum",
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent"
+    ],
+    "verification": "Ключевые ноты/версия сверены по карточке или обзору; полная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "urls": [
+      "https://www.yslbeautyus.com/fragrance/mens-fragrances/la-nuit-de-lhomme/la-nuit-de-lhomme-eau-de-toilette-spray/426YSL.html",
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "urls": [
+      "https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html",
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent"
+    ],
+    "verification": "Ключевые ноты/версия сверены по карточке или обзору; полная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "giorgio-armani-acqua-di-gio-edt",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "giorgio-armani-si-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Versace"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Versace"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Versace"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "urls": [
+      "https://www.parfumo.com/Perfumes/Versace"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "urls": [
+      "https://www.rabanne.com/fr/fr/the-rabanne-edition/article/fragrance/how-to-choose-your-perfume"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "urls": [
+      "https://www.rabanne.com/fr/fr/the-rabanne-edition/article/fragrance/how-to-choose-your-perfume"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "urls": [
+      "https://www.rabanne.com/fr/fr/the-rabanne-edition/article/fragrance/how-to-choose-your-perfume"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "urls": [
+      "https://www.rabanne.com/fr/fr/the-rabanne-edition/article/fragrance/how-to-choose-your-perfume"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "urls": [
+      "https://www.parfumo.com/Brands"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "urls": [
+      "https://www.parfumo.com/Brands"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "urls": [
+      "https://www.parfumo.com/Brands"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-scandal-edp",
+    "urls": [
+      "https://www.parfumo.com/Brands"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "urls": [
+      "https://olfactable.com/app/codex?brand=carolina-herrera"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "urls": [
+      "https://olfactable.com/app/codex?brand=carolina-herrera"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "urls": [
+      "https://olfactable.com/app/codex?brand=carolina-herrera"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "carolina-herrera-very-good-girl-edp",
+    "urls": [
+      "https://olfactable.com/app/codex?brand=carolina-herrera"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "urls": [
+      "https://perfumeyardus.com/guides/tom-ford-oud-wood-vs-tobacco-vanille-vs-ombre-leather/"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "urls": [
+      "https://perfumeyardus.com/guides/tom-ford-oud-wood-vs-tobacco-vanille-vs-ombre-leather/"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "urls": [
+      "https://www.tomfordbeauty.com/product/lost-cherry-eau-de-parfum-set?size=One_Size",
+      "https://perfumerynotes.com/dupes/tom-ford",
+      "https://perfumeyardus.com/guides/tom-ford-oud-wood-vs-tobacco-vanille-vs-ombre-leather/"
+    ],
+    "verification": "Ключевые ноты/версия сверены по карточке или обзору; полная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "urls": [
+      "https://perfumeyardus.com/guides/tom-ford-oud-wood-vs-tobacco-vanille-vs-ombre-leather/"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "urls": [
+      "https://www.maisonmargiela-fragrances.us/gifts-and-sets/replica-memory-box-eau-de-toilette-discovery-set/MM3011.html"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "urls": [
+      "https://www.maisonmargiela-fragrances.us/gifts-and-sets/replica-memory-box-eau-de-toilette-discovery-set/MM3011.html"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "urls": [
+      "https://www.maisonmargiela-fragrances.us/gifts-and-sets/replica-memory-box-eau-de-toilette-discovery-set/MM3011.html"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "urls": [
+      "https://www.maisonmargiela-fragrances.us/gifts-and-sets/replica-memory-box-eau-de-toilette-discovery-set/MM3011.html"
+    ],
+    "verification": "Справочный каталог бренда; индивидуальная пирамида и объёмы требуют финальной сверки.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "urls": [
+      "https://www.jomalone.com/product/25946/32241/colognes/wood-sage-sea-salt-cologne",
+      "https://www.jomalone.com/scents/woody/wood-sage-sea-salt",
+      "https://www.jomalone.com/cologne-travel-sizes",
+      "https://www.jomalone.com/all-products"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальным каталогом; основные ноты по фирменной пирамиде.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "urls": [
+      "https://www.jomalone.com/colognes/view-all-colognes",
+      "https://www.jomalone.com/cologne-travel-sizes",
+      "https://www.jomalone.com/all-products"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальным каталогом; основные ноты по фирменной пирамиде.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "urls": [
+      "https://www.jomalone.com/colognes/view-all-colognes",
+      "https://www.jomalone.com/cologne-travel-sizes",
+      "https://www.jomalone.com/all-products"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальным каталогом; основные ноты по фирменной пирамиде.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "urls": [
+      "https://www.jomalone.com/colognes/view-all-colognes",
+      "https://www.jomalone.com/cologne-travel-sizes",
+      "https://www.jomalone.com/all-products"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальным каталогом; основные ноты по фирменной пирамиде.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "urls": [
+      "https://www.franciskurkdjian.com/int-en/p/baccarat-rouge-540-eau-de-parfum-RA122381.html"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальной карточкой; распределение заявленных аккордов по фазам редакционное.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "urls": [
+      "https://www.franciskurkdjian.com/int-en/p/grand-soir-eau-de-parfum-RA122581.html",
+      "https://www.franciskurkdjian.com/int-en/p/grand-soir-eau-de-parfum-RA122521.html"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальной карточкой; распределение заявленных аккордов по фазам редакционное.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "urls": [
+      "https://www.franciskurkdjian.com/int-en/p/gentle-fluidity-gold-edition---eau-de-parfum-RA122881.html"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальной карточкой; распределение заявленных аккордов по фазам редакционное.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "urls": [
+      "https://www.franciskurkdjian.com/eu-en/p/aqua-universalis-eau-de-toilette-RA130381.html"
+    ],
+    "verification": "Концентрация и объёмы подтверждены официальной карточкой; распределение заявленных аккордов по фазам редакционное.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "lattafa-asad-edp",
+    "urls": [
+      "https://lattafa.com/product/asad/",
+      "https://www.lattafa-usa.com/products/asad"
+    ],
+    "verification": "Пирамида и объём 100 мл подтверждены официальным каталогом; в магазине оставлен только полноразмерный флакон.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "lattafa-yara-edp",
+    "urls": [
+      "https://www.lattafa-usa.com/products/yara"
+    ],
+    "verification": "Пирамида по официальной карточке; объёмы подтверждены официальным каталогом/набором.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "lattafa-khamrah-edp",
+    "urls": [
+      "https://lattafa.com/product/khamrah/",
+      "https://www.lattafa-usa.com/products/khamrah"
+    ],
+    "verification": "Пирамида и самостоятельный объём 100 мл подтверждены официальной карточкой.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  },
+  {
+    "product_slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+    "urls": [
+      "https://lattafa.com/product/badee-al-oud-oud-for-glory/",
+      "https://www.lattafa-usa.com/products/badee-al-oud-glory"
+    ],
+    "verification": "Пирамида по официальной карточке; объёмы подтверждены официальным каталогом/набором.",
+    "commercial_data": "Демонстрационные цены, скидки и остатки; не данные производителя."
+  }
+]
