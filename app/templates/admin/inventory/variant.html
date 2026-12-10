@@ -1,0 +1,23 @@
+{% extends 'admin/base.html' %}
+{% block title %}Склад · {{ variant.sku }}{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><a href="/admin/inventory" class="text-link">← Остатки</a><h1>{{ variant.sku }}</h1><p>{{ variant.product.name }} · {{ variant.volume_ml }} мл</p></div><a class="admin-button admin-button--secondary" href="/admin/products/{{ variant.product_id }}/edit#variants">Открыть товар</a></div>
+{% if error %}<div class="admin-alert" role="alert">{{ error }}</div>{% endif %}
+{% if request.query_params.get('saved') %}<div class="admin-alert admin-alert--success" role="status">Остаток обновлён. Движение сохранено.</div>{% endif %}
+<div class="admin-panels">
+  <section class="admin-panel admin-edit"><h2>Складская операция</h2><p>Текущий остаток: <strong>{{ variant.stock }} шт.</strong></p>
+    <form method="post" action="/admin/inventory/{{ variant.id }}/adjust" class="admin-edit">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="admin-form-grid"><div class="admin-field"><label for="operation">Тип движения</label><select id="operation" name="operation" required><option value="receipt">Поступление (+)</option><option value="writeoff">Списание (−)</option><option value="adjustment">Установить точный остаток</option><option value="return">Возврат (+)</option></select></div>
+        <div class="admin-field"><label for="quantity">Количество / новый остаток</label><input id="quantity" type="number" name="amount" min="0" max="10000000" required></div>
+        <div class="admin-field wide"><label for="reason">Причина операции *</label><textarea id="reason" name="reason" rows="2" maxlength="500" required placeholder="Например, поставка №… или инвентаризация"></textarea></div></div>
+      <button class="admin-button" type="submit" data-confirm="Применить складскую операцию?">Сохранить движение</button>
+    </form>
+  </section>
+  <section class="admin-panel"><h2>История движения</h2><div class="table-scroll"><table class="admin-table"><thead><tr><th>Дата</th><th>Операция</th><th>Δ</th><th>До → После</th><th>Причина</th><th>Заказ</th></tr></thead><tbody>
+    {% for item in movements %}<tr><td>{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ {'receipt':'Поступление','writeoff':'Списание','adjustment':'Корректировка','initial':'Начальный остаток','return':'Возврат','sale':'Продажа','cancellation':'Отмена заказа'}.get(item.movement_type,item.movement_type) }}</td><td>{{ '+' if item.quantity_delta > 0 else '' }}{{ item.quantity_delta }}</td><td>{{ item.stock_before }} → {{ item.stock_after }}</td><td>{{ item.reason }}</td><td>{% if item.order_id %}<a href="/admin/orders/{{ item.order_id }}">№{{ item.order_id }}</a>{% else %}—{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6">Движений пока нет. Старые остатки сохранены без вымышленных записей.</td></tr>{% endfor %}
+    </tbody></table></div></section>
+</div>
+{% if pages > 1 %}<nav class="admin-pagination"><span>{{ page }} / {{ pages }}</span>{% if page > 1 %}<a href="?page={{ page-1 }}">Назад</a>{% endif %}{% if page < pages %}<a href="?page={{ page+1 }}">Далее</a>{% endif %}</nav>{% endif %}
+{% endblock %}

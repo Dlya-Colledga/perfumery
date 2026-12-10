@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% block title %}Импорт и экспорт CSV{% endblock %}
+{% block content %}
+<div class="admin-page-heading">
+  <div><p class="eyebrow">КАТАЛОГ</p><h1>Импорт и экспорт CSV</h1><p>Пакетное управление товарами и вариантами.</p></div>
+  <a class="admin-button" href="/admin/catalog-csv/export">Скачать каталог CSV</a>
+</div>
+{% if error %}<p role="alert" class="admin-error">{{ error }}</p>{% endif %}
+{% if success %}<p role="status">{{ success }}</p>{% endif %}
+<form class="admin-panel admin-edit" method="post" action="/admin/catalog-csv/preview" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h2>Загрузить файл</h2>
+  <p>UTF-8, разделитель — запятая, до 2 МиБ и {{ max_rows }} строк. Одна строка на SKU. Для одного товара используйте одинаковые данные во всех строках. Цены указываются в сомах (например, 1250.50).</p>
+  <p>Обязательные столбцы: slug, name, brand_slug, category_slug, sku, volume_ml, price_som. Для товара без вариантов оставьте последние три поля пустыми. Необязательные столбцы можно исключить. Пустой остаток сохраняет текущее значение. Бренды и категории должны существовать. Новые товары по умолчанию создаются как черновики; опубликуйте их после добавления фотографий.</p>
+  <div class="admin-form-grid">
+    <div class="admin-field"><label for="csv-mode">Режим</label><select id="csv-mode" name="mode"><option value="create" {% if mode == 'create' %}selected{% endif %}>Создать новые товары</option><option value="update" {% if mode == 'update' %}selected{% endif %}>Обновить существующие товары и SKU</option></select></div>
+    <div class="admin-field"><label for="csv-file">Файл CSV</label><input id="csv-file" name="file" type="file" accept=".csv,text/csv" required></div>
+  </div>
+  <button type="submit" class="admin-button">Проверить и показать предпросмотр</button>
+</form>
+{% if preview %}
+<section class="admin-panel">
+  <h2>Предпросмотр: {{ preview.rows|length }} строк</h2>
+  {% if preview.valid %}<p role="status">Проверка пройдена. Изменения ещё не сохранены.</p>{% else %}<p role="alert">Исправьте ошибки в файле. Ни одна строка не будет импортирована.</p>{% endif %}
+  <div class="table-scroll"><table class="admin-table">
+    <thead><tr><th>Строка</th><th>Товар</th><th>SKU</th><th>Цена</th><th>Остаток</th><th>Изменения</th><th>Проверка</th></tr></thead>
+    <tbody>{% for row in preview.rows %}<tr>
+      <td>{{ row.number }}</td><td>{{ row.raw.get('name', '') }} ({{ row.raw.get('slug', '') }})</td>
+      <td>{{ row.raw.get('sku', '') }}</td><td>{{ row.raw.get('price_som', '') }}</td><td>{{ row.raw.get('stock', '') or 'Без изменения' }}</td>
+      <td>{% if not row.errors %}{% if mode == 'create' %}Создание{% else %}
+        {% for key, value in row.product.items() %}{% if row.previous.product.get(key) != value %}<div>{{ key }}: {{ row.previous.product.get(key) }} → {{ value }}</div>{% endif %}{% endfor %}
+        {% for key, value in row.variant.items() %}{% if row.previous.variant.get(key) != value %}<div>{{ key }}: {{ row.previous.variant.get(key) }} → {{ value }}</div>{% endif %}{% endfor %}
+      {% endif %}{% endif %}</td>
+      <td>{% if row.errors %}{{ row.errors|join('; ') }}{% else %}Готово{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% if preview.valid %}
+  <form method="post" action="/admin/catalog-csv/apply" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    <input type="hidden" name="fingerprint" value="{{ preview.fingerprint }}">
+    <input type="hidden" name="signature" value="{{ signature }}">
+    {% for chunk in chunks %}<input type="hidden" name="payload" value="{{ chunk }}">{% endfor %}
+    <button type="submit" class="admin-button">Подтвердить импорт</button>
+    <a href="/admin/catalog-csv">Отмена</a>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

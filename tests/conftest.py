@@ -27,6 +27,8 @@ def isolate_login_throttles():
 def isolated_db(tmp_path, monkeypatch):
     db_url = f"sqlite:///{tmp_path / 'isolated.db'}"
     monkeypatch.setenv("DATABASE_URL", db_url)
+    monkeypatch.setenv("MEDIA_ROOT", str(tmp_path / "media"))
+    monkeypatch.setenv("BACKUP_ROOT", str(tmp_path / "backups"))
     get_settings.cache_clear()
     alembic = Config("alembic.ini")
     command.upgrade(alembic, "head")
@@ -56,6 +58,7 @@ def isolated_db(tmp_path, monkeypatch):
                         email="admin@example.com",
                         password_hash=hash_password("Admin-Strong-2026"),
                         role="admin",
+                        admin_role="owner",
                         is_active=True,
                     ),
                     User(

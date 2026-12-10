@@ -2,26 +2,39 @@
 {% from 'components/ui.html' import product_card, icon with context %}
 {% block title %}ÉLIXIR — искусство вашего аромата{% endblock %}
 {% block meta_description %}Парфюмерный магазин ÉLIXIR. Откройте коллекцию ароматов, новинки и подбор по характеру.{% endblock %}
+{% macro banner_section(b) %}
+<section class="editorial-split">
+  <div class="editorial-split__visual"><picture>
+    {% if b.mobile_media_asset %}<source media="(max-width: 700px)" srcset="{{ b.mobile_media_asset.url }}">{% endif %}
+    <img src="{{ b.media_asset.url if b.media_asset else '/static/images/hero-editorial.webp' }}" alt="{{ b.media_asset.alt_text if b.media_asset else b.title }}" loading="lazy" data-image-fallback>
+  </picture></div>
+  <div class="editorial-split__copy"><p class="eyebrow">{{ b.subtitle }}</p><h2 class="section-title">{{ b.title }}</h2><p>{{ b.description }}</p>
+  {% if public_link(b.link_url) %}<a class="button button--dark" href="{{ public_link(b.link_url) }}">{{ b.link_text }}</a>{% endif %}</div>
+</section>
+{% endmacro %}
 {% block content %}
+{% set hero = home_banners[0] if home_banners else none %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy" data-enter>
-      <span class="eyebrow">Парфюмерная галерея · Кыргызстан</span>
-      <h1 id="hero-title">Ваш аромат. <em>Ваша история.</em></h1>
-      <p>Тонкие детали, незабываемые впечатления. Откройте аромат, который звучит именно как вы.</p>
+      <span class="eyebrow">{{ hero.subtitle if hero and hero.subtitle else 'Парфюмерная галерея · Кыргызстан' }}</span>
+      <h1 id="hero-title">{% if hero %}{{ hero.title }}{% else %}{{ cms.hero_title }}{% endif %}</h1>
+      <p>{{ hero.description if hero else cms.hero_description }}</p>
       <div class="hero__actions">
-        <a href="/catalog" class="button button--dark">Смотреть коллекцию {{ icon('arrow-up-right', 18) }}</a>
+        <a href="{{ public_link(hero.link_url) if hero and public_link(hero.link_url) else '/catalog' }}" class="button button--dark">{{ hero.link_text if hero and public_link(hero.link_url) and hero.link_text else 'Смотреть коллекцию' }} {{ icon('arrow-up-right', 18) }}</a>
         <a href="/finder" class="button button--outline">Подобрать аромат</a>
       </div>
       <span class="hero__number" aria-hidden="true">01 / ÉLIXIR</span>
     </div>
     <div class="hero__visual">
-      <img src="/static/images/hero-editorial.webp" alt="Парфюмерная композиция ÉLIXIR в мягком дневном свете" fetchpriority="high" decoding="async" data-image-fallback>
+      <picture>{% if hero and hero.mobile_media_asset %}<source media="(max-width: 700px)" srcset="{{ hero.mobile_media_asset.url }}">{% endif %}<img src="{{ hero.media_asset.url if hero and hero.media_asset else '/static/images/hero-editorial.webp' }}" alt="{{ hero.media_asset.alt_text if hero and hero.media_asset else 'Парфюмерная композиция ÉLIXIR' }}" fetchpriority="high" decoding="async" data-image-fallback></picture>
       <span class="hero__stamp" aria-hidden="true">La beauté du parfum</span>
     </div>
   </div>
 </section>
 
+{% for b in home_banners[1:] %}{{ banner_section(b) }}{% endfor %}
+{% if cms.show_intro == '1' %}
 <section class="section">
   <div class="page-width">
     <div class="home-intro">
@@ -31,10 +44,12 @@
   </div>
 </section>
 
+{% endif %}
+{% if cms.show_featured == '1' %}
 <section class="section section--sand" id="featured">
   <div class="page-width">
     <div class="section-head">
-      <div class="section-head__copy"><p class="eyebrow">Кураторская подборка</p><h2 class="section-title">Особенные ароматы</h2></div>
+      <div class="section-head__copy"><p class="eyebrow">Кураторская подборка</p><h2 class="section-title">{{ cms.featured_title }}</h2></div>
       <a class="text-link" href="/catalog">Вся коллекция {{ icon('arrow-up-right', 18) }}</a>
     </div>
     {% if featured|default([], true) %}
@@ -48,6 +63,8 @@
   </div>
 </section>
 
+{% endif %}
+{% if cms.show_finder == '1' %}
 <section class="editorial-split" aria-labelledby="finder-title">
   <div class="editorial-split__visual"><img src="/static/images/ritual.webp" alt="Флакон парфюма в деталях повседневного ритуала" loading="lazy" decoding="async" data-image-fallback></div>
   <div class="editorial-split__copy">
@@ -58,11 +75,12 @@
   </div>
 </section>
 
-{% if new_arrivals|default([], true) %}
+{% endif %}
+{% if cms.show_new == '1' and new_arrivals|default([], true) %}
 <section class="section">
   <div class="page-width">
     <div class="section-head">
-      <div class="section-head__copy"><p class="eyebrow">Только что в коллекции</p><h2 class="section-title">Новые впечатления</h2></div>
+      <div class="section-head__copy"><p class="eyebrow">Только что в коллекции</p><h2 class="section-title">{{ cms.new_title }}</h2></div>
       <a class="text-link" href="/catalog?sort=new">Смотреть новинки {{ icon('arrow-up-right', 18) }}</a>
     </div>
     <div class="product-grid">
@@ -72,6 +90,16 @@
 </section>
 {% endif %}
 
+{% if cms.show_offers == '1' %}
+{% for b in offer_banners %}{{ banner_section(b) }}{% endfor %}
+{% if offers %}
+<section class="section section--sand" id="offers"><div class="page-width"><div class="section-head"><h2 class="section-title">{{ cms.offers_title }}</h2></div><div class="product-grid">{% for p in offers[:8] %}{{ product_card(p,loop.index0,csrf_token) }}{% endfor %}</div></div></section>
+{% endif %}{% endif %}
+{% if cms.show_collections == '1' and collections %}
+<section class="section" id="collections"><div class="page-width"><div class="section-head"><h2 class="section-title">Коллекции</h2><a class="text-link" href="/collections">Все коллекции</a></div>
+{% for c in collections %}<article class="home-intro"><div><h3><a href="/collections/{{ c.slug }}">{{ c.name }}</a></h3><p>{{ c.description }}</p></div><a class="text-link" href="/collections/{{ c.slug }}">Открыть коллекцию</a></article>{% endfor %}</div></section>
+{% endif %}
+{% if cms.show_statement == '1' %}
 <section class="statement">
   <div class="page-width">
     <span class="eyebrow">Манифест ÉLIXIR</span>
@@ -80,6 +108,8 @@
   </div>
 </section>
 
+{% endif %}
+{% if cms.show_gift == '1' %}
 <section class="editorial-split" aria-labelledby="gift-title">
   <div class="editorial-split__visual"><img src="/static/images/gift-editorial.webp" alt="Парфюмерные флаконы, выбранные для особенного случая" loading="lazy" decoding="async" data-image-fallback></div>
   <div class="editorial-split__copy">
@@ -89,4 +119,9 @@
     <a class="text-link" href="/catalog">Исследовать ароматы {{ icon('arrow-up-right', 18) }}</a>
   </div>
 </section>
+{% endif %}
+{% for b in bottom_banners %}{{ banner_section(b) }}{% endfor %}
+{% if cms.show_pages == '1' and pages %}
+<section class="section"><div class="page-width"><h2 class="section-title">Информация</h2><ul>{% for p in pages %}<li><a class="text-link" href="/pages/{{ p.slug }}">{{ p.title }}</a></li>{% endfor %}</ul><a class="text-link" href="/pages">Все страницы</a></div></section>
+{% endif %}
 {% endblock %}

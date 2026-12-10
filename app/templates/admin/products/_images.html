@@ -1,0 +1,43 @@
+<div class="admin-product-images" aria-live="polite" aria-label="Фотографии товара">
+  {% for photo in product.images|sort(attribute='sort_order') %}
+  <article class="admin-photo-card">
+    <a href="{{ photo.url }}" target="_blank" rel="noopener" title="Открыть фотографию">
+      <img src="{{ photo.url }}" alt="{{ photo.alt_text }}">
+    </a>
+    <div class="admin-photo-actions">
+      {% if photo.is_primary %}
+      <span class="status status-published">Основная</span>
+      {% else %}
+      <form method="post" action="/admin/products/{{ product.id }}/images/{{ photo.id }}/primary">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Сделать основной</button>
+      </form>
+      {% endif %}
+      <div class="admin-inline-actions">
+        <form method="post" action="/admin/products/{{ product.id }}/images/{{ photo.id }}/move">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="direction" value="up">
+          <button type="submit" aria-label="Переместить фото выше" {{ 'disabled' if loop.first else '' }}>↑</button>
+        </form>
+        <form method="post" action="/admin/products/{{ product.id }}/images/{{ photo.id }}/move">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="direction" value="down">
+          <button type="submit" aria-label="Переместить фото ниже" {{ 'disabled' if loop.last else '' }}>↓</button>
+        </form>
+        <form method="post" action="/admin/products/{{ product.id }}/images/{{ photo.id }}/remove" data-confirm="Убрать фотографию из товара?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">Убрать</button>
+        </form>
+      </div>
+      <form method="post" action="/admin/products/{{ product.id }}/images/{{ photo.id }}/alt">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="photo-alt-{{ photo.id }}">Alt-текст</label>
+        <input id="photo-alt-{{ photo.id }}" name="alt_text" maxlength="255" value="{{ photo.alt_text }}">
+        <button type="submit">Сохранить alt</button>
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <p class="admin-empty">У товара пока нет фотографий.</p>
+  {% endfor %}
+</div>

@@ -52,6 +52,7 @@ h1,h2,h3,h4,p{margin:0}
 .site-header__main{height:79px;display:grid;grid-template-columns:1fr minmax(190px,330px) 1fr;align-items:center;gap:36px}
 .wordmark{font:400 37px/1 var(--serif);letter-spacing:.10em;white-space:nowrap}
 .wordmark__dot{color:var(--gold);letter-spacing:0}
+.wordmark .custom-wordmark{display:block;width:auto;max-width:min(185px,42vw);max-height:50px;object-fit:contain}
 .header-search{display:flex;align-items:center;border-bottom:1px solid #bfb4a5;height:44px;gap:10px}
 .header-search input{border:0;background:transparent;outline:0;width:100%;min-width:0;color:var(--ink);font-size:13px}
 .header-search input::placeholder{color:var(--muted);opacity:1}

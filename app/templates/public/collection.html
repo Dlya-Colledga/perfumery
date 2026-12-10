@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import product_card, empty_state with context %}
+{% block title %}{{ collection.name if collection else 'Коллекции' }} — ÉLIXIR{% endblock %}
+{% block content %}
+<div class="page-width"><div class="page-heading"><p class="eyebrow"><a href="/collections">Коллекции</a></p><h1 class="display">{{ collection.name if collection else 'Коллекции ароматов' }}</h1>
+{% if collection %}<p class="section-lead">{{ collection.description }}</p>{% endif %}</div>
+{% if collection %}
+{% if collection.media_asset %}<section class="editorial-split"><div class="editorial-split__visual"><img src="{{ collection.media_asset.url }}" alt="{{ collection.media_asset.alt_text }}" data-image-fallback></div><div class="editorial-split__copy"><h2 class="section-title">{{ collection.name }}</h2></div></section>{% endif %}
+<section class="section product-list-section">{% if products %}<div class="product-grid">{% for p in products %}{{ product_card(p,loop.index0,csrf_token) }}{% endfor %}</div>{% else %}{{ empty_state('В этой коллекции пока нет ароматов','Откройте каталог ÉLIXIR.') }}{% endif %}</section>
+{% else %}
+<section class="section">{% for c in collections %}<article class="editorial-split"><div class="editorial-split__visual"><img src="{{ c.media_asset.url if c.media_asset else '/static/images/hero-editorial.webp' }}" alt="{{ c.media_asset.alt_text if c.media_asset else c.name }}" loading="lazy" data-image-fallback></div><div class="editorial-split__copy"><h2 class="section-title">{{ c.name }}</h2><p>{{ c.description }}</p><a class="button button--dark" href="/collections/{{ c.slug }}">Открыть коллекцию</a></div></article>{% else %}<p>Пока нет опубликованных коллекций.</p>{% endfor %}</section>
+{% endif %}
+</div>
+{% endblock %}

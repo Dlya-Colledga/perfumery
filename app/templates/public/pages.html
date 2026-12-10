@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}{{ (page.meta_title or page.title) if page else 'Информация' }} — ÉLIXIR{% endblock %}
+{% block meta_description %}{{ page.meta_description or page.title if page else 'Информация о магазине ÉLIXIR' }}{% endblock %}
+{% block content %}
+<div class="page-width"><div class="page-heading"><p class="eyebrow"><a href="/pages">Информация</a></p><h1 class="display">{{ page.title if page else 'Информация о магазине' }}</h1></div>
+<section class="section">{% if page %}<article class="section-lead">{{ body }}</article>{% else %}<ul>{% for p in pages %}<li><a class="text-link" href="/pages/{{ p.slug }}">{{ p.title }}</a></li>{% else %}<li>Пока нет опубликованных страниц.</li>{% endfor %}</ul>{% endif %}</section>
+</div>
+{% endblock %}

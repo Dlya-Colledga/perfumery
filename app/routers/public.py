@@ -21,6 +21,17 @@ from app.models import (
     Review,
 )
 from app.schemas.forms import FinderInput
+from app.services.content import (
+    active_banners,
+    collection_products,
+    home_settings,
+    offer_products,
+    public_link,
+    public_product_conditions,
+    published_collections,
+    published_pages,
+    render_content,
+)
 from app.services.recommendations import recommend
 
 router = APIRouter(tags=["catalog"])
@@ -38,7 +49,7 @@ def _products_query():
             selectinload(Product.images),
             selectinload(Product.notes).selectinload(ProductNote.note),
         )
-        .where(Product.is_active.is_(True))
+        .where(*public_product_conditions())
     )
 
 
@@ -48,16 +59,33 @@ def home(request: Request, db: Db):
     if not featured:
         featured = db.scalars(_products_query().limit(8)).all()
     new_products = db.scalars(_products_query().order_by(Product.created_at.desc()).limit(8)).all()
-    brands = db.scalars(select(Brand).order_by(Brand.name).limit(10)).all()
+    brands = db.scalars(
+        select(Brand)
+        .where(Brand.status == "published")
+        .order_by(Brand.sort_order, Brand.name)
+        .limit(10)
+    ).all()
+    settings = home_settings(db)
+    collections = published_collections(db)
+    offer_collection = next(
+        (c for c in collections if str(c.id) == settings["offers_collection"]), None
+    )
     return render(
         request,
         "public/index.html",
+        cms=settings,
+        public_link=public_link,
+        home_banners=active_banners(db, "home"),
+        offer_banners=active_banners(db, "offers"),
+        bottom_banners=active_banners(db, "bottom"),
+        collections=collections,
+        pages=published_pages(db),
         featured=featured,
         featured_products=featured,
         new_arrivals=new_products,
         new_products=new_products,
         brands=brands,
-        offers=featured[:4],
+        offers=offer_products(db, offer_collection),
     )
 
 
@@ -198,8 +226,14 @@ def catalog(
     }
     context = dict(
         products=products,
-        brands=db.scalars(select(Brand).order_by(Brand.name)).all(),
-        categories=db.scalars(select(Category).order_by(Category.name)).all(),
+        brands=db.scalars(
+            select(Brand).where(Brand.status == "published").order_by(Brand.sort_order, Brand.name)
+        ).all(),
+        categories=db.scalars(
+            select(Category)
+            .where(Category.status == "published")
+            .order_by(Category.sort_order, Category.name)
+        ).all(),
         families=db.scalars(select(FragranceFamily).order_by(FragranceFamily.name)).all(),
         filters=filters,
         total=total,
@@ -246,13 +280,15 @@ def product_detail(request: Request, db: Db, slug: str):
 
 @router.get("/brands")
 def brands(request: Request, db: Db):
-    all_brands = db.scalars(select(Brand).order_by(Brand.name)).all()
+    all_brands = db.scalars(
+        select(Brand).where(Brand.status == "published").order_by(Brand.sort_order, Brand.name)
+    ).all()
     return render(request, "public/brands.html", brands=all_brands)
 
 
 @router.get("/brands/{slug}")
 def brand_page(request: Request, db: Db, slug: str):
-    brand = db.scalar(select(Brand).where(Brand.slug == slug))
+    brand = db.scalar(select(Brand).where(Brand.slug == slug, Brand.status == "published"))
     if brand is None:
         raise HTTPException(status_code=404, detail="Бренд не найден")
     products = db.scalars(_products_query().where(Product.brand_id == brand.id)).all()
@@ -264,7 +300,11 @@ def _finder_view(request: Request, db: Session, **ctx):
         request,
         "public/finder.html",
         families=db.scalars(select(FragranceFamily).order_by(FragranceFamily.name)).all(),
-        categories=db.scalars(select(Category).order_by(Category.name)).all(),
+        categories=db.scalars(
+            select(Category)
+            .where(Category.status == "published")
+            .order_by(Category.sort_order, Category.name)
+        ).all(),
         **ctx,
     )
 
@@ -310,4 +350,37 @@ def finder_results(
         products=[result.product for result in results],
         answers=answers,
         notes=notes,
+    )
+
+
+@router.get("/pages")
+def pages_index(request: Request, db: Db):
+    return render(request, "public/pages.html", pages=published_pages(db), page=None)
+
+
+@router.get("/pages/{slug}")
+def page_detail(request: Request, db: Db, slug: str):
+    page = next((p for p in published_pages(db) if p.slug == slug), None)
+    if page is None:
+        raise HTTPException(404, "Страница не найдена")
+    return render(request, "public/pages.html", page=page, body=render_content(page.content))
+
+
+@router.get("/collections")
+def collections_index(request: Request, db: Db):
+    return render(
+        request, "public/collection.html", collections=published_collections(db), collection=None
+    )
+
+
+@router.get("/collections/{slug}")
+def collection_detail(request: Request, db: Db, slug: str):
+    collection = next((c for c in published_collections(db) if c.slug == slug), None)
+    if collection is None:
+        raise HTTPException(404, "Коллекция не найдена")
+    return render(
+        request,
+        "public/collection.html",
+        collection=collection,
+        products=collection_products(collection),
     )

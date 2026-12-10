@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Фотография аромата отсутствует">
+  <rect width="600" height="720" fill="#f3f0ea"/>
+  <g fill="none" stroke="#b4a79a" stroke-width="7">
+    <rect x="232" y="178" width="136" height="74" rx="8"/>
+    <rect x="210" y="252" width="180" height="32" rx="5"/>
+    <path d="M208 286h184c20 0 32 16 32 36v216c0 27-20 47-46 47H222c-26 0-46-20-46-47V322c0-20 12-36 32-36z"/>
+    <rect x="212" y="370" width="176" height="124" rx="4" stroke-width="3"/>
+  </g>
+  <text x="300" y="430" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="6" fill="#807467">ÉLIXIR</text>
+  <text x="300" y="653" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#71695f">ИЗОБРАЖЕНИЕ ГОТОВИТСЯ</text>
+</svg>

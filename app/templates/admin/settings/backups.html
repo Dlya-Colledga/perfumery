@@ -1,0 +1,17 @@
+{% extends 'admin/base.html' %}
+{% block title %}Резервные копии{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><a class="text-link" href="/admin/settings">← Настройки</a><h1>Резервные копии</h1><p>Снимки SQLite и связанных медиафайлов с проверяемыми контрольными суммами.</p></div>
+<form method="post" action="/admin/backups/create"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="admin-button" type="submit">Создать копию</button></form></div>
+{% if request.query_params.get('created') %}<div class="admin-alert admin-alert--success" role="status">Резервная копия создана и проверена.</div>{% endif %}
+{% if request.query_params.get('deleted') %}<div class="admin-alert admin-alert--success" role="status">Резервная копия удалена.</div>{% endif %}
+<div class="admin-panel table-scroll"><table class="admin-table"><thead><tr><th>Файл</th><th>Дата</th><th>Размер</th><th>Состояние</th><th>Действия</th></tr></thead><tbody>
+{% for item in backups %}<tr>
+<td><code>{{ item.name }}</code></td><td>{{ item.created_at }}</td><td>{{ (item.size / 1048576)|round(2) }} МБ</td>
+<td><span class="status {{ 'status-published' if item.valid else 'status-archived' }}">{{ 'Проверена' if item.valid else 'Повреждена' }}</span></td>
+<td><div class="admin-inline-actions">{% if item.valid %}<a href="/admin/backups/{{ item.name }}/download">Скачать</a>{% endif %}
+<form method="post" action="/admin/backups/{{ item.name }}/delete" data-confirm="Безвозвратно удалить выбранную резервную копию?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Удалить</button></form></div></td>
+</tr>{% else %}<tr><td colspan="5">Копий пока нет.</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="admin-secondary">Восстановление доступно только из командной строки, после остановки приложения. Инструкция: <code>docs/backup-and-restore.md</code>.</p>
+{% endblock %}

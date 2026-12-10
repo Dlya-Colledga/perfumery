@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% block title %}Настройки магазина{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">НАСТРОЙКИ / МАГАЗИН</p><h1>Настройки магазина</h1><p>Изменения применяются к новым заказам и публичному сайту. Стоимости оформленных заказов сохранены.</p></div></div>
+<nav class="admin-tabs" aria-label="Разделы настроек">
+{% for key,label in sections.items() %}<a href="/admin/settings?section={{ key }}" class="{{ 'active' if section==key else '' }}">{{ label }}</a>{% endfor %}
+</nav>
+{% if request.query_params.get('saved') %}<p class="admin-alert admin-alert--success" role="status">Настройки сохранены.</p>{% endif %}
+{% if error %}<p class="admin-alert" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/admin/settings/{{ section }}" class="admin-panel admin-edit">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="admin-form-grid">{% for field in rows %}
+    <div class="admin-field">
+      <label for="setting-{{ loop.index }}">{{ field.title }}</label>
+      {% if field.kind == 'bool' %}<label class="admin-switch"><input id="setting-{{ loop.index }}" type="checkbox" name="{{ field.key }}" {{ 'checked' if field.value == 'true' else '' }}> Включено</label>
+      {% elif field.kind == 'currency' %}<input id="setting-{{ loop.index }}" readonly name="{{ field.key }}" value="KGS" aria-description="Магазин работает в сомах">
+      {% elif field.kind == 'media' %}<select id="setting-{{ loop.index }}" name="{{ field.key }}"><option value="">Без собственного логотипа</option>{% for asset in assets %}<option value="{{ asset.id }}" {{ 'selected' if field.value == asset.id|string else '' }}>{{ asset.original_name }}</option>{% endfor %}</select><small class="admin-secondary">Изображения загружаются в <a href="/admin/media">медиатеку</a>.</small>
+      {% elif field.kind == 'som' %}<input id="setting-{{ loop.index }}" name="{{ field.key }}" inputmode="decimal" value="{{ field.value }}" required pattern="[0-9]+([.,][0-9]{1,2})?" aria-description="Сумма в сомах">
+      {% else %}<input id="setting-{{ loop.index }}" type="{{ 'email' if field.kind == 'email' else 'url' if field.kind == 'url' else 'text' }}" name="{{ field.key }}" maxlength="512" value="{{ field.value }}" {{ 'pattern=https://.*' if field.kind == 'url' else '' }}>{% endif %}
+    </div>
+  {% endfor %}</div>
+  <div class="admin-form-footer"><button class="admin-button" type="submit">Сохранить изменения</button></div>
+</form>
+<nav aria-label="Дополнительные настройки" class="admin-settings-links">
+  <a href="/admin/staff">Администраторы и права</a>
+  <a href="/admin/audit">Журнал действий</a>
+  <a href="/admin/backups">Резервные копии</a>
+</nav>
+{% endblock %}

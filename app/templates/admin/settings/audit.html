@@ -1,0 +1,10 @@
+{% extends 'admin/base.html' %}
+{% block title %}Журнал действий{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><a class="text-link" href="/admin/settings">← Настройки</a><h1>Журнал действий</h1><p>{{ total }} событий · История доступна только владельцу</p></div></div>
+<form class="admin-filter" method="get"><label for="audit-action">Фильтр событий</label><div><input id="audit-action" type="search" name="action" value="{{ action }}" placeholder="Например, product.update"><button type="submit">Найти</button><a href="/admin/audit">Все события</a></div></form>
+<div class="admin-panel table-scroll"><table class="admin-table"><thead><tr><th>Дата и время</th><th>Действие</th><th>Объект</th><th>Инициатор</th><th>Описание</th></tr></thead><tbody>
+{% for event in logs %}<tr><td>{{ event.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</td><td><code>{{ event.action }}</code></td><td>{{ event.entity_type }} №{{ event.entity_id or '—' }}</td><td>{{ event.actor_user_id or 'система' }}</td><td>{{ event.summary }}</td></tr>{% else %}<tr><td colspan="5">Событий не найдено</td></tr>{% endfor %}
+</tbody></table></div>
+{% if pages>1 %}<nav class="admin-pagination"><span>{{ page }} / {{ pages }}</span>{% if page>1 %}<a href="?page={{ page-1 }}&action={{ action|urlencode }}">Назад</a>{% endif %}{% if page<pages %}<a href="?page={{ page+1 }}&action={{ action|urlencode }}">Далее</a>{% endif %}</nav>{% endif %}
+{% endblock %}

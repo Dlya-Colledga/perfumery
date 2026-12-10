@@ -1,0 +1,49 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% macro field(name,label,value='',type='text',required=false) %}<label class="admin-field">{{ label }}<input name="{{ name }}" type="{{ type }}" value="{{ value if value is not none else '' }}" {% if required %}required{% endif %}></label>{% endmacro %}
+{% macro area(name,label,value='') %}<label class="admin-field wide">{{ label }}<textarea name="{{ name }}">{{ value if value is not none else '' }}</textarea></label>{% endmacro %}
+{% macro media(name,label,value) %}<label class="admin-field">{{ label }}<select name="{{ name }}"><option value="">Без изображения</option>{% for a in assets %}<option value="{{ a.id }}" {% if a.id == value %}selected{% endif %}>{{ a.original_name }} (#{{ a.id }})</option>{% endfor %}</select></label>{% endmacro %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">CMS · {{ title }}</p><h1>{{ 'Редактирование' if record else 'Создание' }}</h1></div><a class="text-link" href="/admin/{{ kind }}">К списку</a></div>
+<form class="admin-panel admin-edit" method="post" action="/admin/content/{{ kind }}/{{ record.id|string ~ '/edit' if record else 'new' }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="admin-form-grid">
+{% if kind == 'collections' %}{{ field('name','Название',record.name if record else '',required=true) }}{% else %}{{ field('title','Заголовок',record.title if record else '',required=true) }}{% endif %}
+{% if kind == 'banners' %}
+{{ field('subtitle','Подзаголовок',record.subtitle if record else '') }}
+{{ area('description','Описание',record.description if record else '') }}
+<label class="admin-field">Позиция<select name="placement">{% for p in placements %}<option value="{{ p }}" {% if record and record.placement == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+{{ field('sort_order','Порядок',record.sort_order if record else 0,'number') }}
+{{ field('link_url','Ссылка',record.link_url if record else '') }}
+{{ field('link_text','Текст кнопки',record.link_text if record else '') }}
+{{ media('media_asset_id','Изображение',record.media_asset_id if record else none) }}
+{{ media('mobile_media_asset_id','Мобильное изображение',record.mobile_media_asset_id if record else none) }}
+{{ field('starts_at','Начало (UTC)',record.starts_at.strftime('%Y-%m-%dT%H:%M') if record and record.starts_at else '', 'datetime-local') }}
+{{ field('ends_at','Окончание (UTC)',record.ends_at.strftime('%Y-%m-%dT%H:%M') if record and record.ends_at else '', 'datetime-local') }}
+<label class="admin-switch"><input type="checkbox" name="is_active" {% if not record or record.is_active %}checked{% endif %}>Активен</label>
+{% else %}
+{{ field('slug','Адрес (slug)',record.slug if record else '',required=true) }}
+<label class="admin-field">Статус<select name="status">{% for s in statuses %}<option value="{{ s }}" {% if record and record.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+{% if kind == 'collections' %}
+{{ area('description','Описание',record.description if record else '') }}
+{{ media('media_asset_id','Обложка',record.media_asset_id if record else none) }}
+{{ field('sort_order','Порядок',record.sort_order if record else 0,'number') }}
+{% else %}
+{{ area('content','Содержание (Markdown: # заголовок, **жирный**, *курсив*)',record.content if record else '') }}
+{{ field('meta_title','SEO заголовок',record.meta_title if record else '') }}
+{{ area('meta_description','SEO описание',record.meta_description if record else '') }}
+{% endif %}{% endif %}
+</div><div class="admin-form-footer"><button class="admin-button">Сохранить</button></div></form>
+{% if record and kind == 'collections' %}
+<section class="admin-panel admin-edit"><h2>Товары коллекции</h2>
+{% for item in record.products %}
+<form method="post" action="/admin/content/collections/{{ record.id }}/products" class="admin-form-grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="product_id" value="{{ item.product_id }}">
+<p>{{ item.product.name }}</p>{{ field('sort_order','Порядок',item.sort_order,'number') }}
+<button class="admin-button" name="action" value="save">Сохранить порядок</button><button class="admin-button" name="action" value="remove">Убрать</button>
+</form>{% endfor %}
+<form method="post" action="/admin/content/collections/{{ record.id }}/products" class="admin-form-grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label class="admin-field">Товар<select name="product_id" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>{{ field('sort_order','Порядок',0,'number') }}<button class="admin-button" name="action" value="save">Добавить товар</button></form></section>
+{% endif %}
+{% if record %}<form method="post" action="/admin/content/{{ kind }}/{{ record.id }}/delete"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="admin-button">Удалить запись</button></form>{% endif %}
+{% endblock %}

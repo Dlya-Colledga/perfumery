@@ -1,0 +1,26 @@
+{% extends 'admin/base.html' %}
+{% block title %}Склад{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">СКЛАД / ОСТАТКИ</p><h1>Складские остатки</h1><p>{{ total }} SKU · Все изменения сохраняются в истории движений</p></div></div>
+<form class="admin-filter" method="get" action="/admin/inventory">
+  <label for="inventory-search">Поиск и наличие</label>
+  <div><input id="inventory-search" name="q" type="search" placeholder="Товар или SKU" value="{{ q }}">
+    <select name="status" aria-label="Фильтр наличия">
+      {% for key,label in [('', 'Все остатки'),('available','В наличии'),('low','Заканчивается'),('out','Нет в наличии'),('archived','Архивные SKU')] %}<option value="{{ key }}" {{ 'selected' if status == key else '' }}>{{ label }}</option>{% endfor %}
+    </select><button type="submit">Показать</button><a href="/admin/inventory">Сбросить</a>
+  </div>
+</form>
+<div class="admin-panel table-scroll"><table class="admin-table">
+  <thead><tr><th>Товар</th><th>SKU / объём</th><th>Остаток</th><th>Порог</th><th>Статус</th><th>Изменён</th><th></th></tr></thead>
+  <tbody>{% for variant in variants %}
+  <tr>
+    <td><a class="admin-catalog-name" href="/admin/products/{{ variant.product_id }}/edit"><img src="{{ variant.product.image_url }}" loading="lazy" alt=""><span><strong>{{ variant.product.name }}</strong><small>{{ variant.product.brand.name }}</small></span></a></td>
+    <td>{{ variant.sku }}<span class="admin-secondary"> · {{ variant.volume_ml }} мл</span></td>
+    <td><strong>{{ variant.stock }}</strong></td><td>{{ variant.low_stock_threshold }}</td>
+    <td><span class="status {{ 'status-archived' if not variant.is_active else 'status-cancelled' if variant.stock == 0 else 'status-draft' if variant.stock <= variant.low_stock_threshold else 'status-published' }}">{{ 'Архив' if not variant.is_active else 'Нет в наличии' if variant.stock == 0 else 'Заканчивается' if variant.stock <= variant.low_stock_threshold else 'В наличии' }}</span></td>
+    <td>{{ last.get(variant.id).strftime('%d.%m.%Y %H:%M') if last.get(variant.id) else '—' }}</td>
+    <td><a href="/admin/inventory/{{ variant.id }}">Движения и корректировка</a></td>
+  </tr>{% else %}<tr><td colspan="7">SKU не найдены</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if pages > 1 %}<nav class="admin-pagination"><span>{{ page }} / {{ pages }}</span>{% if page>1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}">Назад</a>{% endif %}{% if page<pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}">Далее</a>{% endif %}</nav>{% endif %}
+{% endblock %}

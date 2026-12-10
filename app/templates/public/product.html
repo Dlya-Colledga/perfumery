@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% from 'components/ui.html' import money, icon, product_card, csrf, breadcrumb, flash_messages with context %}
-{% block title %}{{ product.name|default('Аромат') }} — ÉLIXIR{% endblock %}
-{% block meta_description %}{{ product.description|default('Подробности об аромате и заказ парфюмерии в ÉLIXIR.')|truncate(155) }}{% endblock %}
+{% block title %}{{ product.meta_title or product.name|default('Аромат') }} — ÉLIXIR{% endblock %}
+{% block meta_description %}{{ product.meta_description or product.short_description or product.description|default('Подробности об аромате и заказ парфюмерии в ÉLIXIR.')|truncate(155) }}{% endblock %}
+{% block head_extra %}<link rel="canonical" href="{{ product.canonical_url or '/product/' ~ product.slug }}">{% endblock %}
 {% block content %}
 {% set p_id = product.id|default(0,true) %}
 {% set p_slug = product.slug|default(p_id,true) %}
@@ -21,7 +22,7 @@
       <nav class="product-thumbnails" aria-label="Фотографии аромата">
         <a href="{{ p_image }}" data-gallery-thumb aria-current="true"><img src="{{ p_image }}" alt="{{ p_name }} — основной вид" loading="lazy"></a>
         {% for image in images %}
-          {% set image_url=image.path|default(image.url|default(image.image_url|default(image,true),true),true) %}
+          {% set image_url=image.url|default(image.path|default(image.image_url|default(image,true),true),true) %}
           {% if image_url != p_image %}
           <a href="{{ image_url }}" data-gallery-thumb><img src="{{ image_url }}" alt="{{ p_name }} — фото {{ loop.index + 1 }}" loading="lazy"></a>
           {% endif %}

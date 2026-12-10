@@ -1,0 +1,64 @@
+{% extends "admin/base.html" %}
+{% block title %}Медиатека{% endblock %}
+{% macro asset_detail(asset) %}
+  <strong class="media-filename">{{ asset.original_name }}</strong>
+  <p>{{ asset.width }} × {{ asset.height }} · {{ (asset.size_bytes / 1024)|round|int }} КБ · {{ asset.asset_type }}</p>
+  <form method="post" action="/admin/media/{{ asset.id }}/edit" class="admin-field">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="alt-{{ asset.id }}">Альтернативный текст</label>
+    <input id="alt-{{ asset.id }}" name="alt_text" value="{{ asset.alt_text }}" maxlength="255">
+    <label for="type-{{ asset.id }}">Тип</label>
+    <select id="type-{{ asset.id }}" name="asset_type">{% for t in types %}<option value="{{ t }}" {% if asset.asset_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+    <button class="admin-button" type="submit">Сохранить</button>
+  </form>
+  <details><summary>Использование ({{ refs[asset.id]|length }})</summary>
+    {% for ref in refs[asset.id] %}<p>{{ ref.table }} #{{ ref.id }} · {{ ref.field }}</p>{% else %}<p>Связей нет</p>{% endfor %}
+  </details>
+  <label class="admin-field">Ссылка на файл<input id="media-url-{{ asset.id }}" readonly value="{{ request.base_url|string|trim('/') }}{{ get_url(asset) }}"></label>
+  <button type="button" data-copy-target="media-url-{{ asset.id }}">Скопировать ссылку</button>
+  <a class="text-link" href="{{ get_url(asset) }}" target="_blank" rel="noopener">Открыть файл</a>
+  <form method="post" action="/admin/media/{{ asset.id }}/replace" enctype="multipart/form-data" data-confirm="Заменить изображение для всех связанных товаров и разделов?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="admin-field">Заменить файл (JPEG, PNG, WebP)<input type="file" name="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <button type="submit">Заменить изображение</button>
+  </form>
+  <form method="post" action="/admin/media/{{ asset.id }}/delete">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="admin-button" {% if refs[asset.id] %}disabled{% endif %}>Удалить</button>
+  </form>
+{% endmacro %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">КОНТЕНТ</p><h1>Медиатека</h1><p>{{ count }} файлов в библиотеке</p></div></div>
+{% if request.query_params.get('replaced') %}<p class="admin-alert admin-alert--success" role="status">Изображение заменено во всех связанных разделах.</p>{% endif %}
+{% if error %}<div class="admin-alert" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/admin/media/upload" enctype="multipart/form-data" class="admin-panel admin-edit">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="admin-form-grid">
+    <label class="admin-field">Изображения (до 10, каждое до 5 МБ)<input name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+    <label class="admin-field">Тип<select name="asset_type">{% for t in types %}<option value="{{ t }}" {% if t == 'general' %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    <label class="admin-field wide">Альтернативный текст<input name="alt_text" maxlength="255"></label>
+  </div><div class="admin-form-footer"><button class="admin-button">Загрузить</button></div>
+</form>
+<form method="get" class="admin-filter media-filter">
+  <label for="media-q">Поиск по названию или описанию</label>
+  <div><input id="media-q" name="q" value="{{ q }}"><select name="kind" aria-label="Тип"><option value="">Все типы</option>{% for t in types %}<option value="{{ t }}" {% if t == kind %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+  <select name="view" aria-label="Вид"><option value="grid" {% if view != 'table' %}selected{% endif %}>Сетка</option><option value="table" {% if view == 'table' %}selected{% endif %}>Таблица</option></select><button>Найти</button></div>
+</form>
+{% if not assets %}<p class="admin-empty">Изображения не найдены.</p>
+{% elif view == 'table' %}
+<div class="admin-panel table-scroll"><table><thead><tr><th>Изображение</th><th>Метаданные</th></tr></thead><tbody>
+{% for asset in assets %}<tr><td><img src="{{ get_url(asset, true) }}" alt="{{ asset.alt_text }}" width="100" loading="lazy"></td><td>{{ asset_detail(asset) }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="media-grid">
+{% for asset in assets %}<article class="admin-panel media-card">
+<img src="{{ get_url(asset,true) }}" alt="{{ asset.alt_text }}" loading="lazy" class="media-preview">
+{{ asset_detail(asset) }}</article>{% endfor %}
+</div>
+{% endif %}
+<nav class="admin-pagination" aria-label="Страницы">
+{% if page > 1 %}<a href="?q={{ q|urlencode }}&kind={{ kind|urlencode }}&view={{ view|urlencode }}&page={{ page-1 }}">Назад</a>{% endif %}
+<span>{{ page }} / {{ pages }}</span>
+{% if page < pages %}<a href="?q={{ q|urlencode }}&kind={{ kind|urlencode }}&view={{ view|urlencode }}&page={{ page+1 }}">Далее</a>{% endif %}
+</nav>
+{% endblock %}

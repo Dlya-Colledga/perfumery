@@ -6,6 +6,8 @@
 {% set cart_subtotal = subtotal if subtotal is defined else (cart.subtotal if cart is defined else 0) %}
 {% set cart_discount = discount if discount is defined else (cart.discount if cart is defined else 0) %}
 {% set cart_total = total if total is defined else (cart.total if cart is defined else 0) %}
+{% set options = delivery_options|default([{'key':'courier','label':'Курьерская доставка','fee':20000},{'key':'pickup','label':'Самовывоз','fee':0}]) %}
+{% set default_delivery = options|first if options else {'key':'courier','label':'Доставка недоступна','fee':0} %}
 <div class="page-width">
   {{ breadcrumb([{'title':'Корзина','href':'/cart'},{'title':'Оформление'}]) }}
   <div class="page-heading"><p class="eyebrow">Почти у вас</p><h1 class="display">Оформление заказа</h1><p class="section-lead">Проверьте выбранные ароматы и укажите, как с вами связаться.</p></div>
@@ -26,7 +28,7 @@
       <section class="form-card">
         <h2>02. Способ получения</h2>
         <div class="form-stack">
-          <div class="form-field"><label for="delivery_method">Доставка или самовывоз</label><select id="delivery_method" name="delivery_method" required><option value="courier">Доставка</option><option value="pickup">Самовывоз</option></select></div>
+          <div class="form-field"><label for="delivery_method">Доставка или самовывоз</label><select id="delivery_method" name="delivery_method" required>{% for option in options %}<option value="{{ option.key }}" data-fee-tyiyn="{{ option.fee }}">{{ option.label }}</option>{% endfor %}</select></div>
           <div class="form-grid">
             {{ field('city','Город',form.city|default('Бишкек',true) if form is defined else 'Бишкек','text',true,'address-level2','Например, Бишкек') }}
             {{ field('address','Адрес для курьерской доставки',form.address|default('',true) if form is defined else '','text',false,'street-address','Для самовывоза адрес можно не указывать') }}
@@ -37,12 +39,12 @@
       <section class="form-card">
         <h2>03. Способ оплаты</h2>
         <div class="form-stack">
-          <label class="radio-option"><input type="radio" name="payment_method" value="cash" checked required><span><strong>Наличными при получении</strong><small>Оплата при вручении заказа.</small></span></label>
-          <label class="radio-option"><input type="radio" name="payment_method" value="demo_online"><span><strong>Онлайн-оплата (демо)</strong><small>Учебная имитация платежа без списания денег и банковских данных.</small></span></label>
+          {% if payment_options.cash %}<label class="radio-option"><input type="radio" name="payment_method" value="cash" checked required><span><strong>Наличными при получении</strong><small>Оплата при вручении заказа.</small></span></label>{% endif %}
+          {% if payment_options.demo_online %}<label class="radio-option"><input type="radio" name="payment_method" value="demo_online" {{ 'checked' if not payment_options.cash else '' }}><span><strong>Онлайн-оплата (демо)</strong><small>Учебная имитация платежа без списания денег и банковских данных.</small></span></label>{% endif %}
         </div>
       </section>
       <p class="muted checkout-disclaimer">Нажимая «Подтвердить заказ», вы отправляете заявку на покупку выбранных товаров.</p>
-      <button type="submit" class="button button--dark button--wide">Подтвердить заказ {{ icon('arrow-right',18) }}</button>
+      <button type="submit" class="button button--dark button--wide" {{ 'disabled' if not options or not (payment_options.cash or payment_options.demo_online) else '' }}>Подтвердить заказ {{ icon('arrow-right',18) }}</button>
     </form>
     <aside class="order-summary" aria-label="Состав и сумма заказа">
       <h2>Ваш заказ</h2>
@@ -59,10 +61,10 @@
       <div class="summary-rows">
         <div><span>Товары</span><strong>{{ money(cart_subtotal) }}</strong></div>
         {% if cart_discount|int > 0 %}<div><span>Скидка</span><strong>− {{ money(cart_discount) }}</strong></div>{% endif %}
-        <div><span data-shipping-label>Доставка курьером</span><strong data-shipping-fee>{{ money(20000) }}</strong></div>
-        <div class="summary-total"><span>К оплате</span><strong data-total-tyiyn="{{ cart_total|int }}" data-total-price>{{ money(cart_total|int + 20000) }}</strong></div>
+        <div><span data-shipping-label>{{ default_delivery.label }}</span><strong data-shipping-fee>{{ money(default_delivery.fee) }}</strong></div>
+        <div class="summary-total"><span>К оплате</span><strong data-total-tyiyn="{{ cart_total|int }}" data-total-price>{{ money(cart_total|int + default_delivery.fee) }}</strong></div>
       </div>
-      <p class="summary-caption">Доставка курьером — 200 сом, самовывоз — бесплатно. Сумма к оплате зависит от выбранного способа получения.</p>
+      <p class="summary-caption">Стоимость доставки рассчитывается по действующим настройкам магазина. Итог зависит от выбранного способа получения.</p>
       <a class="text-link summary-back" href="/cart">{{ icon('arrow-left',16) }} Изменить корзину</a>
     </aside>
   </div>

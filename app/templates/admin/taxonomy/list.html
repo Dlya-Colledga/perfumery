@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/ui.html" import button %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><h1>{{ title }}</h1><p>Публикация, порядок, оформление и SEO.</p></div>{{ button("Добавить", href="/admin/" ~ kind ~ "/new") }}</div>
+<form class="admin-filter" method="get" action="/admin/{{ kind }}">
+  <label for="taxonomy-q">Название или slug</label>
+  <div><input id="taxonomy-q" name="q" type="search" maxlength="140" value="{{ q }}"><select name="status" aria-label="Статус"><option value="">Все статусы</option>{% for key,label in statuses.items() %}<option value="{{ key }}" {% if key == status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button type="submit">Показать</button><a href="/admin/{{ kind }}">Сбросить</a></div>
+</form>
+<section class="admin-panel"><div class="table-scroll"><table class="admin-table"><thead><tr><th>Обложка</th><th>Название</th>{% if kind == 'brands' %}<th>Страна</th>{% endif %}<th>Порядок</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+{% for record in records %}
+<tr><td>{% if record.media_asset %}<img src="{{ record.media_asset.thumbnail_url }}" alt="" width="48" height="48" loading="lazy">{% else %}—{% endif %}</td><td><a href="/admin/{{ kind }}/{{ record.id }}/edit"><strong>{{ record.name }}</strong></a><div class="admin-secondary">{{ record.slug }}</div></td>{% if kind == 'brands' %}<td>{{ record.country or '—' }}</td>{% endif %}<td>{{ record.sort_order }}</td><td><span class="status status-{{ record.status }}">{{ statuses[record.status] }}</span></td><td class="table-actions"><a href="/admin/{{ kind }}/{{ record.id }}/edit">Редактировать</a>{% if record.status != 'archived' %}<form method="post" action="/admin/{{ kind }}/{{ record.id }}/archive" data-confirm="Архивировать запись?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">В архив</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="{{ 6 if kind == 'brands' else 5 }}" class="admin-empty">Записей нет.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

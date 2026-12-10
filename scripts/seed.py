@@ -47,6 +47,11 @@ from app.models import (  # noqa: E402
     Review,
     User,
 )
+from app.services.inventory import change_stock  # noqa: E402
+from app.services.media import get_url, upload  # noqa: E402
+
+DEMO_IMAGES = Path(__file__).resolve().parents[1] / "data/tmp/seed-products"
+LEGACY_DEMO_IMAGES = Path(__file__).resolve().parents[1] / "app/static/images/products"
 
 PASSWORD_HASHER = PasswordHasher(
     time_cost=2,
@@ -366,15 +371,28 @@ def _seed_products(
         )
         products.append(product)
         if not db.scalar(select(ProductImage).where(ProductImage.product_id == product.id)):
-            db.add(
-                ProductImage(
-                    product_id=product.id,
-                    path=f"/static/images/products/{slug}.webp",
-                    alt_text=f"Флакон {brand.name} {name}",
-                    sort_order=0,
-                    is_primary=True,
+            demo_path = DEMO_IMAGES / f"{slug}.webp"
+            if not demo_path.is_file():
+                demo_path = LEGACY_DEMO_IMAGES / f"{slug}.webp"
+            if demo_path.is_file():
+                alt_text = f"Флакон {brand.name} {name}"
+                asset = upload(
+                    db,
+                    demo_path.read_bytes(),
+                    demo_path.name,
+                    asset_type="products",
+                    alt_text=alt_text,
                 )
-            )
+                db.add(
+                    ProductImage(
+                        product_id=product.id,
+                        media_asset_id=asset.id,
+                        path=get_url(asset),
+                        alt_text=alt_text,
+                        sort_order=0,
+                        is_primary=True,
+                    )
+                )
         for size_ml in (50, 100):
             sku = f"ELX-{slug.upper()}-{size_ml}"
             price_som = prices[brand_slug] + (index % 4) * 520
@@ -447,10 +465,17 @@ def _seed_users(db: Session) -> tuple[list[User], set[int]]:
                     first_name="Администратор",
                     last_name="ÉLIXIR",
                     role="admin",
+                    admin_role="owner",
                 )
             )
         else:
-            admin.role = "admin"
+            if admin.role != "admin":
+                raise ValueError(
+                    "ELIXIR_ADMIN_EMAIL принадлежит покупателю; выберите другой email "
+                    "для администратора"
+                )
+            if admin.admin_role is None:
+                admin.admin_role = "owner"
             try:
                 password_matches = PASSWORD_HASHER.verify(admin.password_hash, admin_password)
             except (InvalidHashError, VerificationError):
@@ -535,6 +560,7 @@ def _seed_carts_favorites_reviews(
                     title=title,
                     text=body,
                     is_approved=True,
+                    moderation_status="published",
                 )
             )
 
@@ -639,7 +665,15 @@ def _seed_orders(db: Session, users: list[User], products: list[Product], promos
             promo.used_count += 1
         if state != "cancelled":
             for _product, variant, qty in details:
-                variant.stock -= qty
+                change_stock(
+                    db,
+                    variant,
+                    -qty,
+                    movement_type="sale",
+                    actor_id=user.id,
+                    order_id=order.id,
+                    reason="Демонстрационный заказ",
+                )
 
 
 def seed() -> dict[str, int]:

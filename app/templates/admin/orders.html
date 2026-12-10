@@ -1,7 +1,28 @@
-{% extends "admin/base.html" %}
+{% extends 'admin/base.html' %}
 {% block title %}Заказы{% endblock %}
 {% block content %}
-<div class="admin-page-heading"><div><p class="eyebrow">ОБРАБОТКА ПОКУПОК</p><h1>Заказы</h1><p>Статусы проходят проверяемый маршрут от подтверждения до доставки.</p></div></div>
-<form class="admin-filter" method="get"><label for="order-id">Поиск и фильтрация</label><div><input id="order-id" name="q" value="{{ q }}" placeholder="Номер заказа"><select name="status"><option value="">Все статусы</option>{% for state, label in [('pending','Ожидает'),('confirmed','Подтверждён'),('processing','Комплектуется'),('shipped','Передан в доставку'),('delivered','Доставлен'),('cancelled','Отменён')] %}<option value="{{ state }}" {{ 'selected' if state == status else '' }}>{{ label }}</option>{% endfor %}</select><button type="submit">Найти</button></div></form>
-<div class="admin-panel table-scroll"><table class="admin-table"><thead><tr><th>Номер</th><th>Дата</th><th>Покупатель</th><th>Оплата</th><th>Статус</th><th>Итог</th><th></th></tr></thead><tbody>{% for order in orders %}<tr><td>{{ order.order_number or order.id }}</td><td>{{ order.created_at.strftime('%d.%m.%Y') if order.created_at else '' }}</td><td>{{ order.recipient_name }}</td><td>{{ order.payment_status|status_ru }}</td><td><span class="status">{{ order.status|status_ru }}</span></td><td>{{ order.total_tyiyn|som }}</td><td><a href="/admin/orders/{{ order.id }}">Открыть ↗</a></td></tr>{% else %}<tr><td colspan="7">Заказов нет</td></tr>{% endfor %}</tbody></table></div>
+<div class="admin-page-heading"><div><p class="eyebrow">ПРОДАЖИ / ЗАКАЗЫ</p><h1>Заказы</h1><p>{{ total }} заказов · Отслеживание обработки, оплаты и доставки</p></div></div>
+<form class="admin-filter" method="get"><label for="order-search">Поиск и фильтры</label>
+  <div><input id="order-search" name="q" type="search" value="{{ q }}" placeholder="Номер, имя или email">
+    <select name="status" aria-label="Статус заказа"><option value="">Все статусы</option>{% for s,label in [('pending','Ожидает'),('confirmed','Подтверждён'),('processing','Комплектуется'),('shipped','В доставке'),('delivered','Доставлен'),('cancelled','Отменён')] %}<option value="{{ s }}" {{ 'selected' if status==s else '' }}>{{ label }}</option>{% endfor %}</select>
+    <select name="payment" aria-label="Статус оплаты"><option value="">Любая оплата</option>{% for s,label in [('demo_pending','Ожидает онлайн-оплаты'),('demo_paid','Оплачен (демо)'),('cash_on_delivery','При получении')] %}<option value="{{ s }}" {{ 'selected' if payment==s else '' }}>{{ label }}</option>{% endfor %}</select>
+    <label>С <input type="date" name="date_from" value="{{ date_from }}"></label><label>По <input type="date" name="date_to" value="{{ date_to }}"></label>
+    <select name="sort" aria-label="Сортировка"><option value="newest" {{ 'selected' if sort=='newest' else '' }}>Новые</option><option value="oldest" {{ 'selected' if sort=='oldest' else '' }}>Старые</option><option value="amount_desc" {{ 'selected' if sort=='amount_desc' else '' }}>По сумме ↓</option><option value="amount_asc" {{ 'selected' if sort=='amount_asc' else '' }}>По сумме ↑</option></select>
+    <button type="submit">Найти</button><a href="/admin/orders">Сбросить</a>
+  </div>
+</form>
+<div class="admin-panel table-scroll"><table class="admin-table">
+  <thead><tr><th>Номер</th><th>Дата</th><th>Покупатель</th><th>Позиции</th><th>Сумма</th><th>Заказ</th><th>Оплата</th><th>Доставка</th></tr></thead>
+  <tbody>{% for order in orders %}
+    <tr><td><a href="/admin/orders/{{ order.id }}"><strong>{{ order.order_number or order.id }}</strong></a></td>
+    <td>{{ order.created_at.strftime('%d.%m.%Y %H:%M') if order.created_at else '—' }}</td>
+    <td>{{ order.recipient_name }}<small class="admin-secondary">{{ order.customer_email }}</small></td>
+    <td>{{ order.items|sum(attribute='quantity') }}</td><td>{{ order.total_tyiyn|som }}</td>
+    <td><span class="status status-{{ order.status }}">{{ order.status|status_ru }}</span></td>
+    <td><span class="status">{{ order.payment_status|status_ru }}</span></td>
+    <td>{{ order.delivery_method|status_ru }}</td></tr>
+    {% else %}<tr><td colspan="8">Заказов по выбранным условиям нет.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% if pages>1 %}<nav class="admin-pagination"><span>{{ page }} из {{ pages }}</span>{% if page>1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}&payment={{ payment }}&sort={{ sort }}&date_from={{ date_from }}&date_to={{ date_to }}">Назад</a>{% endif %}{% if page<pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}&payment={{ payment }}&sort={{ sort }}&date_from={{ date_from }}&date_to={{ date_to }}">Далее</a>{% endif %}</nav>{% endif %}
 {% endblock %}

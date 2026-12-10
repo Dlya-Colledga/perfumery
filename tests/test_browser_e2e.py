@@ -61,6 +61,8 @@ def _live_server(tmp_path: Path):
     env.update(
         {
             "DATABASE_URL": f"sqlite:///{tmp_path / 'browser-e2e.sqlite'}",
+            "MEDIA_ROOT": str(tmp_path / "media"),
+            "BACKUP_ROOT": str(tmp_path / "backups"),
             "ENVIRONMENT": "test",
             "DEBUG": "false",
             "SECURE_COOKIES": "false",
@@ -75,8 +77,17 @@ def _live_server(tmp_path: Path):
     base_url = f"http://127.0.0.1:{_free_port()}"
     server = subprocess.Popen(
         [
-            sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1",
-            "--port", base_url.rsplit(":", 1)[-1], "--no-access-log", "--log-level", "error",
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            base_url.rsplit(":", 1)[-1],
+            "--no-access-log",
+            "--log-level",
+            "error",
         ],
         cwd=ROOT,
         env=env,
@@ -251,8 +262,8 @@ def test_browser_e2e(tmp_path):
                         for route in ROUTES:
                             _check_layout(buyer_page, base_url, route, width, height)
                             if screenshots is not None and width in (390, 1440):
-                                page_name = "home" if route == "/" else route.strip("/").replace(
-                                    "/", "-"
+                                page_name = (
+                                    "home" if route == "/" else route.strip("/").replace("/", "-")
                                 )
                                 buyer_page.screenshot(
                                     path=str(screenshots / f"assets-{width}-{page_name}.png")

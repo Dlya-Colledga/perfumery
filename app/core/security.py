@@ -55,7 +55,7 @@ def sign_cookie(value: str) -> str:
 
 
 def verified_cookie(signed: str | None) -> str | None:
-    if not signed or signed.count(".") != 2 or len(signed) > 350:
+    if not signed or not signed.isascii() or signed.count(".") != 2 or len(signed) > 350:
         return None
     value, expires_text, signature = signed.split(".", 2)
     try:

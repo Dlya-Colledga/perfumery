@@ -5,6 +5,7 @@ Archived products, variants and users remain referenced by historical orders.
 """
 
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 from sqlalchemy import (
     Boolean,
@@ -17,10 +18,15 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, synonym
 
 from app.core.database import Base
+from app.core.settings import get_settings
+
+PRODUCT_PLACEHOLDER_URL = "/static/images/product-placeholder.svg"
+LEGACY_PRODUCT_IMAGES = Path(__file__).resolve().parent / "static/images/products"
 
 
 def utcnow() -> datetime:
@@ -41,7 +47,14 @@ class TimestampMixin:
 
 class User(TimestampMixin, Base):
     __tablename__ = "users"
-    __table_args__ = (CheckConstraint("role IN ('customer', 'admin')", name="role_valid"),)
+    __table_args__ = (
+        CheckConstraint("role IN ('customer', 'admin')", name="role_valid"),
+        CheckConstraint(
+            "admin_role IS NULL OR (role = 'admin' AND admin_role IN "
+            "('owner', 'admin', 'catalog_manager', 'order_manager'))",
+            name="admin_role_valid",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(254, collation="NOCASE"), nullable=False, unique=True)
@@ -55,6 +68,8 @@ class User(TimestampMixin, Base):
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=True, server_default="1"
     )
+
+    admin_role: Mapped[str | None] = mapped_column(String(24))
 
     sessions: Mapped[list["Session"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
@@ -86,6 +101,17 @@ class Session(Base):
 
 class Brand(TimestampMixin, Base):
     __tablename__ = "brands"
+    __table_args__ = (
+        CheckConstraint("status IN ('draft', 'published', 'archived')", name="brands_status_valid"),
+        CheckConstraint("sort_order >= 0", name="brands_sort_order_nonnegative"),
+    )
+
+    status: Mapped[str] = mapped_column(
+        String(16), default="published", server_default="published", index=True
+    )
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    meta_title: Mapped[str | None] = mapped_column(String(255))
+    meta_description: Mapped[str | None] = mapped_column(Text)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
@@ -93,18 +119,45 @@ class Brand(TimestampMixin, Base):
     country: Mapped[str | None] = mapped_column(String(100))
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     logo_path: Mapped[str | None] = mapped_column(String(512))
+    logo_media_id: Mapped[int | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT"), index=True
+    )
+    logo_media: Mapped["MediaAsset | None"] = relationship(
+        foreign_keys=[logo_media_id], lazy="selectin"
+    )
+    media_asset_id: Mapped[int | None] = mapped_column(ForeignKey("media_assets.id"), index=True)
+    media_asset: Mapped["MediaAsset | None"] = relationship(
+        foreign_keys=[media_asset_id], lazy="selectin"
+    )
 
     products: Mapped[list["Product"]] = relationship(back_populates="brand")
 
 
 class Category(TimestampMixin, Base):
     __tablename__ = "categories"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('draft', 'published', 'archived')", name="categories_status_valid"
+        ),
+        CheckConstraint("sort_order >= 0", name="categories_sort_order_nonnegative"),
+    )
+
+    status: Mapped[str] = mapped_column(
+        String(16), default="published", server_default="published", index=True
+    )
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    meta_title: Mapped[str | None] = mapped_column(String(255))
+    meta_description: Mapped[str | None] = mapped_column(Text)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     slug: Mapped[str] = mapped_column(String(140), nullable=False, unique=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
 
+    media_asset_id: Mapped[int | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT"), index=True
+    )
+    media_asset: Mapped["MediaAsset | None"] = relationship(lazy="selectin")
     products: Mapped[list["Product"]] = relationship(back_populates="category")
 
 
@@ -131,6 +184,9 @@ class FragranceNote(Base):
 class Product(TimestampMixin, Base):
     __tablename__ = "products"
     __table_args__ = (
+        CheckConstraint(
+            "status IN ('draft', 'published', 'archived')", name="product_status_valid"
+        ),
         CheckConstraint("intensity BETWEEN 1 AND 5", name="intensity_valid"),
         CheckConstraint("gender IN ('female', 'male', 'unisex')", name="gender_valid"),
         Index("ix_products_catalog", "is_active", "category_id", "brand_id"),
@@ -141,6 +197,13 @@ class Product(TimestampMixin, Base):
     slug: Mapped[str] = mapped_column(String(180), nullable=False, unique=True)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    status: Mapped[str] = mapped_column(
+        String(16), default="published", server_default="published", index=True
+    )
+    short_description: Mapped[str] = mapped_column(Text, default="", server_default="")
+    meta_title: Mapped[str | None] = mapped_column(String(255))
+    meta_description: Mapped[str | None] = mapped_column(Text)
+    canonical_url: Mapped[str | None] = mapped_column(String(512))
     brand_id: Mapped[int] = mapped_column(ForeignKey("brands.id", ondelete="RESTRICT"), index=True)
     category_id: Mapped[int] = mapped_column(
         ForeignKey("categories.id", ondelete="RESTRICT"), index=True
@@ -187,8 +250,8 @@ class Product(TimestampMixin, Base):
         """Preferred locally hosted photo for catalog templates."""
         if self.images:
             image = next((item for item in self.images if item.is_primary), self.images[0])
-            return image.path
-        return f"/static/images/products/{self.slug}.webp"
+            return image.url
+        return PRODUCT_PLACEHOLDER_URL
 
     @property
     def price_tiyn(self) -> int:
@@ -230,6 +293,7 @@ class ProductVariant(TimestampMixin, Base):
         CheckConstraint("volume_ml > 0", name="volume_positive"),
         CheckConstraint("price_tyiyn > 0", name="price_positive"),
         CheckConstraint("stock >= 0", name="stock_nonnegative"),
+        CheckConstraint("low_stock_threshold >= 0", name="low_stock_threshold_valid"),
         CheckConstraint(
             "compare_at_price_tyiyn IS NULL OR compare_at_price_tyiyn >= price_tyiyn",
             name="compare_price_valid",
@@ -246,6 +310,7 @@ class ProductVariant(TimestampMixin, Base):
     price_tyiyn: Mapped[int] = mapped_column(Integer, nullable=False)
     compare_at_price_tyiyn: Mapped[int | None] = mapped_column(Integer)
     stock: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    low_stock_threshold: Mapped[int] = mapped_column(Integer, default=5, server_default="5")
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=True, server_default="1"
     )
@@ -255,13 +320,46 @@ class ProductVariant(TimestampMixin, Base):
 
 class ProductImage(Base):
     __tablename__ = "product_images"
-    __table_args__ = (UniqueConstraint("product_id", "sort_order", name="uq_product_image_order"),)
+    __table_args__ = (
+        UniqueConstraint("product_id", "sort_order", name="uq_product_image_order"),
+        Index(
+            "uq_product_image_primary",
+            "product_id",
+            unique=True,
+            sqlite_where=text("is_primary = 1"),
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     product_id: Mapped[int] = mapped_column(
         ForeignKey("products.id", ondelete="CASCADE"), index=True
     )
     path: Mapped[str] = mapped_column(String(512), nullable=False)
+    media_asset_id: Mapped[int | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT"), index=True
+    )
+    media_asset: Mapped["MediaAsset | None"] = relationship(lazy="selectin")
+
+    @property
+    def url(self) -> str:
+        if self.media_asset:
+            return self.media_asset.url
+        # Legacy rows may survive a schema upgrade before their actual files
+        # are recovered. Never emit a broken URL or guess an unrelated image.
+        prefix = "/static/images/products/"
+        if self.path.startswith(prefix):
+            filename = self.path[len(prefix) :]
+            image = LEGACY_PRODUCT_IMAGES / filename
+            if (
+                not filename
+                or filename != Path(filename).name
+                or "\\" in filename
+                or image.is_symlink()
+                or not image.is_file()
+            ):
+                return PRODUCT_PLACEHOLDER_URL
+        return self.path
+
     alt_text: Mapped[str] = mapped_column(String(255), nullable=False, default="")
     sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     is_primary: Mapped[bool] = mapped_column(
@@ -436,6 +534,7 @@ class Order(TimestampMixin, Base):
         String(24), nullable=False, default="cash_on_delivery", server_default="cash_on_delivery"
     )
     customer_comment: Mapped[str | None] = mapped_column(Text)
+    admin_notes: Mapped[str | None] = mapped_column(Text)
     subtotal_tyiyn: Mapped[int] = mapped_column(Integer, nullable=False)
     discount_tyiyn: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default="0"
@@ -528,6 +627,10 @@ class Review(TimestampMixin, Base):
     __table_args__ = (
         UniqueConstraint("user_id", "product_id", name="uq_review_user_product"),
         CheckConstraint("rating BETWEEN 1 AND 5", name="rating_valid"),
+        CheckConstraint(
+            "moderation_status IN ('pending', 'published', 'hidden')",
+            name="review_moderation_status_valid",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -540,6 +643,9 @@ class Review(TimestampMixin, Base):
     text: Mapped[str] = mapped_column(Text, nullable=False)
     is_approved: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default="0"
+    )
+    moderation_status: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="pending", server_default="pending", index=True
     )
 
     user: Mapped["User"] = relationship(back_populates="reviews")
@@ -563,3 +669,190 @@ class PromoCodeUsage(Base):
 
     promo_code: Mapped["PromoCode"] = relationship(back_populates="usages")
     order: Mapped["Order"] = relationship()
+
+
+class MediaAsset(TimestampMixin, Base):
+    __tablename__ = "media_assets"
+    __table_args__ = (
+        CheckConstraint("size_bytes > 0", name="media_size_positive"),
+        CheckConstraint("width > 0 AND height > 0", name="media_dimensions_positive"),
+        Index("ix_media_assets_checksum", "checksum", unique=True),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    storage_key: Mapped[str] = mapped_column(String(512), unique=True)
+    thumbnail_key: Mapped[str | None] = mapped_column(String(512))
+    original_name: Mapped[str] = mapped_column(String(255))
+    mime_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int]
+    width: Mapped[int]
+    height: Mapped[int]
+    checksum: Mapped[str] = mapped_column(String(64))
+    alt_text: Mapped[str] = mapped_column(String(255), default="", server_default="")
+    asset_type: Mapped[str] = mapped_column(String(32), default="image", server_default="image")
+    uploaded_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+
+    @property
+    def url(self) -> str:
+        return f"{get_settings().media_url.rstrip('/')}/{self.storage_key}"
+
+    @property
+    def thumbnail_url(self) -> str:
+        return (
+            f"{get_settings().media_url.rstrip('/')}/{self.thumbnail_key}"
+            if self.thumbnail_key
+            else self.url
+        )
+
+
+class StockMovement(Base):
+    __tablename__ = "stock_movements"
+    __table_args__ = (
+        CheckConstraint(
+            "movement_type IN ('initial', 'adjustment', 'receipt', 'writeoff', "
+            "'sale', 'return', 'cancellation')",
+            name="movement_type_valid",
+        ),
+        CheckConstraint(
+            "stock_before >= 0 AND stock_after >= 0", name="movement_stock_nonnegative"
+        ),
+        CheckConstraint(
+            "stock_after = stock_before + quantity_delta", name="movement_stock_matches"
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    variant_id: Mapped[int] = mapped_column(
+        ForeignKey("product_variants.id", ondelete="RESTRICT"), index=True
+    )
+    movement_type: Mapped[str] = mapped_column(String(32))
+    quantity_delta: Mapped[int]
+    stock_before: Mapped[int]
+    stock_after: Mapped[int]
+    reason: Mapped[str] = mapped_column(Text, default="", server_default="")
+    order_id: Mapped[int | None] = mapped_column(
+        ForeignKey("orders.id", ondelete="RESTRICT"), index=True
+    )
+    actor_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, server_default=func.current_timestamp()
+    )
+    variant: Mapped["ProductVariant"] = relationship()
+    order: Mapped["Order | None"] = relationship()
+    actor: Mapped["User | None"] = relationship()
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    actor_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    action: Mapped[str] = mapped_column(String(80), index=True)
+    entity_type: Mapped[str] = mapped_column(String(80))
+    entity_id: Mapped[str | None] = mapped_column(String(80))
+    details: Mapped[str] = mapped_column(Text, default="", server_default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, server_default=func.current_timestamp(), index=True
+    )
+    summary: Mapped[str] = mapped_column(Text, default="", server_default="")
+    old_values: Mapped[str | None] = mapped_column(Text)
+    new_values: Mapped[str | None] = mapped_column(Text)
+    actor: Mapped["User | None"] = relationship()
+
+
+class SiteSetting(TimestampMixin, Base):
+    __tablename__ = "site_settings"
+    value_type: Mapped[str] = mapped_column(String(24), default="string", server_default="string")
+    key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    value: Mapped[str] = mapped_column(Text, default="", server_default="")
+
+
+class Banner(TimestampMixin, Base):
+    __tablename__ = "banners"
+    __table_args__ = (
+        CheckConstraint(
+            "ends_at IS NULL OR starts_at IS NULL OR ends_at > starts_at",
+            name="banner_date_range_valid",
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    subtitle: Mapped[str] = mapped_column(Text, default="", server_default="")
+    description: Mapped[str] = mapped_column(Text, default="", server_default="")
+    placement: Mapped[str] = mapped_column(String(40), default="home", server_default="home")
+    link_url: Mapped[str | None] = mapped_column(String(512))
+    link_text: Mapped[str | None] = mapped_column(String(120))
+    button_text = synonym("link_text")
+    mobile_media_asset_id: Mapped[int | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT"), index=True
+    )
+    mobile_media_asset: Mapped["MediaAsset | None"] = relationship(
+        foreign_keys=[mobile_media_asset_id], lazy="selectin"
+    )
+    media_asset_id: Mapped[int | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT"), index=True
+    )
+    media_asset: Mapped["MediaAsset | None"] = relationship(
+        foreign_keys=[media_asset_id], lazy="selectin"
+    )
+    sort_order: Mapped[int] = mapped_column(default=0, server_default="0")
+    is_active: Mapped[bool] = mapped_column(default=True, server_default="1")
+    starts_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Collection(TimestampMixin, Base):
+    __tablename__ = "collections"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('draft', 'published', 'archived')", name="collection_status_valid"
+        ),
+    )
+    status: Mapped[str] = mapped_column(String(16), default="draft", server_default="draft")
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    slug: Mapped[str] = mapped_column(String(180), unique=True)
+    description: Mapped[str] = mapped_column(Text, default="", server_default="")
+    media_asset_id: Mapped[int | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT"), index=True
+    )
+    media_asset: Mapped["MediaAsset | None"] = relationship(lazy="selectin")
+    is_active: Mapped[bool] = mapped_column(default=True, server_default="1")
+    sort_order: Mapped[int] = mapped_column(default=0, server_default="0")
+    products: Mapped[list["CollectionProduct"]] = relationship(
+        back_populates="collection",
+        cascade="all, delete-orphan",
+        order_by="CollectionProduct.sort_order",
+        lazy="selectin",
+    )
+
+
+class CollectionProduct(Base):
+    __tablename__ = "collection_products"
+    collection_id: Mapped[int] = mapped_column(
+        ForeignKey("collections.id", ondelete="CASCADE"), primary_key=True
+    )
+    product_id: Mapped[int] = mapped_column(
+        ForeignKey("products.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    sort_order: Mapped[int] = mapped_column(default=0, server_default="0")
+    collection: Mapped["Collection"] = relationship(back_populates="products")
+    product: Mapped["Product"] = relationship()
+
+
+class Page(TimestampMixin, Base):
+    __tablename__ = "pages"
+    __table_args__ = (
+        CheckConstraint("status IN ('draft', 'published', 'archived')", name="page_status_valid"),
+    )
+    status: Mapped[str] = mapped_column(String(16), default="draft", server_default="draft")
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    slug: Mapped[str] = mapped_column(String(180), unique=True)
+    content: Mapped[str] = mapped_column(Text, default="", server_default="")
+    is_published: Mapped[bool] = mapped_column(default=False, server_default="0")
+    meta_title: Mapped[str | None] = mapped_column(String(255))
+    meta_description: Mapped[str | None] = mapped_column(Text)

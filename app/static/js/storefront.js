@@ -112,9 +112,10 @@
       const address = document.querySelector('#checkout-form input[name="address"]');
       const updateShipping = () => {
         const courier = delivery.value === "courier";
-        const fee = courier ? 20000 : 0;
+        const selected = delivery.selectedOptions[0];
+        const fee = Number(selected?.dataset.feeTyiyn || 0);
         if (shipping) shipping.textContent = formatSom(fee);
-        if (shippingLabel) shippingLabel.textContent = courier ? "Доставка курьером" : "Самовывоз";
+        if (shippingLabel) shippingLabel.textContent = selected?.textContent || (courier ? "Доставка курьером" : "Самовывоз");
         if (total) total.textContent = formatSom(Number(total.dataset.totalTyiyn || 0) + fee);
         if (address) address.required = courier;
       };

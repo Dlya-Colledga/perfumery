@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from pydantic import ValidationError
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.database import get_db
@@ -21,6 +21,8 @@ from app.models import (
     Review,
 )
 from app.schemas.forms import CheckoutInput
+from app.services.content import public_product_conditions
+from app.services.site_settings import delivery_methods, truth
 from app.services.store import (
     ShopError,
     add_item,
@@ -171,6 +173,11 @@ def _checkout_view(
 ):
     cart = _current_cart(request, db)
     totals = summary(db, cart)
+    available_delivery = delivery_methods(db, totals["total"])
+    available_payment = {
+        "cash": truth(db, "payment.cash_enabled"),
+        "demo_online": truth(db, "payment.demo_enabled"),
+    }
     if not totals["items"] and not error:
         return RedirectResponse("/cart", status_code=303)
     return render(
@@ -184,6 +191,8 @@ def _checkout_view(
         subtotal=totals["subtotal"],
         discount=totals["discount"],
         total=totals["total"],
+        delivery_options=available_delivery,
+        payment_options=available_payment,
         idempotency_key=idempotency_key or random_token(),
         checkout_quote=(
             make_checkout_quote(_current_id(request), cart, totals)
@@ -338,7 +347,11 @@ def profile(request: Request, db: Db):
         select(Order).where(Order.user_id == user.id).order_by(Order.created_at.desc())
     ).all()
     favorites = db.scalars(
-        select(Favorite).where(Favorite.user_id == user.id).options(selectinload(Favorite.product))
+        select(Favorite)
+        .where(
+            Favorite.user_id == user.id, Favorite.product.has(and_(*public_product_conditions()))
+        )
+        .options(selectinload(Favorite.product))
     ).all()
     return render(request, "public/profile.html", orders=orders, favorites=favorites)
 
@@ -349,14 +362,17 @@ def favorite_page(request: Request, db: Db):
         return RedirectResponse("/auth/login?next=/favorites", status_code=303)
     favorites = db.scalars(
         select(Favorite)
-        .where(Favorite.user_id == _current_id(request))
+        .where(
+            Favorite.user_id == _current_id(request),
+            Favorite.product.has(and_(*public_product_conditions())),
+        )
         .options(selectinload(Favorite.product).selectinload(Product.variants))
     ).all()
     return render(
         request,
         "public/favorites.html",
         favorites=favorites,
-        products=[item.product for item in favorites if item.product.is_active],
+        products=[item.product for item in favorites],
     )
 
 
@@ -364,13 +380,15 @@ def favorite_page(request: Request, db: Db):
 def favorite_toggle(request: Request, db: Db, product_id: Annotated[int, Form()]):
     if _current_id(request) is None:
         return RedirectResponse("/auth/login?next=/favorites", status_code=303)
-    product = db.get(Product, product_id)
-    if not product or not product.is_active:
-        raise HTTPException(status_code=404, detail="Аромат не найден")
     current = db.get(Favorite, (_current_id(request), product_id))
     if current:
         db.delete(current)
     else:
+        product = db.scalar(
+            select(Product.id).where(Product.id == product_id, *public_product_conditions())
+        )
+        if product is None:
+            raise HTTPException(status_code=404, detail="Аромат не найден")
         db.add(Favorite(user_id=_current_id(request), product_id=product_id))
     db.commit()
     referer = request.headers.get("referer", "")
@@ -428,6 +446,7 @@ def review_submit(
         review.rating = rating
         review.text = text.strip()
         review.is_approved = False
+        review.moderation_status = "pending"
     else:
         db.add(
             Review(
@@ -436,6 +455,7 @@ def review_submit(
                 rating=rating,
                 text=text.strip(),
                 is_approved=False,
+                moderation_status="pending",
             )
         )
     db.commit()

@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block title %}Товары{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/css/admin-products.css">{% endblock %}
+{% block content %}
+<div class="admin-page-heading">
+  <div><p class="eyebrow">КАТАЛОГ / ТОВАРЫ</p><h1>Товары</h1><p>{{ total }} записей · Редактирование, публикация и архивирование</p></div>
+  <a class="admin-button" href="/admin/products/new">Добавить товар</a>
+</div>
+<form class="admin-filter admin-products-filter" method="get" action="/admin/products">
+  <label for="catalog-search">Поиск товаров</label>
+  <div>
+    <input id="catalog-search" name="q" type="search" value="{{ q }}" placeholder="Название или адрес страницы">
+    <select name="status" aria-label="Статус публикации">
+      {% for val,label in [('', 'Все статусы'), ('published','Опубликован'), ('draft','Черновик'), ('archived','Архив')] %}<option value="{{ val }}" {{ 'selected' if status == val else '' }}>{{ label }}</option>{% endfor %}
+    </select>
+    <select name="brand_id" aria-label="Бренд"><option value="">Все бренды</option>{% for brand in brands %}<option value="{{ brand.id }}" {{ 'selected' if brand_id == brand.id else '' }}>{{ brand.name }}</option>{% endfor %}</select>
+    <select name="category_id" aria-label="Категория"><option value="">Все категории</option>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if category_id == category.id else '' }}>{{ category.name }}</option>{% endfor %}</select>
+    <select name="sort" aria-label="Сортировка"><option value="updated" {{ 'selected' if sort == 'updated' else '' }}>Последние изменения</option><option value="new" {{ 'selected' if sort == 'new' else '' }}>Новые</option><option value="name" {{ 'selected' if sort == 'name' else '' }}>По названию</option><option value="status" {{ 'selected' if sort == 'status' else '' }}>По статусу</option></select>
+    <button type="submit">Применить</button>
+    <a href="/admin/products">Сбросить</a>
+  </div>
+</form>
+<form method="post" action="/admin/products/bulk" data-bulk-products>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="admin-bulk-toolbar admin-panel">
+    <strong data-selected-count aria-live="polite">Выбрано: 0</strong>
+    <label for="bulk-action" class="sr-only">Массовое действие</label>
+    <select id="bulk-action" name="action" required>
+      <option value="">Действие с выбранными товарами</option>
+      <option value="publish">Опубликовать</option>
+      <option value="draft">Переместить в черновики</option>
+      <option value="archive">Архивировать</option>
+      <option value="category">Изменить категорию</option>
+    </select>
+    <label for="bulk-category" class="sr-only">Новая категория</label>
+    <select id="bulk-category" name="category_id"><option value="">Категория для переноса</option>{% for category in categories %}<option value="{{ category.id }}">{{ category.name }}</option>{% endfor %}</select>
+    <button type="submit" class="admin-button" data-confirm="Применить действие к выбранным товарам?">Применить</button>
+  </div>
+  <div class="admin-panel table-scroll">
+    <table class="admin-table admin-catalog-table">
+      <thead><tr><th><label><span class="sr-only">Выбрать все на странице</span><input type="checkbox" data-select-all></label></th><th>Товар</th><th>Бренд / категория</th><th>Цена</th><th>SKU</th><th>Остаток</th><th>Статус</th><th>Действие</th></tr></thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td><label><span class="sr-only">Выбрать {{ product.name }}</span><input type="checkbox" name="selected" value="{{ product.id }}" data-select-item></label></td>
+          <td><a class="admin-catalog-name" href="/admin/products/{{ product.id }}/edit"><img src="{{ product.image_url }}" alt="" loading="lazy"><span><strong>{{ product.name }}</strong><small>{{ product.slug }}</small></span></a></td>
+          <td>{{ product.brand.name if product.brand else '—' }}<small class="admin-secondary">{{ product.category.name if product.category else '—' }}</small></td>
+          <td>{{ product.price_tyiyn|som if product.variants else '—' }}</td>
+          <td>{{ product.variants|length }}</td>
+          <td>{{ product.variants|sum(attribute='stock') }}</td>
+          <td><span class="status status-{{ product.status }}">{{ {'published':'Опубликован','draft':'Черновик','archived':'Архив'}.get(product.status, '—') }}</span></td>
+          <td><a href="/admin/products/{{ product.id }}/edit">Редактировать</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="admin-empty">Товары не найдены. Измените условия поиска или добавьте новый товар.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</form>
+{% if pages > 1 %}<nav class="admin-pagination" aria-label="Страницы каталога"><span>Страница {{ page }} из {{ pages }}</span>{% if page > 1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}&sort={{ sort }}">Назад</a>{% endif %}{% if page < pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}&sort={{ sort }}">Вперёд</a>{% endif %}</nav>{% endif %}
+{% endblock %}

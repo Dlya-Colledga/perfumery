@@ -1,17 +1,37 @@
 {% extends "admin/base.html" %}
+{% from "admin/components/ui.html" import button %}
 {% block title %}Обзор{% endblock %}
 {% block content %}
-<div class="admin-page-heading"><div><p class="eyebrow">ОБЩАЯ КАРТИНА</p><h1>Панель управления</h1><p>Реальные показатели заказов и склада из базы данных.</p></div></div>
+<div class="admin-page-heading"><div><h1>Обзор магазина</h1><p>Показатели продаж и состояния магазина.</p></div>{{ button("Открыть магазин ↗", href="/", variant="secondary") }}</div>
+<form class="admin-period" method="get" action="/admin">
+  <label>Период<select name="period" data-period-select>{% for value,label in [('today','Сегодня'),('7days','Последние 7 дней'),('30days','Последние 30 дней'),('month','Текущий месяц'),('custom','Другой период')] %}<option value="{{ value }}" {% if period == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>С<input type="date" name="start" value="{{ start }}"></label>
+  <label>По<input type="date" name="end" value="{{ end }}"></label>
+  {{ button("Применить") }}
+  <small>Даты по Бишкеку. Для своих дат выберите «Другой период».</small>
+</form>
 <section class="admin-metrics" aria-label="Ключевые показатели">
-  <div class="metric"><span>Заказы</span><strong>{{ metrics.orders }}</strong></div>
-  <div class="metric"><span>Покупатели</span><strong>{{ metrics.customers }}</strong></div>
-  <div class="metric"><span>Ароматы в продаже</span><strong>{{ metrics.products }}</strong></div>
-  <div class="metric"><span>Выручка доставленных</span><strong>{{ metrics.revenue|som }}</strong></div>
+  {% for key,label,money in [('revenue','Выручка доставленных',true),('orders','Заказы за период',false),('aov','Средний чек доставленных',true),('customers','Новые покупатели',false),('products','Товары в продаже',false),('low_stock','SKU с низким остатком',false)] %}
+    {% if key in metrics %}<div class="metric"><span>{{ label }}</span><strong>{{ (metrics[key]|som) if money else metrics[key] }}</strong></div>{% endif %}
+  {% endfor %}
 </section>
-<div class="admin-panels">
-  <section class="admin-panel"><div class="panel-heading"><h2>Последние заказы</h2><a href="/admin/orders">Все заказы ↗</a></div><div class="table-scroll"><table><thead><tr><th>№</th><th>Получатель</th><th>Статус</th><th>Сумма</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td><a href="/admin/orders/{{ order.id }}">{{ order.order_number or order.id }}</a></td><td>{{ order.recipient_name }}</td><td><span class="status">{{ order.status|status_ru }}</span></td><td>{{ order.total_tyiyn|som }}</td></tr>{% else %}<tr><td colspan="4">Заказов пока нет</td></tr>{% endfor %}</tbody></table></div></section>
-  <section class="admin-panel"><div class="panel-heading"><h2>Низкие остатки</h2><a href="/admin/variants">Управление складом ↗</a></div><div class="table-scroll"><table><thead><tr><th>SKU</th><th>Объём</th><th>Остаток</th></tr></thead><tbody>{% for variant in low_stock %}<tr><td>{{ variant.sku }}</td><td>{{ variant.volume_ml }} мл</td><td><span class="stock-low">{{ variant.stock }}</span></td></tr>{% else %}<tr><td colspan="3">Все товары в наличии</td></tr>{% endfor %}</tbody></table></div></section>
-  <section class="admin-panel"><div class="panel-heading"><h2>Популярные товары</h2></div><div class="table-scroll"><table><thead><tr><th>Товар</th><th>Продано</th></tr></thead><tbody>{% for name, qty in top_products %}<tr><td>{{ name }}</td><td>{{ qty }}</td></tr>{% else %}<tr><td colspan="2">Нет завершённых продаж</td></tr>{% endfor %}</tbody></table></div></section>
-  <section class="admin-panel"><div class="panel-heading"><h2>Продажи по датам</h2></div><div class="table-scroll"><table><thead><tr><th>Дата</th><th>Выручка</th></tr></thead><tbody>{% for day, amount in sales_by_day %}<tr><td>{{ day }}</td><td>{{ amount|som }}</td></tr>{% else %}<tr><td colspan="2">Нет завершённых продаж</td></tr>{% endfor %}</tbody></table></div></section>
+{% if 'revenue' in metrics %}
+<section class="admin-panel admin-sales-panel">
+  <div class="panel-heading"><div><h2>Продажи по дням</h2><p class="admin-muted">Доставленные заказы по дате оформления · сом</p></div><strong>{{ metrics.revenue|som }}</strong></div>
+  <div class="admin-chart" role="img" aria-label="Выручка за каждый день периода. Точные значения в таблице ниже.">
+    <div class="chart-layout"><div class="chart-axis" aria-hidden="true">{% for value in chart_ticks %}<span>{{ value|som }}</span>{% endfor %}</div><svg viewBox="0 0 720 180" preserveAspectRatio="none" aria-hidden="true">
+      {% for y in [20,60,100,140,179] %}<line x1="0" y1="{{ y }}" x2="720" y2="{{ y }}" class="chart-grid"/>{% endfor %}
+      {% set step = 720 / (bars|length) %}
+      {% for day, amount, height in bars %}<rect x="{{ loop.index0 * step + step * 0.12 }}" y="{{ 179 - height * 1.59 }}" width="{{ step * 0.76 }}" height="{{ height * 1.59 }}" rx="2" class="chart-bar"><title>{{ day }}: {{ amount|som }}</title></rect>{% endfor %}
+    </svg>
+    <div class="admin-chart-labels"><span>{{ start }}</span><span>{{ end }}</span></div></div>
+  </div>
+  <details class="admin-chart-data"><summary>Точные значения по датам</summary><div class="table-scroll"><table><thead><tr><th>Дата</th><th>Выручка</th></tr></thead><tbody>{% for day,amount in sales_by_day %}<tr><td>{{ day }}</td><td>{{ amount|som }}</td></tr>{% endfor %}</tbody></table></div></details>
+</section>
+{% endif %}
+<div class="admin-panels dashboard-panels">
+  {% if 'orders' in metrics %}<section class="admin-panel"><div class="panel-heading"><h2>Последние заказы</h2><a href="/admin/orders">Все заказы ↗</a></div><div class="table-scroll dashboard-orders-scroll" tabindex="0" role="region" aria-label="Последние заказы, таблица"><table class="dashboard-orders"><thead><tr><th>№</th><th>Получатель</th><th>Статус</th><th>Сумма</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td><a href="/admin/orders/{{ order.id }}">{{ order.order_number or order.id }}</a></td><td>{{ order.recipient_name }}</td><td><span class="status status-{{ order.status }}">{{ order.status|status_ru }}</span></td><td class="dashboard-money">{{ order.total_tyiyn|som }}</td></tr>{% else %}<tr><td colspan="4">Заказов за период нет</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+  {% if 'low_stock' in metrics %}<section class="admin-panel"><div class="panel-heading"><h2>Низкие остатки</h2><a href="/admin/inventory">Склад ↗</a></div><div class="table-scroll"><table><thead><tr><th>SKU</th><th>Объём</th><th>Остаток / порог</th></tr></thead><tbody>{% for variant in low_stock %}<tr><td><a href="/admin/inventory/{{ variant.id }}">{{ variant.sku }}</a></td><td>{{ variant.volume_ml }} мл</td><td><span class="stock-low">{{ variant.stock }}</span> / {{ variant.low_stock_threshold }}</td></tr>{% else %}<tr><td colspan="3">Нет SKU с низким остатком</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+  {% if 'orders' in metrics %}<section class="admin-panel"><div class="panel-heading"><h2>Популярные товары</h2></div><div class="table-scroll"><table><thead><tr><th>Товар</th><th>Продано, шт.</th></tr></thead><tbody>{% for name, qty in top_products %}<tr><td>{{ name }}</td><td>{{ qty }}</td></tr>{% else %}<tr><td colspan="2">Нет доставленных заказов за период</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
 </div>
 {% endblock %}

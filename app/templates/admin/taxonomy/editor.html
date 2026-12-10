@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/ui.html" import button %}
+{% block title %}{{ record.name if record else singular }}{% endblock %}
+{% macro field(name,label,limit,required=false) %}<label class="admin-field">{{ label }}<input name="{{ name }}" maxlength="{{ limit }}" value="{{ values.get(name) or '' }}" {% if required %}required{% endif %}></label>{% endmacro %}
+{% macro picker(name,label) %}
+<fieldset class="admin-panel media-card">
+  <legend>{{ label }}</legend>
+  <label class="admin-switch"><input type="radio" name="{{ name }}" value="" {% if not values.get(name) %}checked{% endif %}> Без изображения</label>
+  <details {% if values.get(name) %}open{% endif %}><summary>Выбрать из медиатеки ({{ assets|length }})</summary>
+    <div class="media-grid">
+      {% for asset in assets %}<label class="media-card admin-panel"><img class="media-preview" src="{{ asset.thumbnail_url }}" alt="{{ asset.alt_text }}" loading="lazy"><span class="admin-switch"><input type="radio" name="{{ name }}" value="{{ asset.id }}" {% if values.get(name)|string == asset.id|string %}checked{% endif %}><span class="media-filename">{{ asset.original_name }}</span></span></label>{% else %}<p>Медиатека пуста.</p>{% endfor %}
+    </div>
+  </details>
+  <a class="text-link" href="/admin/media" target="_blank" rel="noopener">Загрузить в медиатеку ↗</a>
+</fieldset>
+{% endmacro %}
+{% block content %}
+<div class="admin-page-heading"><div><a href="/admin/{{ kind }}" class="text-link">← {{ title }}</a><h1>{{ record.name if record else 'Новая запись' }}</h1><p>{{ singular }} · оформление и публикация</p></div>{% if record %}<span class="status status-{{ record.status }}">{{ statuses[record.status] }}</span>{% endif %}</div>
+{% if request.query_params.get('saved') %}<p role="status">Изменения сохранены.</p>{% endif %}
+{% if error %}<div class="admin-alert" role="alert">{{ error }}</div>{% endif %}
+<form class="admin-panel admin-edit" method="post" action="/admin/{{ kind }}/{{ record.id|string ~ '/edit' if record else 'new' }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="admin-form-grid">
+    {{ field('name','Название',120,true) }}
+    <label class="admin-field">Slug<input name="slug" maxlength="140" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="{{ values.get('slug') or '' }}" required></label>
+    {% if kind == 'brands' %}{{ field('country','Страна',100) }}{% endif %}
+    <label class="admin-field">Порядок<input name="sort_order" type="number" min="0" max="999999999" value="{{ values.get('sort_order',0) }}" required></label>
+    <label class="admin-field">Статус<select name="status">{% for key,label in statuses.items() %}<option value="{{ key }}" {% if values.get('status') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label class="admin-field wide">Описание<textarea name="description" maxlength="20000">{{ values.get('description') or '' }}</textarea></label>
+    {{ picker('media_asset_id','Обложка') }}
+    {% if kind == 'brands' %}{{ picker('logo_media_id','Логотип') }}{% endif %}
+    {{ field('meta_title','SEO-заголовок',255) }}
+    <label class="admin-field wide">SEO-описание<textarea name="meta_description" maxlength="320" rows="3">{{ values.get('meta_description') or '' }}</textarea></label>
+  </div>
+  <div class="admin-form-footer"><a class="text-link" href="/admin/{{ kind }}">Отмена</a>{{ button('Сохранить') }}</div>
+</form>
+{% if record and record.status != 'archived' %}
+<form method="post" action="/admin/{{ kind }}/{{ record.id }}/archive" data-confirm="Архивировать запись?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">{{ button('Переместить в архив',variant='secondary') }}<p class="admin-muted">Товары и связи сохраняются. Статус можно изменить позже.</p></form>
+{% endif %}
+{% endblock %}

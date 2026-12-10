@@ -25,10 +25,32 @@ from app.models import (
     PromoCodeUsage,
     User,
 )
+from app.services.content import public_product_conditions
+from app.services.inventory import change_stock
+from app.services.site_settings import get_delivery_fee, truth
 
 
 class ShopError(ValueError):
     """A business rule blocked the action."""
+
+
+def _available_for_sale(db: Session, variant: ProductVariant | None) -> bool:
+    """Apply the same publication rules as the storefront at purchase time.
+
+    The check is repeated at checkout under BEGIN IMMEDIATE because a product,
+    brand or category may have been archived after entering the cart.
+    """
+    if not variant or not variant.is_active:
+        return False
+    return (
+        db.scalar(
+            select(Product.id).where(
+                Product.id == variant.product_id,
+                *public_product_conditions(),
+            )
+        )
+        is not None
+    )
 
 
 STATUS_TRANSITIONS = {
@@ -68,7 +90,7 @@ def merge_guest_cart(db: Session, user_id: int, guest_token: str | None) -> None
     registered = cart_for(db, user_id, None)
     for line in list(guest.items):
         variant = db.get(ProductVariant, line.variant_id)
-        if variant is None or not variant.is_active or not variant.product.is_active:
+        if not _available_for_sale(db, variant):
             continue
         existing = next(
             (item for item in registered.items if item.variant_id == line.variant_id), None
@@ -94,7 +116,7 @@ def add_item(db: Session, cart: Cart, variant_id: int, quantity: int) -> None:
     if not 1 <= quantity <= 99:
         raise ShopError("Количество должно быть от 1 до 99")
     variant = db.get(ProductVariant, variant_id)
-    if not variant or not variant.is_active or not variant.product.is_active:
+    if not _available_for_sale(db, variant):
         raise ShopError("Этот вариант больше не продаётся")
     line = db.scalar(
         select(CartItem).where(CartItem.cart_id == cart.id, CartItem.variant_id == variant_id)
@@ -122,7 +144,7 @@ def set_item_quantity(db: Session, cart: Cart, variant_id: int, quantity: int) -
     if quantity > 99:
         raise ShopError("Максимальное количество — 99")
     variant = db.get(ProductVariant, variant_id)
-    if not variant or not variant.is_active or quantity > variant.stock:
+    if not _available_for_sale(db, variant) or quantity > variant.stock:
         raise ShopError("На складе недостаточно товара")
     line.quantity = quantity
     db.flush()
@@ -259,6 +281,8 @@ def make_checkout_quote(user_id: int, cart: Cart, totals: dict) -> str:
 def verify_checkout_quote(quote: str, user_id: int, cart: Cart, totals: dict) -> None:
     """The browser never supplies a price; it only proves which quote was shown."""
     try:
+        if not quote.isascii():
+            raise ValueError("Invalid quote encoding")
         pieces = quote.split(".")
         if len(pieces) != 9:
             raise ValueError("Invalid quote structure")
@@ -334,13 +358,16 @@ def checkout(
                 raise ShopError("Корзина пуста")
             for line in totals["items"]:
                 variant = line["variant"]
-                if (
-                    not variant.is_active
-                    or not variant.product.is_active
-                    or variant.stock < line["quantity"]
-                ):
+                if not _available_for_sale(db, variant) or variant.stock < line["quantity"]:
                     raise ShopError(f"Недостаточный остаток для {variant.sku}")
-            delivery_fee = 20_000 if delivery_method == "courier" else 0
+            try:
+                delivery_fee = get_delivery_fee(db, delivery_method, totals["total"])
+            except ValueError as exc:
+                raise ShopError(str(exc)) from exc
+            if payment_method == "cash" and not truth(db, "payment.cash_enabled"):
+                raise ShopError("Оплата при получении сейчас недоступна")
+            if payment_method == "demo_online" and not truth(db, "payment.demo_enabled"):
+                raise ShopError("Демонстрационная онлайн-оплата сейчас недоступна")
             order = Order(
                 user_id=user_id,
                 status="pending",
@@ -387,7 +414,15 @@ def checkout(
                         line_total_tyiyn=line["line_total"] - line_discount,
                     )
                 )
-                variant.stock -= line["quantity"]
+                change_stock(
+                    db,
+                    variant,
+                    -line["quantity"],
+                    movement_type="sale",
+                    actor_id=user_id,
+                    order_id=order.id,
+                    reason="Оформление заказа",
+                )
             db.add(
                 OrderStatusHistory(
                     order_id=order.id,
@@ -441,7 +476,15 @@ def transition_order(
             for item in order.items:
                 variant = locked.get(ProductVariant, item.variant_id) if item.variant_id else None
                 if variant:
-                    variant.stock += item.quantity
+                    change_stock(
+                        locked,
+                        variant,
+                        item.quantity,
+                        movement_type="cancellation",
+                        actor_id=actor_id,
+                        order_id=order.id,
+                        reason="Отмена заказа",
+                    )
             if order.promo_code_id:
                 code = locked.get(PromoCode, order.promo_code_id)
                 if code and code.used_count > 0:

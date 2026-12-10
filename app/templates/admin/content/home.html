@@ -1,0 +1,16 @@
+{% extends 'admin/base.html' %}
+{% block title %}Контент главной{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">CMS</p><h1>Главная страница</h1><p>Управляйте витриной и предложениями.</p></div><a class="admin-button" href="/">Открыть витрину</a></div>
+<p><a class="admin-button" href="/admin/banners">Баннеры</a> <a class="admin-button" href="/admin/collections">Коллекции</a> <a class="admin-button" href="/admin/pages">Страницы</a></p>
+<form class="admin-panel admin-edit" method="post" action="/admin/content/home">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="admin-form-grid">
+{% for key,label in [('hero_title','Заголовок главной'),('hero_description','Описание'),('featured_title','Подборка'),('new_title','Новинки'),('offers_title','Предложения')] %}
+<label class="admin-field">{{ label }}<input name="{{ key }}" value="{{ settings[key] }}" maxlength="1000"></label>
+{% endfor %}
+<label class="admin-field">Коллекция предложений<select name="offers_collection"><option value="">Товары со скидкой</option>{% for c in collections %}<option value="{{ c.id }}" {% if settings.offers_collection == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+{% set labels = {'intro':'Философия','featured':'Подборка','finder':'Подбор аромата','new':'Новинки','offers':'Предложения','collections':'Коллекции','statement':'Манифест','gift':'Подарки','pages':'Информация'} %}
+{% for section in sections %}<label class="admin-switch"><input type="checkbox" name="show_{{ section }}" {% if settings['show_'~section] == '1' %}checked{% endif %}>{{ labels[section] }}</label>{% endfor %}
+</div><div class="admin-form-footer"><button class="admin-button">Сохранить</button></div></form>
+{% endblock %}

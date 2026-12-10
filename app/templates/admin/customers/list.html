@@ -1,0 +1,10 @@
+{% extends 'admin/base.html' %}
+{% block title %}Покупатели{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">КЛИЕНТЫ / ПОКУПАТЕЛИ</p><h1>Покупатели</h1><p>{{ total }} учётных записей покупателей</p></div></div>
+<form class="admin-filter" method="get"><label for="customer-q">Поиск</label><div><input id="customer-q" type="search" name="q" value="{{ q }}" placeholder="Имя или email"><select name="status" aria-label="Статус"><option value="">Все</option><option value="active" {{ 'selected' if status=='active' else '' }}>Активные</option><option value="blocked" {{ 'selected' if status=='blocked' else '' }}>Заблокированные</option></select><button>Найти</button></div></form>
+<div class="admin-panel table-scroll"><table class="admin-table"><thead><tr><th>Покупатель</th><th>Контакты</th><th>Регистрация</th><th>Статус</th><th></th></tr></thead><tbody>
+{% for customer in customers %}<tr><td>{{ customer.first_name }} {{ customer.last_name }}</td><td>{{ customer.email }}<small class="admin-secondary">{{ customer.phone or '—' }}</small></td><td>{{ customer.created_at.strftime('%d.%m.%Y') }}</td><td><span class="status {{ 'status-published' if customer.is_active else 'status-archived' }}">{{ 'Активен' if customer.is_active else 'Заблокирован' }}</span></td><td><a href="/admin/customers/{{ customer.id }}">Открыть карточку</a></td></tr>{% else %}<tr><td colspan="5">Покупатели не найдены.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if pages>1 %}<nav class="admin-pagination"><span>{{ page }} / {{ pages }}</span>{% if page>1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}">Назад</a>{% endif %}{% if page<pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}">Далее</a>{% endif %}</nav>{% endif %}
+{% endblock %}

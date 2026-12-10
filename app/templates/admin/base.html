@@ -3,34 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f5ef">
+  <meta name="theme-color" content="#f4f5f6">
   <title>{% block title %}Панель управления{% endblock %} · ÉLIXIR</title>
   <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/admin.css">
+  {% block head_extra %}{% endblock %}
   <script defer src="/static/js/admin.js"></script>
 </head>
 <body class="admin-body">
+{% set shell = admin_shell(request) %}
+{% macro navigation() %}
+  {% for group, items in shell.groups %}
+    {% if group %}<p class="admin-nav-label">{{ group }}</p>{% endif %}
+    {% for url, label, icon in items %}
+    <a href="{{ url }}" title="{{ label }}" aria-label="{{ label }}" class="admin-nav-item{% if shell.active[0] == url %} active{% endif %}" {% if shell.active[0] == url %}aria-current="page"{% endif %}><span class="admin-nav-icon" aria-hidden="true">{{ icon }}</span><span class="admin-nav-text">{{ label }}</span></a>
+    {% endfor %}
+  {% endfor %}
+{% endmacro %}
 <a class="admin-skip" href="#admin-main">К содержимому</a>
 <div class="admin-shell">
   <aside class="admin-sidebar">
-    <a href="/admin" class="admin-brand">ÉLIXIR <small>УПРАВЛЕНИЕ</small></a>
-    <nav aria-label="Разделы административной панели">
-    {% for url, label in nav %}
-      <a href="{{ url }}" class="admin-nav-item {{ 'active' if request.url.path == url else '' }}">{{ label }}</a>
-    {% endfor %}
-    </nav>
-    <a class="admin-store-link" href="/">Вернуться в магазин ↗</a>
+    <div class="admin-brand-row"><a href="/admin" class="admin-brand" aria-label="ÉLIXIR, обзор"><span>É</span><b>LIXIR</b></a><button type="button" class="admin-icon-button admin-collapse" data-sidebar-toggle aria-label="Свернуть боковую панель" aria-controls="admin-nav" aria-expanded="true" hidden>«</button></div>
+    <nav id="admin-nav" aria-label="Разделы административной панели">{{ navigation() }}</nav>
+    <a class="admin-store-link admin-nav-item" href="/" title="Открыть магазин"><span class="admin-nav-icon" aria-hidden="true">↗</span><span class="admin-nav-text">Открыть магазин</span></a>
   </aside>
   <div class="admin-workspace">
     <header class="admin-topbar">
-      <details class="admin-mobile-menu"><summary>Разделы</summary><nav>{% for url, label in nav %}<a href="{{ url }}">{{ label }}</a>{% endfor %}</nav></details>
-      <span>Администрирование магазина</span>
-      <span class="admin-topbar__user">{{ current_user.first_name if current_user else 'Администратор' }}</span>
+      <details class="admin-mobile-menu admin-dropdown"><summary aria-label="Разделы меню">☰</summary><nav aria-label="Мобильная навигация">{{ navigation() }}<a class="admin-nav-item" href="/">Открыть магазин ↗</a></nav></details>
+      <form class="admin-global-search" method="get" action="/admin/search" role="search"><label for="admin-search" class="sr-only">Поиск по магазину</label><input id="admin-search" name="q" type="search" maxlength="100" placeholder="Поиск по магазину…" autocomplete="off" {% if request.url.path == '/admin/search' %}value="{{ q }}"{% endif %} required><button type="submit" aria-label="Найти">⌕</button></form>
+      <div class="admin-top-actions">
+        <details class="admin-dropdown admin-notifications">
+          <summary aria-label="Уведомления, {{ shell.alerts|sum(attribute=2) }} событий"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>{% if shell.alerts %}<span class="admin-alert-count">{{ shell.alerts|sum(attribute=2) }}</span>{% endif %}</summary>
+          <div class="admin-dropdown-panel"><strong>Уведомления</strong>{% for url,label,count in shell.alerts %}<a href="{{ url }}">{{ label }} <b>{{ count }}</b></a>{% else %}<p>Новых уведомлений нет.</p>{% endfor %}</div>
+        </details>
+        <details class="admin-dropdown admin-user-menu">
+          <summary aria-label="Меню пользователя {{ current_user.first_name }}"><span class="admin-avatar" aria-hidden="true">{{ current_user.first_name[:1]|upper }}</span><span class="admin-user-name">{{ current_user.first_name }}</span></summary>
+          <div class="admin-dropdown-panel"><strong>{{ current_user.first_name }} {{ current_user.last_name }}</strong><small>{{ current_user.email }}</small><a href="/profile">Мой профиль</a><form method="post" action="/auth/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="admin-menu-action" type="submit">Выйти</button></form></div>
+        </details>
+      </div>
     </header>
-    <main id="admin-main" class="admin-content">
+    <main id="admin-main" class="admin-content" tabindex="-1">
+      <nav class="admin-breadcrumb" aria-label="Хлебные крошки"><a href="/admin">Управление</a><span aria-hidden="true">/</span><a href="{{ shell.active[0] }}" aria-current="page">{{ shell.active[1] }}</a></nav>
       {% block content %}{% endblock %}
     </main>
   </div>
 </div>
+<div id="admin-announcement" class="admin-announcement" role="status" aria-atomic="true"></div>
 </body>
 </html>

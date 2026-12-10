@@ -1,0 +1,10 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><p class="eyebrow">CMS</p><h1>{{ title }}</h1><p>{{ records|length }} записей</p></div><a class="admin-button" href="/admin/content/{{ kind }}/new">Создать</a></div>
+<p><a class="text-link" href="/admin/content">Главная страница</a></p>
+<div class="admin-panel table-scroll"><table class="admin-table"><thead><tr><th>Название</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.name if kind == 'collections' else r.title }}</td><td>{% if kind == 'banners' %}{{ r.placement }} · {{ 'Активен' if r.is_active else 'Выключен' }}{% else %}{{ r.status }}{% endif %}</td><td class="table-actions"><a href="/admin/content/{{ kind }}/{{ r.id }}/edit">Редактировать</a>{% if kind != 'banners' and r.status == 'published' %} · <a href="/{{ kind }}/{{ r.slug }}">Открыть</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="3">Записей пока нет.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

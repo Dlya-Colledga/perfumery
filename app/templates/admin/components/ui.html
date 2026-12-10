@@ -1,0 +1,16 @@
+{% macro button(label, href=None, variant='primary', type='submit') %}
+{% if href %}<a class="admin-button {{ variant }}" href="{{ href }}">{{ label }}</a>{% else %}<button class="admin-button {{ variant }}" type="{{ type }}">{{ label }}</button>{% endif %}
+{% endmacro %}
+{% macro input(name, label, value='', type='text', required=false) %}
+<label class="admin-field">{{ label }}<input name="{{ name }}" type="{{ type }}" value="{{ value }}" {% if required %}required{% endif %}></label>
+{% endmacro %}
+{% macro select(name, label, choices, value='') %}
+<label class="admin-field">{{ label }}<select name="{{ name }}">{% for key,text in choices %}<option value="{{ key }}" {% if key == value %}selected{% endif %}>{{ text }}</option>{% endfor %}</select></label>
+{% endmacro %}
+{% macro tabs(items, current) %}
+<nav class="admin-tabs" aria-label="Разделы">{% for key,label,url in items %}<a href="{{ url }}" {% if key == current %}aria-current="page" class="active"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+{% endmacro %}
+{% macro dialog(id, title) %}
+<dialog id="{{ id }}" class="admin-dialog" aria-labelledby="{{ id }}-title"><div class="panel-heading"><h2 id="{{ id }}-title">{{ title }}</h2><form method="dialog"><button class="admin-icon-button" type="submit" aria-label="Закрыть">×</button></form></div><div class="admin-dialog-content">{{ caller() }}</div></dialog>
+{% endmacro %}
+{% macro csrf(token) %}<input type="hidden" name="csrf_token" value="{{ token }}">{% endmacro %}

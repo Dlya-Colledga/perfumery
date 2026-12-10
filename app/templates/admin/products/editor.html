@@ -1,0 +1,162 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Изменить ' ~ product.name if product else 'Новый товар' }}{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/css/admin-products.css"><script defer src="/static/js/admin-products.js"></script>{% endblock %}
+{% block content %}
+{% set editing = product is not none %}
+{% set v = values %}
+{% macro field_error(name) %}{% if errors.get(name) %}<small class="admin-input-error" role="alert">{{ errors[name] }}</small>{% endif %}{% endmacro %}
+<div class="admin-page-heading">
+  <div><a href="/admin/products" class="text-link">← Товары</a><h1>{{ product.name if editing else 'Новый товар' }}</h1><p>{{ 'Обновляйте товар, SKU, фотографии и парфюмерную пирамиду в одной карточке.' if editing else 'Заполните сведения, добавьте SKU и фотографию для публикации.' }}</p></div>
+  {% if editing %}<div class="admin-heading-actions"><span class="status status-{{ product.status }}">{{ {'published':'Опубликован','draft':'Черновик','archived':'Архив'}.get(product.status,product.status) }}</span><a href="/product/{{ product.slug }}" target="_blank" rel="noopener" class="admin-button admin-button--secondary">Просмотр в магазине</a></div>{% endif %}
+</div>
+{% if request.query_params.get('saved') %}<div class="admin-alert admin-alert--success" role="status">Изменения сохранены.</div>{% endif %}
+{% if error %}<div class="admin-alert" role="alert">{{ error }}</div>{% endif %}
+<div class="admin-editor-layout" data-admin-product-editor>
+  <div class="admin-editor-main">
+    <form method="post" enctype="multipart/form-data" action="{{ '/admin/products/' ~ product.id ~ '/edit' if editing else '/admin/products/new' }}" class="admin-edit admin-product-form" data-dirty-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <section class="admin-panel admin-editor-section" id="main-info">
+        <div class="panel-heading"><h2>Основная информация</h2></div>
+        <div class="admin-field"><label for="product-name">Название *</label><input id="product-name" name="name" maxlength="200" minlength="2" required value="{{ v.get('name',product.name if editing else '') }}" autocomplete="off">{{ field_error('name') }}</div>
+        <div class="admin-form-grid">
+          <div class="admin-field"><label for="product-slug">Адрес страницы *</label><input id="product-slug" name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="{{ v.get('slug',product.slug if editing else '') }}" placeholder="parfum-elegance">{{ field_error('slug') }}<small class="admin-field-hint">Латиница и дефисы. Заполняется автоматически, затем редактируется вручную.</small></div>
+          <div class="admin-field"><label for="product-brand">Бренд *</label><select id="product-brand" name="brand_id" required><option value="">Выберите бренд</option>{% for brand in brands %}<option value="{{ brand.id }}" {{ 'selected' if v.get('brand_id',product.brand_id|string if editing else '')|string == brand.id|string else '' }}>{{ brand.name }}</option>{% endfor %}</select>{{ field_error('brand_id') }}</div>
+          <div class="admin-field"><label for="product-category">Категория *</label><select id="product-category" name="category_id" required><option value="">Выберите категорию</option>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if v.get('category_id',product.category_id|string if editing else '')|string == category.id|string else '' }}>{{ category.name }}</option>{% endfor %}</select>{{ field_error('category_id') }}</div>
+          <div class="admin-field"><label for="product-family">Семейство аромата</label><select id="product-family" name="family_id"><option value="">Без семейства</option>{% for family in families %}<option value="{{ family.id }}" {{ 'selected' if v.get('family_id',product.family_id|string if editing and product.family_id else '')|string == family.id|string else '' }}>{{ family.name }}</option>{% endfor %}</select>{{ field_error('family_id') }}</div>
+        </div>
+        <div class="admin-field"><label for="product-short">Краткое описание</label><textarea id="product-short" name="short_description" maxlength="500" rows="2">{{ v.get('short_description',product.short_description if editing else '') or '' }}</textarea></div>
+        <div class="admin-field"><label for="product-desc">Описание *</label><textarea id="product-desc" name="description" rows="6">{{ v.get('description',product.description if editing else '') }}</textarea>{{ field_error('description') }}</div>
+        <div class="admin-form-grid">
+          <div class="admin-field"><label for="product-gender">Пол</label><select id="product-gender" name="gender">{% for key,label in [('unisex','Унисекс'),('female','Женский'),('male','Мужской')] %}<option value="{{ key }}" {{ 'selected' if v.get('gender',product.gender if editing else 'unisex')==key else '' }}>{{ label }}</option>{% endfor %}</select></div>
+          <div class="admin-field"><label for="product-concentration">Концентрация</label><select id="product-concentration" name="concentration">{% for key,label in [('EDP','Парфюмерная вода (EDP)'),('EDT','Туалетная вода (EDT)'),('Parfum','Духи'),('Extrait','Экстракт'),('Cologne','Одеколон'),('Cologne Intense','Интенсивный одеколон')] %}<option value="{{ key }}" {{ 'selected' if v.get('concentration',product.concentration if editing else 'EDP')==key else '' }}>{{ label }}</option>{% endfor %}</select></div>
+          <div class="admin-field"><label for="product-season">Сезон</label><select id="product-season" name="season">{% for key,label in [('all','Круглый год'),('spring','Весна'),('summer','Лето'),('autumn','Осень'),('winter','Зима')] %}<option value="{{ key }}" {{ 'selected' if v.get('season',product.season if editing else 'all')==key else '' }}>{{ label }}</option>{% endfor %}</select></div>
+          <div class="admin-field"><label for="product-occasion">Назначение</label><select id="product-occasion" name="occasion">{% for key,label in [('daily','Каждый день'),('office','Работа'),('evening','Вечер'),('special','Особые случаи'),('celebration','Праздник')] %}<option value="{{ key }}" {{ 'selected' if v.get('occasion',product.occasion if editing else 'daily')==key else '' }}>{{ label }}</option>{% endfor %}</select></div>
+          <div class="admin-field"><label for="product-intensity">Интенсивность (1–5)</label><input id="product-intensity" name="intensity" type="number" min="1" max="5" value="{{ v.get('intensity',product.intensity if editing else 3) }}" required>{{ field_error('intensity') }}</div>
+        </div>
+      </section>
+      <section class="admin-panel admin-editor-section" id="seo">
+        <div class="panel-heading"><h2>SEO</h2></div>
+        <div class="admin-field"><label for="product-meta-title">Заголовок поиска</label><input id="product-meta-title" name="meta_title" maxlength="180" value="{{ v.get('meta_title',product.meta_title if editing else '') or '' }}" placeholder="По умолчанию — название товара"></div>
+        <div class="admin-field"><label for="product-meta-description">Описание поиска</label><textarea id="product-meta-description" name="meta_description" maxlength="320" rows="2" placeholder="По умолчанию — описание товара">{{ v.get('meta_description',product.meta_description if editing else '') or '' }}</textarea></div>
+        <div class="admin-field"><label for="product-canonical">Канонический путь</label><input id="product-canonical" name="canonical_url" value="{{ v.get('canonical_url',product.canonical_url if editing else '') or '' }}" placeholder="/product/my-fragrance">{{ field_error('canonical_url') }}</div>
+        <div class="admin-seo-preview"><small>Предпросмотр в поисковой системе</small><strong data-seo-title>{{ product.meta_title or product.name if editing else 'Название аромата' }}</strong><span data-seo-url>/product/{{ product.slug if editing else 'slug' }}</span><p data-seo-description>{{ product.meta_description or product.short_description or product.description|truncate(155) if editing else 'Краткое описание аромата.' }}</p></div>
+      </section>
+      {% if not editing %}
+      <section class="admin-panel admin-editor-section" id="initial-sku">
+        <div class="panel-heading"><h2>Первый вариант SKU</h2></div>
+        <p class="admin-secondary">Начните с одного объёма. Остальные варианты можно добавить после создания карточки.</p>
+        <div class="admin-form-grid">
+          <div class="admin-field"><label for="first-sku">SKU</label><input id="first-sku" name="sku" placeholder="ELIXIR-050" value="{{ v.get('sku','') }}"></div>
+          <div class="admin-field"><label for="first-volume">Объём, мл</label><input id="first-volume" name="volume_ml" type="number" min="1" value="{{ v.get('volume_ml','50') }}"></div>
+          <div class="admin-field"><label for="first-price">Цена, сом</label><input id="first-price" name="price_som" inputmode="decimal" value="{{ v.get('price_som','') }}"></div>
+          <div class="admin-field"><label for="first-stock">Начальный остаток</label><input id="first-stock" name="stock" type="number" min="0" value="{{ v.get('stock','0') }}"></div>
+        </div>
+        <input type="hidden" name="is_active" value="on">
+        {{ field_error('sku') }}{{ field_error('price_som') }}{{ field_error('stock') }}
+      </section>
+      <section class="admin-panel admin-editor-section"><div class="panel-heading"><h2>Первая фотография</h2></div><div class="admin-field"><label for="initial-photos">Фотографии (JPEG, PNG, WebP, до 5 МБ каждая)</label><input id="initial-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>{{ field_error('images') }}</section>
+      {% endif %}
+      <section class="admin-panel admin-editor-section" id="publishing">
+        <div class="panel-heading"><h2>Публикация</h2></div>
+        <div class="admin-form-grid"><div class="admin-field"><label for="product-status">Статус</label><select id="product-status" name="status"><option value="draft" {{ 'selected' if v.get('status',product.status if editing else 'draft')=='draft' else '' }}>Черновик</option><option value="published" {{ 'selected' if v.get('status',product.status if editing else 'draft')=='published' else '' }}>Опубликован</option><option value="archived" {{ 'selected' if v.get('status',product.status if editing else 'draft')=='archived' else '' }}>Архив</option></select>{{ field_error('status') }}<small class="admin-field-hint">Для публикации нужны описание, SKU и фотография.</small></div>
+        <div class="admin-field"><label class="admin-switch"><input type="checkbox" name="is_featured" {{ 'checked' if v.get('is_featured',product.is_featured if editing else False) else '' }}> Рекомендуемый товар</label></div></div>
+      </section>
+      <div class="admin-form-footer admin-savebar"><span role="status" data-unsaved-indicator>Изменения сохранены</span><a href="/admin/products" class="text-link">Назад к товарам</a><button type="submit" class="admin-button">Сохранить товар</button></div>
+    </form>
+    {% if editing %}
+    <section class="admin-panel admin-editor-section" id="images">
+      <div class="panel-heading"><h2>Фотографии</h2><span class="admin-secondary" data-photo-count>{{ product.images|length }} файлов</span></div>
+      <div data-product-images>{% include 'admin/products/_images.html' %}</div>
+      <form method="post" enctype="multipart/form-data" action="/admin/products/{{ product.id }}/images/upload" class="admin-photo-dropzone" data-dropzone>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="photo-files">Загрузить фотографии</label>
+        <p>Перетащите сюда JPEG, PNG или WebP либо выберите файлы. Новые фотографии добавляются в конец.</p>
+        <input type="file" id="photo-files" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
+        <button type="submit" class="admin-button">Добавить фотографии</button>
+        <p role="status" class="admin-upload-status" data-upload-status aria-live="polite"></p>
+      </form>
+      <details class="admin-media-attach"><summary>Выбрать из медиатеки</summary>
+        <form method="post" action="/admin/products/{{ product.id }}/images/attach">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <fieldset class="admin-media-choice"><legend>Доступные изображения</legend>{% for asset in media_assets %}<label><input type="radio" name="asset_id" value="{{ asset.id }}" required><img src="{{ asset.thumbnail_url }}" alt="{{ asset.alt_text or asset.original_name }}"><span>{{ asset.original_name|truncate(26) }}</span></label>{% else %}<p>Медиатека пуста.</p>{% endfor %}</fieldset>
+          <button class="admin-button" type="submit">Добавить выбранное</button><a href="/admin/media" class="text-link">Открыть медиатеку</a>
+        </form>
+      </details>
+    </section>
+    <section class="admin-panel admin-editor-section" id="variants">
+      <div class="panel-heading"><h2>Варианты и цены</h2><a href="/admin/inventory?product_id={{ product.id }}" class="text-link">История склада</a></div>
+      <p class="admin-secondary">Цены вводятся в сомах; история движения остатков сохраняется при изменениях.</p>
+      {% for variant in product.variants %}
+      <form class="admin-sku-row" method="post" action="/admin/products/{{ product.id }}/variants/{{ variant.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="admin-form-grid">
+          <div class="admin-field"><label for="sku-{{ variant.id }}">SKU</label><input id="sku-{{ variant.id }}" name="sku" value="{{ variant.sku }}" required></div>
+          <div class="admin-field"><label for="volume-{{ variant.id }}">Объём, мл</label><input type="number" id="volume-{{ variant.id }}" name="volume_ml" value="{{ variant.volume_ml }}" min="1" required></div>
+          <div class="admin-field"><label for="price-{{ variant.id }}">Цена, сом</label><input id="price-{{ variant.id }}" name="price_som" inputmode="decimal" value="{{ '%.2f'|format(variant.price_tyiyn / 100) }}" required></div>
+          <div class="admin-field"><label for="compare-{{ variant.id }}">Старая цена, сом</label><input id="compare-{{ variant.id }}" name="compare_price_som" inputmode="decimal" value="{{ '%.2f'|format(variant.compare_at_price_tyiyn / 100) if variant.compare_at_price_tyiyn else '' }}"></div>
+          <div class="admin-field"><label for="stock-{{ variant.id }}">Остаток</label><input id="stock-{{ variant.id }}" name="stock" type="number" min="0" value="{{ variant.stock }}" required></div>
+          <div class="admin-field"><label class="admin-switch"><input type="checkbox" name="is_active" {{ 'checked' if variant.is_active else '' }}> Доступен</label></div>
+        </div>
+        <div class="admin-inline-actions"><button type="submit" class="admin-button">Сохранить SKU</button></div>
+      </form>
+      {% if variant.is_active %}
+      <form class="admin-sku-archive" method="post" action="/admin/products/{{ product.id }}/variants/{{ variant.id }}/archive" data-confirm="Архивировать SKU {{ variant.sku }}? История заказов и остатки сохранятся.">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Архивировать этот SKU</button>
+      </form>
+      {% else %}<p class="admin-secondary">Вариант находится в архиве. Чтобы вернуть его в продажу, отметьте «Доступен» и сохраните SKU.</p>{% endif %}
+      {% endfor %}
+      <details class="admin-add-sku"><summary>Добавить вариант SKU</summary>
+      <form method="post" action="/admin/products/{{ product.id }}/variants" class="admin-edit">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="admin-form-grid">
+          <div class="admin-field"><label for="new-sku">SKU *</label><input id="new-sku" name="sku" placeholder="ELIXIR-100" required></div>
+          <div class="admin-field"><label for="new-volume">Объём, мл *</label><input id="new-volume" type="number" name="volume_ml" min="1" required></div>
+          <div class="admin-field"><label for="new-price">Цена, сом *</label><input id="new-price" name="price_som" inputmode="decimal" required></div>
+          <div class="admin-field"><label for="new-compare">Старая цена, сом</label><input id="new-compare" name="compare_price_som" inputmode="decimal"></div>
+          <div class="admin-field"><label for="new-stock">Начальный остаток</label><input id="new-stock" type="number" name="stock" min="0" value="0" required></div>
+          <div class="admin-field"><label class="admin-switch"><input type="checkbox" name="is_active" checked> Доступен для заказа</label></div>
+        </div>
+        <button type="submit" class="admin-button">Создать вариант</button>
+      </form></details>
+    </section>
+    <section class="admin-panel admin-editor-section" id="pyramid">
+      <div class="panel-heading"><h2>Парфюмерная пирамида</h2></div>
+      <div class="admin-pyramid">
+        {% for phase,label in [('top','Верхние ноты'),('heart','Ноты сердца'),('base','Базовые ноты')] %}
+        <div class="admin-pyramid-phase"><h3>{{ label }}</h3><ul>
+          {% for assignment in product.notes|selectattr('phase','equalto',phase)|sort(attribute='sort_order') %}
+          <li><span>{{ assignment.note.name }}</span>
+            <form method="post" action="/admin/products/{{ product.id }}/notes/{{ assignment.note_id }}/{{ phase }}/move"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="direction" value="up"><button type="submit" aria-label="Поднять ноту {{ assignment.note.name }}">↑</button></form>
+            <form method="post" action="/admin/products/{{ product.id }}/notes/{{ assignment.note_id }}/{{ phase }}/move"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="direction" value="down"><button type="submit" aria-label="Опустить ноту {{ assignment.note.name }}">↓</button></form>
+            <form method="post" action="/admin/products/{{ product.id }}/notes/{{ assignment.note_id }}/{{ phase }}/remove"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" aria-label="Убрать ноту {{ assignment.note.name }}">×</button></form>
+          </li>{% else %}<li class="admin-secondary">Ноты не выбраны</li>{% endfor %}
+        </ul></div>{% endfor %}
+      </div>
+      <form method="post" action="/admin/products/{{ product.id }}/notes" class="admin-edit">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="admin-form-grid">
+          <div class="admin-field"><label for="note-phase">Группа</label><select id="note-phase" name="phase"><option value="top">Верхние</option><option value="heart">Сердце</option><option value="base">Базовые</option></select></div>
+          <div class="admin-field"><label for="note-picker">Нота</label><select id="note-picker" name="note_id"><option value="">Создать новую</option>{% for note in notes %}<option value="{{ note.id }}">{{ note.name }}</option>{% endfor %}</select></div>
+          <div class="admin-field"><label for="new-note">Название новой ноты (если создаёте)</label><input id="new-note" name="new_note" maxlength="120"></div>
+        </div>
+        <button type="submit" class="admin-button">Добавить ноту</button>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+  <aside class="admin-editor-side">
+    <div class="admin-panel admin-editor-section"><h2>Карточка товара</h2>
+      {% if editing %}<img class="admin-preview-cover" src="{{ product.image_url }}" alt="{{ product.name }}">{% endif %}
+      <strong data-product-preview-name>{{ product.name if editing else 'Новый аромат' }}</strong>
+      <p class="admin-secondary">Предпросмотр содержания карточки, которое увидит покупатель после публикации.</p>
+      {% if editing %}<p>От {{ product.price_tyiyn|som if product.variants else 'Цена не задана' }}</p><a class="text-link" href="/product/{{ product.slug }}" target="_blank" rel="noopener">Посмотреть страницу товара</a>{% else %}<p>Для предварительного просмотра сначала сохраните товар.</p>{% endif %}
+    </div>
+    <div class="admin-panel admin-editor-section"><h2>Разделы карточки</h2><nav class="admin-editor-index" aria-label="Разделы редактирования">
+      <a href="#main-info">Основная информация</a>
+      {% if editing %}<a href="#images">Фотографии</a><a href="#variants">Варианты и цены</a><a href="#pyramid">Парфюмерная пирамида</a>{% else %}<a href="#initial-sku">Первый SKU</a>{% endif %}
+      <a href="#seo">SEO</a><a href="#publishing">Публикация</a>
+    </nav></div>
+  </aside>
+</div>
+{% endblock %}

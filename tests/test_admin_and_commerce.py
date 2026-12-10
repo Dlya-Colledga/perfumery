@@ -14,7 +14,8 @@ from tests.test_store_http import add_to_cart, login, token
 
 
 def test_admin_crud_photo_upload_and_validation(browser, monkeypatch, tmp_path):
-    from app.routers import admin
+    from app.core.settings import get_settings
+    from app.models import MediaAsset, ProductImage
 
     login(browser, "admin@example.com", "Admin-Strong-2026")
     csrf = token(browser, "/admin/products")
@@ -26,6 +27,8 @@ def test_admin_crud_photo_upload_and_validation(browser, monkeypatch, tmp_path):
             "slug": "test-maison",
             "country": "Кыргызстан",
             "description": "Дом для тестирования",
+            "status": "draft",
+            "sort_order": "0",
         },
         follow_redirects=False,
     )
@@ -38,7 +41,13 @@ def test_admin_crud_photo_upload_and_validation(browser, monkeypatch, tmp_path):
         brand_id = brand.id
     edit = browser.post(
         f"/admin/brands/{brand_id}/edit",
-        data={"csrf_token": csrf, "name": "Тестовый дом II", "slug": "test-maison"},
+        data={
+            "csrf_token": csrf,
+            "name": "Тестовый дом II",
+            "slug": "test-maison",
+            "status": "draft",
+            "sort_order": "0",
+        },
         follow_redirects=False,
     )
     assert edit.status_code == 303
@@ -52,7 +61,8 @@ def test_admin_crud_photo_upload_and_validation(browser, monkeypatch, tmp_path):
         # An inconsistent old record still cannot influence the uploaded filename.
         db.get(Product, 1).slug = "../../../templates/public/evil"
         db.commit()
-    monkeypatch.setattr(admin, "IMAGE_DIR", tmp_path / "product-pictures")
+    monkeypatch.setenv("MEDIA_ROOT", str(tmp_path / "media"))
+    get_settings.cache_clear()
     photo = BytesIO()
     Image.new("RGB", (64, 64), (145, 116, 89)).save(photo, format="PNG")
     response = browser.post(
@@ -62,9 +72,15 @@ def test_admin_crud_photo_upload_and_validation(browser, monkeypatch, tmp_path):
         follow_redirects=False,
     )
     assert response.status_code == 303, response.text[:500]
-    uploaded = list((tmp_path / "product-pictures").glob("*.webp"))
+    uploaded = list((tmp_path / "media" / "products").glob("*.webp"))
     assert len(uploaded) == 1
-    assert uploaded[0].name.startswith("product-1-")
+    assert len(uploaded[0].stem) == 32
+    with SessionLocal() as db:
+        image = db.scalar(select(ProductImage).where(ProductImage.media_asset_id.is_not(None)))
+        assert image is not None
+        assert image.media_asset_id == db.scalar(select(MediaAsset.id))
+        assert image.path.startswith("/media/products/")
+        assert image.is_primary is True
     bad = browser.post(
         "/admin/images/upload",
         data={"csrf_token": csrf, "product_id": 1},

@@ -158,6 +158,9 @@ def render(request: Request, template: str, status_code: int = 200, **ctx) -> HT
         "user": getattr(request.state, "user", None),
         "csrf_token": getattr(request.state, "csrf_token", ""),
         "cart_count": getattr(request.state, "cart_count", 0),
+        "site": getattr(request.state, "site_settings", {}),
+        "site_pages": getattr(request.state, "site_pages", []),
+        "site_logo_url": getattr(request.state, "site_logo_url", None),
         "request": request,
     }
     base.update(ctx)
@@ -169,7 +172,12 @@ def render(request: Request, template: str, status_code: int = 200, **ctx) -> HT
 def csrf_protect(request: Request, csrf_token: Annotated[str, Form()] = "") -> None:
     """Never rely on an HTMX header or Javascript for CSRF verification."""
     expected = getattr(request.state, "csrf_token", None)
-    if not expected or not csrf_token or not hmac.compare_digest(expected, csrf_token):
+    if (
+        not expected
+        or not csrf_token
+        or not csrf_token.isascii()
+        or not hmac.compare_digest(expected, csrf_token)
+    ):
         raise HTTPException(
             status_code=403, detail="Неверный токен безопасности. Обновите страницу."
         )

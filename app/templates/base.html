@@ -38,7 +38,7 @@
     <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <header class="site-header">
-    <div class="announcement">Ароматы, которые остаются с вами</div>
+  <div class="announcement">{{ site.get('ui.announcement', 'Ароматы, которые остаются с вами') }}</div>
     <div class="site-header__main page-width">
       <details class="mobile-nav" id="mobile-navigation">
         <summary class="header-action" aria-label="Открыть меню">{{ icon('menu', 23) }}<span class="mobile-nav__label">Меню</span></summary>
@@ -49,10 +49,12 @@
           <a href="/catalog?gender=unisex">Унисекс</a>
           <a href="/finder">Подобрать аромат</a>
           <a href="/favorites">Избранное</a>
+          <a href="/collections">Подборки</a>
+          <a href="/pages">Информация о магазине</a>
           <a href="/profile">Личный кабинет</a>
         </nav>
       </details>
-      <a class="wordmark" href="/" aria-label="ÉLIXIR — на главную">ÉLIXIR<span class="wordmark__dot">.</span></a>
+      <a class="wordmark" href="/" aria-label="{{ site.get('store.name', 'ÉLIXIR') }} — на главную">{% if site_logo_url %}<img src="{{ site_logo_url }}" alt="{{ site.get('store.name','ÉLIXIR') }}" class="custom-wordmark">{% else %}ÉLIXIR<span class="wordmark__dot">.</span>{% endif %}</a>
       <form class="header-search" method="get" action="/catalog" role="search">
         <label class="sr-only" for="header-query">Поиск аромата</label>
         <input id="header-query" type="search" name="q" placeholder="Найти свой аромат" value="{{ request.query_params.get('q', '') if request is defined else '' }}">
@@ -70,6 +72,7 @@
         <a href="/catalog?gender=female">Для неё</a>
         <a href="/catalog?gender=male">Для него</a>
         <a href="/catalog?gender=unisex">Унисекс</a>
+        <a href="/collections">Подборки</a>
       </div>
       <a href="/finder">Парфюмерный гид {{ icon('arrow-up-right', 14) }}</a>
     </nav>
@@ -81,14 +84,14 @@
     <div class="page-width">
       <div class="site-footer__top">
         <div class="footer-intro">
-          <a href="/" class="wordmark wordmark--footer" aria-label="ÉLIXIR — на главную">ÉLIXIR<span class="wordmark__dot">.</span></a>
-          <p>Искусство выбирать аромат, который говорит за вас.</p>
+          <a href="/" class="wordmark wordmark--footer" aria-label="На главную">{{ site.get('store.name','ÉLIXIR') }}<span class="wordmark__dot">.</span></a>
+          <p>{{ site.get('ui.footer_note','Искусство выбирать аромат, который говорит за вас.') }}</p>
         </div>
         <div class="footer-links"><h2>Коллекции</h2><a href="/catalog">Все ароматы</a><a href="/brands">Парфюмерные дома</a><a href="/catalog?gender=female">Для неё</a><a href="/catalog?gender=male">Для него</a><a href="/catalog?gender=unisex">Унисекс</a></div>
-        <div class="footer-links"><h2>ÉLIXIR</h2><a href="/finder">Подобрать аромат</a><a href="/favorites">Избранное</a><a href="/cart">Корзина</a><a href="/profile">Мой профиль</a></div>
-        <div class="footer-note"><span class="overline">С заботой о деталях</span><p>Парфюмерия на каждый день, особый вечер и всё между ними.</p><span>Цены указаны в сомах (KGS).</span></div>
+        <div class="footer-links"><h2>Информация</h2><a href="/finder">Подобрать аромат</a><a href="/collections">Подборки</a><a href="/pages">Все страницы</a>{% for page in site_pages %}<a href="/pages/{{ page.slug }}">{{ page.title }}</a>{% endfor %}<a href="/profile">Мой профиль</a></div>
+        <div class="footer-note"><span class="overline">С заботой о деталях</span><p>{{ site.get('store.tagline','Парфюмерия на каждый день и особый вечер') }}</p><span>{{ site.get('store.phone','') }}{% if site.get('store.email') %} · {{ site.get('store.email') }}{% endif %}</span><span>{{ site.get('store.address','') }} · {{ site.get('store.hours','') }}</span><span>Цены указаны в сомах (KGS).</span></div>
       </div>
-      <div class="site-footer__bottom"><span>© ÉLIXIR · {{ current_year|default(2026) }}</span><span>Создано с любовью к ароматам</span><a href="#main">Наверх ↑</a></div>
+      <div class="site-footer__bottom"><span>© {{ site.get('store.name','ÉLIXIR') }} · {{ current_year|default(2026) }}</span><span>{{ site.get('store.tagline','Парфюмерия с характером') }}</span><a href="#main">Наверх ↑</a></div>
     </div>
   </footer>
 </body>

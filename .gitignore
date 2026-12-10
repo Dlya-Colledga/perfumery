@@ -26,6 +26,10 @@ coverage.xml
 .nox/
 
 # Local DB, sessions, SQLite WAL/journal and temporary copies
+/data/media/
+/data/backups/
+/data/tmp/
+/data/.maintenance
 *.db
 *.db-*
 *.sqlite
@@ -37,11 +41,13 @@ coverage.xml
 *.db-journal
 
 # Local QA and test artifacts
+.qa-admin-screenshots/
 .qa-worker*/
 playwright-report/
 test-results/
 artifacts/
 screenshots/
+/screenshots/
 *.log
 tmp/
 .tmp/

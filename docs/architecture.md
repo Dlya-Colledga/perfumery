@@ -1,130 +1,56 @@
 # Архитектура ÉLIXIR
 
-Состояние кода на **10 декабря 2026 года**. Схема отражает текущий монолитный серверный сайт на FastAPI с HTML-шаблонами, а не планируемую микросервисную инфраструктуру.
-
-## 1. Выбор архитектуры
-
-Приложение построено на Python 3.12+, FastAPI (HTTP), Jinja2 (рендеринг), SQLAlchemy 2 (ORM), SQLite (хранение), Alembic (версии схемы). Pydantic Settings загружает настройки среды. На клиенте работает HTML/CSS, локальная копия HTMX и небольшой vanilla JS. Страницы доступны через обычные серверные GET/POST-запросы, а HTMX ускоряет обновление результатов каталога. Дополнительных frontend-сборщиков, SPA-фреймворков и внешних обязательных API нет.
-
-Основной принцип: роутеры читают входные параметры и возвращают страницы; бизнес-правила оформления, статусов, корзины и рекомендаций вынесены в app/services. Это не абсолютное разделение — часть CRUD и управления профилем реализована непосредственно в роутерах, что следует учитывать при сопровождении.
-
-## 2. Компонентная диаграмма (Component)
+Состояние на 10 декабря 2026 года. Серверный монолит на FastAPI, Jinja2, SQLAlchemy 2, SQLite, Alembic. Клиент использует локальные CSS, HTMX и vanilla JS. Бизнес-правила в сервисах; маршруты проверяют права и вход, управляют представлением и вызывают сервисы.
 
 ~~~mermaid
 flowchart LR
-    U["Браузер пользователя"]
-    subgraph CLIENT["Клиент"]
-      HTML["HTML / CSS"]
-      HTMX["Локальный HTMX"]
-      JS["Vanilla JS"]
-    end
-    subgraph SERVER["FastAPI / app"]
-      MW["Middleware / dependencies"]
-      PUB["Роутеры: public / auth / shop"]
-      ADM["Роутер admin"]
-      SVC["Сервисы: store / recommendations"]
-      TPL["Jinja2-шаблоны"]
-      ORM["SQLAlchemy 2 models"]
-    end
-    subgraph DATA["Локальные ресурсы"]
-      DB[("SQLite")]
-      FILES["app/static"]
-      MIG["Alembic"]
-      SEED["scripts.seed"]
-    end
-    U --> HTML
-    HTML --> HTMX
-    HTML --> JS
-    HTMX --> MW
-    HTML --> MW
-    MW --> PUB
-    MW --> ADM
-    PUB --> SVC
-    ADM --> SVC
-    PUB --> TPL
-    ADM --> TPL
-    SVC --> ORM
-    PUB --> ORM
-    ADM --> ORM
-    ORM --> DB
-    MIG --> DB
-    SEED --> ORM
-    HTML --> FILES
+    B["Браузер"] --> M["FastAPI: middleware, session, CSRF"]
+    M --> P["public / auth / shop"]
+    M --> A["Специализированные admin routers"]
+    M --> R["Контролируемый /media"]
+    P --> S["store, recommendations, site_settings, content"]
+    A --> T["products, inventory, media, catalog_csv, content, backups, audit, permissions"]
+    P --> J["Jinja2 / HTML"]
+    A --> J
+    S --> O["SQLAlchemy models"]
+    T --> O
+    O --> D[("SQLite")]
+    T --> F["MEDIA_ROOT"]
+    R --> D
+    R --> F
+    T --> K["BACKUP_ROOT (private)"]
+    B --> L["/static: CSS, JS, legacy images"]
+    X["Alembic / seed / migration CLI"] --> D
+    X --> F
+    Y["Offline restore CLI"] --> K
+    Y --> D
+    Y --> F
 ~~~
 
-## 3. Структура проекта
+## Компоненты
 
-| Путь | Ответственность |
-| --- | --- |
-| app/main.py | Инициализация FastAPI, static, маршрутизаторы, middleware, обработка ошибок, /health |
-| app/core/settings.py | Настройки из переменных среды и .env |
-| app/core/database.py | Engine, SessionLocal, get_db; SQLite FK и unicode_lower |
-| app/core/security.py | Хеширование Argon2, токены, подпись гостевых cookie |
-| app/dependencies.py | CSRF, текущий пользователь, Jinja render, формат KGS |
-| app/routers/public.py | Главная, каталог, карточка, бренды, подборщик |
-| app/routers/auth.py | Регистрация, вход/выход, профиль/пароль |
-| app/routers/shop.py | Корзина, промокод, checkout, заказы, избранное, отзывы |
-| app/routers/admin.py | Администрирование и загрузка локальных WebP |
-| app/services/store.py | Корзина, расчёты, промокод, транзакции заказов, отмена |
-| app/services/recommendations.py | Детерминированное ранжирование ароматов |
-| app/models.py | 19 ORM-таблиц |
-| migrations/versions/ | Версия схемы Alembic |
-| scripts/seed.py | Повторяемые демонстрационные данные |
-| app/templates/ | HTML-шаблоны и макросы |
-| app/static/ | Локальные CSS/JS, 52 фото товаров из The Met, editorial/category WebP, favicon, manifest и credits |
-| tests/ | Unit/HTTP-тесты с временной БД |
+| Путь | Назначение |
+|---|---|
+| app/main.py, app/dependencies.py | Маршрутизация, контекст пользователя, CSRF, глобальные настройки и шаблоны, безопасная отдача зарегистрированного медиа |
+| app/core/database.py, settings.py, security.py | SessionLocal, FK, unicode_lower, .env, Argon2id, подписи |
+| app/routers/public.py, auth.py, shop.py | Витрина, вход, корзина, checkout, профиль |
+| app/routers/admin_dashboard.py | Обзор за период, поиск, навигация и уведомления по правам |
+| admin_products.py, admin_taxonomy.py, admin_media.py | Редактор, SKU, ноты, фото, бренды/категории, медиатека и замена содержимого |
+| admin_operations.py | Склад, заказы, клиенты, отзывы |
+| admin_content.py, admin_csv.py, admin_settings.py | CMS, CSV, настройки, сотрудники, аудит и копии |
+| admin.py | Legacy CRUD справочников и совместимые маршруты; регистрируется последним |
+| app/services/ | store, recommendations, products, inventory, media, content, catalog_csv, permissions, audit, site_settings, backups |
+| app/models.py | 27 предметных ORM-таблиц |
+| app/templates/admin, app/static | Общий shell, страницы, локальные ресурсы; legacy-фото при наличии |
+| scripts/ | seed, generate_assets, migrate_media, restore_backup |
+| tests/ | Unit/HTTP/Playwright на временных БД |
 
-## 4. Путь HTTP-запроса
+## Обработка и транзакции
 
-Запрос браузера проходит через middleware, где определяется сессия, подписанная гостевая cookie и токен CSRF. Маршрут получает SQLAlchemy Session через Depends(get_db), выполняет чтение или вызывает сервис. HTML строится на сервере. Для изменяющих POST-форм проверяется CSRF. При обычном запросе возвращается целая страница; каталог может отдать фрагмент для HTMX при наличии HX-Request.
+Middleware определяет пользователя и сессионный CSRF, получает настройки магазина и страницы CMS. Специализированные маршруты зарегистрированы перед динамическим legacy CRUD. Роутер получает Session через Depends(get_db). Для оформления, отмены и импорта SQLite резервирует запись до актуальной проверки (BEGIN IMMEDIATE); остатки, движение склада и заказ сохраняются согласованно. Суммы в тыйынах, снимки позиции сохраняются при покупке. Checkout дополнительно сверяет подписанный расчёт с текущей корзиной.
 
-При создании заказа store.checkout() **самостоятельно открывает новую сессию**: выполняется BEGIN IMMEDIATE до чтения корзины и остатка. Это защищает SQLite от гонки двух писателей на одном остатке. Обновления заказа, остатков, использований промокода и очистки корзины подтверждаются одним commit.
+При загрузке media сервис декодирует файл, генерирует ключ и миниатюру; БД хранит метаданные, файлы находятся в MEDIA_ROOT. После отката новые файлы удаляются, после успешного удаления записи — удаляются её файлы. Замена содержимого сохраняет ID и ссылки, меняет ключи и удаляет старые файлы после commit. Отдача /media сверяет ключ с БД; статический каталог остаётся для UI и старых фото.
 
-## 5. Диаграмма последовательности (Sequence): оформление заказа
+Настройки site_settings управляют витриной и доступными способами доставки/оплаты. CMS выбирает опубликованные коллекции, страницы и баннеры с учётом периода. Резервные копии — приватные ZIP с БД и зарегистрированными файлами. Восстановление только после остановки сервера, отдельным CLI.
 
-~~~mermaid
-sequenceDiagram
-    actor Customer as Покупатель
-    participant Browser as Браузер
-    participant Route as POST /checkout
-    participant Service as store.checkout
-    participant SQLite as SQLite
-    Customer->>Browser: Подтверждает заказ
-    Browser->>Route: Поля формы, cookie, CSRF, idempotency_key
-    Route->>Route: Проверка авторизации, CSRF, полей
-    Route->>Service: user_id и данные доставки
-    Service->>SQLite: BEGIN IMMEDIATE
-    Service->>SQLite: Найти заказ по idempotency_key
-    alt Заказ уже существует у этого пользователя
-        SQLite-->>Service: Сохранённый заказ
-        Service-->>Route: Тот же номер заказа
-    else Новый заказ
-        Service->>SQLite: Прочитать корзину, цены, SKU, остатки, промокод
-        alt Недостаток товара или пустая корзина
-            Service-->>Route: Ошибка бизнес-правила / rollback
-        else Товар доступен
-            Service->>SQLite: Order + снимки OrderItem + история статуса
-            Service->>SQLite: Уменьшить stock, записать использование промо
-            Service->>SQLite: Очистить корзину, COMMIT
-            Service-->>Route: Новый заказ
-        end
-    end
-    Route-->>Browser: HTTP 303 /orders/{id}
-    Browser-->>Customer: Страница своего заказа
-~~~
-
-## 6. Работа с данными и транзакциями
-
-ORM использует целочисленные PK, SQLite FOREIGN KEY с PRAGMA foreign_keys=ON, уникальные индексы, CHECK и ограничения на статусы. Все цены, скидки и стоимость доставки целочисленные в тыйынах. История заказа содержит текстовые снимки позиции и денежные значения. В приложении снимки сохраняются при создании заказа, однако отдельного запрета UPDATE на OrderItem на уровне БД нет: неизменяемость является соглашением бизнес-логики, а не SQL-триггером.
-
-При миграции используется команда alembic upgrade head; при первоначальном заполнении — scripts.seed, который не должен заменять изменения действующих записей.
-
-## 7. Администратор и медиа
-
-Админка ограничена серверной ролью. Доступны CRUD для справочников и каталога, состояния заказов, отзывы, ноты и промокоды. Загрузка фото принимает PNG, JPEG или WebP до 5 МБ, проверяет размер изображения, нормализует EXIF-поворот, уменьшает максимум до 1600×1600 и сохраняет WebP в app/static/images/products. Начальные 52 WebP подготовлены отдельно в `scripts/generate_assets.py` из исторических фото The Met (CC0); манифест `app/static/images/asset_sources.json` связывает каждый slug с музейным object ID. Seed по-прежнему создаёт только записи ProductImage.
-
-## 8. Эксплуатационные ограничения
-
-SQLite подходит для локальной демонстрации и небольшого сценария, но здесь нет измеренных SLO, полноценного мониторинга, отдельного очередного воркера, горизонтального масштабирования или интеграции настоящего платёжного шлюза. Анонимная подпись cookie может использовать временный ключ, если SESSION_SECRET не задан: после рестарта такие cookie перестают проходить проверку. Производственная настройка требует стабильного секрета, HTTPS и отдельного эксплуатационного аудита.
-
-См. [database.md](database.md), [security.md](security.md) и [testing.md](testing.md).
+Подробнее: [БД](database.md), [медиа](media-architecture.md), [права](permissions.md), [копии](backup-and-restore.md), [безопасность](security.md).

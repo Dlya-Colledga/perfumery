@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% block title %}Поиск{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><h1>Поиск по магазину</h1><p>{% if q %}Запрос «{{ q }}» · {{ results|length }} результатов (до 20 в каждой категории){% else %}Введите название, SKU, номер заказа или имя покупателя.{% endif %}</p></div></div>
+<section class="admin-panel"><div class="table-scroll"><table><thead><tr><th>Раздел</th><th>Результат</th></tr></thead><tbody>{% for kind,label,url in results %}<tr><td>{{ kind }}</td><td><a href="{{ url }}">{{ label }}</a></td></tr>{% else %}<tr><td colspan="2" class="admin-empty">{% if q %}Ничего не найдено{% else %}Введите запрос в поле поиска{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

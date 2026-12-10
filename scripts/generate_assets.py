@@ -3,7 +3,8 @@
 Usage: uv run python -m scripts.generate_assets [--offline|--verify]
 The source imagery is a historical visual illustration of fictional scents,
 not an exact photo of commercially supplied goods. Original photos are
-cached in app/static/images/_sources so later builds run offline.
+cached in data/tmp/met-sources so later builds run offline. New product
+photos are staged under data/tmp/seed-products and registered by seed.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 from io import BytesIO
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -21,16 +23,22 @@ from scripts.seed import SCENTS
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "app/static/images"
-SOURCES = IMAGES / "_sources"
-PRODUCTS = IMAGES / "products"
+SOURCES = ROOT / "data/tmp/met-sources"
+PRODUCTS = ROOT / "data/tmp/seed-products"
+LEGACY_SOURCES = IMAGES / "_sources"
+LEGACY_PRODUCTS = IMAGES / "products"
 CATEGORIES = IMAGES / "categories"
-SHEETS = IMAGES / "_sheets"
+SHEETS = ROOT / "data/tmp/contact-sheets"
 MANIFEST = IMAGES / "asset_sources.json"
 TINTS = {
-    "floral": (246, 218, 213), "amber": (222, 194, 162),
-    "woody": (204, 192, 177), "fresh": (213, 235, 235),
-    "citrus": (250, 232, 188), "gourmand": (227, 197, 184),
-    "aromatic": (216, 227, 211), "musky": (228, 223, 222),
+    "floral": (246, 218, 213),
+    "amber": (222, 194, 162),
+    "woody": (204, 192, 177),
+    "fresh": (213, 235, 235),
+    "citrus": (250, 232, 188),
+    "gourmand": (227, 197, 184),
+    "aromatic": (216, 227, 211),
+    "musky": (228, 223, 222),
 }
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="7" fill="#191715"/>
@@ -68,6 +76,9 @@ def manifest() -> dict:
 
 def load_photo(data: dict, object_id: int, offline: bool) -> Image.Image:
     source_file = SOURCES / f"{object_id}.jpg"
+    if not source_file.exists() and (LEGACY_SOURCES / source_file.name).is_file():
+        source_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(LEGACY_SOURCES / source_file.name, source_file)
     if not source_file.exists():
         if offline:
             raise FileNotFoundError(source_file)
@@ -89,7 +100,9 @@ def photo_fit(photo: Image.Image, size: tuple[int, int]) -> Image.Image:
     width, height = size
     if photo.width / photo.height >= width / height * 0.9:
         return ImageOps.fit(
-            photo, size, method=Image.Resampling.LANCZOS,
+            photo,
+            size,
+            method=Image.Resampling.LANCZOS,
             centering=(0.5, 0.52),
         )
     background = ImageOps.fit(photo, size).filter(ImageFilter.GaussianBlur(36))
@@ -109,36 +122,57 @@ def photo_grade(photo: Image.Image, family: str = "musky") -> Image.Image:
 
 def save_webp(photo: Image.Image, path: Path, quality: int = 86) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    photo.save(path, format="WEBP", quality=quality, method=6)
+    try:
+        with path.open("xb") as handle:
+            photo.save(handle, format="WEBP", quality=quality, method=6)
+    except FileExistsError:
+        return
 
 
 def render(data: dict, offline: bool) -> None:
     for index, entry in enumerate(data["products"]):
+        target = PRODUCTS / f"{entry['slug']}.webp"
+        if target.exists():
+            continue
+        legacy = LEGACY_PRODUCTS / target.name
+        if legacy.is_file():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                with legacy.open("rb") as source, target.open("xb") as dest:
+                    shutil.copyfileobj(source, dest)
+            except FileExistsError:
+                pass
+            continue
         photo = load_photo(data, entry["object_id"], offline=offline)
         image = photo_fit(photo_grade(photo, entry["family"]), (780, 960))
-        target = PRODUCTS / f"{entry['slug']}.webp"
         save_webp(image, target)
         print(f"PRODUCT {index + 1:02}/52 {entry['slug']}", flush=True)
 
     for name in ("hero-editorial.webp", "ritual.webp"):
+        if (IMAGES / name).is_file():
+            continue
         photo = load_photo(data, data["editorial"][name][0], offline=offline)
         save_webp(photo_fit(photo_grade(photo), (1280, 1460)), IMAGES / name, quality=88)
         print("EDITORIAL", name, flush=True)
 
-    triptych = Image.new("RGB", (1560, 1360), (248, 245, 239))
-    for index, object_id in enumerate(data["editorial"]["gift-editorial.webp"]):
-        photo = load_photo(data, object_id, offline=offline)
-        triptych.paste(photo_fit(photo_grade(photo), (520, 1360)), (index * 520, 0))
-    save_webp(triptych, IMAGES / "gift-editorial.webp", quality=87)
+    if not (IMAGES / "gift-editorial.webp").is_file():
+        triptych = Image.new("RGB", (1560, 1360), (248, 245, 239))
+        for index, object_id in enumerate(data["editorial"]["gift-editorial.webp"]):
+            photo = load_photo(data, object_id, offline=offline)
+            triptych.paste(photo_fit(photo_grade(photo), (520, 1360)), (index * 520, 0))
+        save_webp(triptych, IMAGES / "gift-editorial.webp", quality=87)
 
     for category, object_id in data["categories"].items():
+        if (CATEGORIES / f"{category}.webp").is_file():
+            continue
         photo = load_photo(data, object_id, offline=offline)
         save_webp(
             photo_fit(photo_grade(photo), (940, 1040)),
             CATEGORIES / f"{category}.webp",
             quality=87,
         )
-    (IMAGES / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    if not (IMAGES / "favicon.svg").exists():
+        (IMAGES / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     attribution(data)
     contact_sheet(data)
 

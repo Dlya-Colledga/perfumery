@@ -1,0 +1,27 @@
+{% extends 'admin/base.html' %}
+{% block title %}Администраторы{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><a class="text-link" href="/admin/settings">← Настройки</a><h1>Администраторы</h1><p>Доступ к системным настройкам, журналу и резервным копиям есть только у владельца.</p></div></div>
+{% if error %}<div class="admin-alert" role="alert">{{ error }}</div>{% endif %}
+<div class="admin-panel table-scroll"><table class="admin-table">
+<thead><tr><th>Сотрудник</th><th>Email</th><th>Роль</th><th>Активен</th><th>Действия</th></tr></thead><tbody>
+{% for person in staff %}<tr><td>{{ person.first_name }} {{ person.last_name }}</td><td>{{ person.email }}</td><td colspan="3">
+<form method="post" action="/admin/staff/{{ person.id }}/update" class="admin-inline-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<select name="admin_role" aria-label="Роль {{ person.email }}">{% for key,title in roles.items() %}<option value="{{ key }}" {{ 'selected' if person.admin_role==key else '' }}>{{ title }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="is_active" {{ 'checked' if person.is_active else '' }}> Активен</label>
+<button class="admin-button" type="submit" data-confirm="Изменить права сотрудника?">Применить</button>
+</form></td></tr>{% else %}<tr><td colspan="5">Сотрудников нет</td></tr>{% endfor %}
+</tbody></table></div>
+<section class="admin-panel admin-edit"><h2>Добавить сотрудника</h2><p class="admin-secondary">Создайте отдельный аккаунт сотрудника. Покупательские аккаунты не меняют роль автоматически.</p>
+<form method="post" action="/admin/staff" autocomplete="off">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="admin-form-grid">
+<div class="admin-field"><label for="staff-email">Email *</label><input id="staff-email" name="email" type="email" maxlength="254" required autocomplete="off"></div>
+<div class="admin-field"><label for="staff-first-name">Имя *</label><input id="staff-first-name" name="first_name" maxlength="100" required></div>
+<div class="admin-field"><label for="staff-last-name">Фамилия</label><input id="staff-last-name" name="last_name" maxlength="100"></div>
+<div class="admin-field"><label for="staff-role">Роль</label><select id="staff-role" name="admin_role" required>{% for key,title in roles.items() %}<option value="{{ key }}" {{ 'selected' if key=='catalog_manager' else '' }}>{{ title }}</option>{% endfor %}</select></div>
+<div class="admin-field"><label for="staff-pass">Пароль сотрудника *</label><input id="staff-pass" type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required><small class="admin-secondary">Передайте новый пароль сотруднику защищённым способом.</small></div>
+</div><div class="admin-form-footer"><button class="admin-button" type="submit">Создать сотрудника</button></div>
+</form></section>
+{% endblock %}
