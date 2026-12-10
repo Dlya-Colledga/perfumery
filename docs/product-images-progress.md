@@ -1,0 +1,94 @@
+# Прогресс замены фотографий товаров
+
+Исходная проверка: `50906d7`, база `elixir-fictional.db`, 52 товара / 13 брендов.
+Пять существующих фотографий визуально проверены и сохранены. Общая заглушка: MediaAsset 3,
+`Без названия326_20261208225424.png`; исходная SHA-256:
+`46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4`.
+Подробные ID, объёмы, связи, имена и контрольные суммы: [image_inventory.json](../data/catalog/image_inventory.json).
+
+## Сводка
+
+- Всего товаров: 52
+- Существующие фотографии: 5 товаров
+- Новые опубликованные фотографии: 0
+- Применено к рабочей БД: 0
+- Осталось обработать: 47
+- Заблокировано: 0
+
+## Применение
+
+Репозиторная база не изменяется: используется вариант B. Скрипт читает `.env`,
+`DATABASE_URL` и `MEDIA_ROOT`; не переключает БД автоматически. Для базы этого
+репозитория в вашей конфигурации должен быть `DATABASE_URL=sqlite:///./elixir-fictional.db`.
+Стандартная `elixir.db` содержит старый каталог и старую схему — скрипт откажется её изменять.
+
+```bash
+git pull
+uv run python -m scripts.upgrade_images --dry-run
+uv run python -m scripts.upgrade_images
+```
+
+Один товар: добавьте `--slug <slug>`. Повторный запуск сохраняет ручные фотографии,
+проверяет идентичность товара и не создаёт дубликаты медиа. Не запускает seed и миграции.
+Сначала проверьте dry-run. Дополнительные фотографии и общий MediaAsset не изменяются.
+READY означает опубликованный файл с манифестом, APPLIED — применение к рабочей БД.
+Наличие фото только в тестовой копии базы не считается APPLIED.
+
+## Товары
+
+| Товар | Slug | Статус | Файл | Источник |
+|---|---|---|---|---|
+| Dior Sauvage EDT | `dior-sauvage-edt` | EXISTING | `data/media/products/05c46423cf634acc9f064cf20a85bf8b.webp` | Существующая медиатека; происхождение не переатрибутировано |
+| Dior Fahrenheit EDT | `dior-fahrenheit-edt` | PENDING | — | — |
+| Dior J'adore EDP | `dior-jadore-edp` | PENDING | — | — |
+| Dior Miss Dior EDP | `dior-miss-dior-edp` | PENDING | — | — |
+| Chanel Bleu de Chanel EDP | `chanel-bleu-de-chanel-edp` | PENDING | — | — |
+| Chanel Coco Mademoiselle EDP | `chanel-coco-mademoiselle-edp` | PENDING | — | — |
+| Chanel Chance Eau Tendre EDT | `chanel-chance-eau-tendre-edt` | PENDING | — | — |
+| Chanel N°5 EDP | `chanel-no5-edp` | PENDING | — | — |
+| Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | PENDING | — | — |
+| Yves Saint Laurent La Nuit de L'Homme EDT | `yves-saint-laurent-la-nuit-de-lhomme-edt` | PENDING | — | — |
+| Yves Saint Laurent Libre EDP | `yves-saint-laurent-libre-edp` | PENDING | — | — |
+| Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | PENDING | — | — |
+| Giorgio Armani Acqua di Giò EDT | `giorgio-armani-acqua-di-gio-edt` | PENDING | — | — |
+| Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | PENDING | — | — |
+| Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | PENDING | — | — |
+| Giorgio Armani My Way EDP | `giorgio-armani-my-way-edp` | PENDING | — | — |
+| Versace Eros EDT | `versace-eros-edt` | PENDING | — | — |
+| Versace Dylan Blue EDT | `versace-dylan-blue-edt` | PENDING | — | — |
+| Versace Bright Crystal EDT | `versace-bright-crystal-edt` | PENDING | — | — |
+| Versace Crystal Noir EDT | `versace-crystal-noir-edt` | PENDING | — | — |
+| Rabanne 1 Million EDT | `rabanne-1-million-edt` | PENDING | — | — |
+| Rabanne Invictus EDT | `rabanne-invictus-edt` | PENDING | — | — |
+| Rabanne Lady Million EDP | `rabanne-lady-million-edp` | PENDING | — | — |
+| Rabanne Fame EDP | `rabanne-fame-edp` | PENDING | — | — |
+| Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | PENDING | — | — |
+| Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | PENDING | — | — |
+| Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | PENDING | — | — |
+| Jean Paul Gaultier Scandal EDP | `jean-paul-gaultier-scandal-edp` | PENDING | — | — |
+| Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | PENDING | — | — |
+| Carolina Herrera 212 VIP Men EDT | `carolina-herrera-212-vip-men-edt` | PENDING | — | — |
+| Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | PENDING | — | — |
+| Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | PENDING | — | — |
+| Tom Ford Oud Wood EDP | `tom-ford-oud-wood-edp` | PENDING | — | — |
+| Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | PENDING | — | — |
+| Tom Ford Lost Cherry EDP | `tom-ford-lost-cherry-edp` | PENDING | — | — |
+| Tom Ford Ombré Leather EDP | `tom-ford-ombre-leather-edp` | PENDING | — | — |
+| Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | PENDING | — | — |
+| Maison Margiela Replica Jazz Club EDT | `maison-margiela-jazz-club-edt` | PENDING | — | — |
+| Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | PENDING | — | — |
+| Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | PENDING | — | — |
+| Jo Malone London Wood Sage & Sea Salt Cologne | `jo-malone-london-wood-sage-sea-salt-cologne` | PENDING | — | — |
+| Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | PENDING | — | — |
+| Jo Malone London Peony & Blush Suede Cologne | `jo-malone-london-peony-blush-suede-cologne` | PENDING | — | — |
+| Jo Malone London Lime Basil & Mandarin Cologne | `jo-malone-london-lime-basil-mandarin-cologne` | PENDING | — | — |
+| Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | PENDING | — | — |
+| Maison Francis Kurkdjian Grand Soir EDP | `maison-francis-kurkdjian-grand-soir-edp` | PENDING | — | — |
+| Maison Francis Kurkdjian Gentle Fluidity Gold EDP | `maison-francis-kurkdjian-gentle-fluidity-gold-edp` | PENDING | — | — |
+| Maison Francis Kurkdjian Aqua Universalis EDT | `maison-francis-kurkdjian-aqua-universalis-edt` | PENDING | — | — |
+| Lattafa Asad EDP | `lattafa-asad-edp` | EXISTING | `data/media/products/b215c6bd9b6d4ffc8ea84e7dee711813.webp` | Существующая медиатека; происхождение не переатрибутировано |
+| Lattafa Yara EDP | `lattafa-yara-edp` | EXISTING | `data/media/products/e34dc96dedf145bf8f5513fab91e6496.webp` | Существующая медиатека; происхождение не переатрибутировано |
+| Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
+| Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
+
+Следующий товар: `dior-fahrenheit-edt`.

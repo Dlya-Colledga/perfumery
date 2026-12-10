@@ -1,0 +1,1439 @@
+{
+  "baseline_commit": "50906d7dec861f49eb57b05cfc49fed37efd3524",
+  "database": "elixir-fictional.db",
+  "products": [
+    {
+      "id": 1,
+      "brand": "Dior",
+      "product_name": "Sauvage EDT",
+      "slug": "dior-sauvage-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        60,
+        100
+      ],
+      "images": [
+        {
+          "id": 53,
+          "is_primary": 1,
+          "sort_order": 1,
+          "path": "/media/products/05c46423cf634acc9f064cf20a85bf8b.webp",
+          "media_asset_id": 30,
+          "original_name": "Y0685240_F068524009_E01_RHC.jpg",
+          "storage_key": "products/05c46423cf634acc9f064cf20a85bf8b.webp",
+          "checksum": "ab05992378cd1775f18032e3e96132d7aebb6dd1fd25d715740931acf6b0e573",
+          "file_exists": true,
+          "file_sha256": "d01c92cc020ed1337daf882d6f14409cb5f92c4d8539c33cee88ed3ccb47a00d"
+        },
+        {
+          "id": 54,
+          "is_primary": 0,
+          "sort_order": 2,
+          "path": "/media/products/8819804221574147b3a28a8636cbaee2.webp",
+          "media_asset_id": 31,
+          "original_name": "Y0685240_F068524009_E02_RHC.jpg",
+          "storage_key": "products/8819804221574147b3a28a8636cbaee2.webp",
+          "checksum": "17c4f5f0464e3c86fdeb968aeaf3cc7417447e4e881f99a1c5b509b539d2510e",
+          "file_exists": true,
+          "file_sha256": "2ac6b01cf76f3281d5c8876a8f0b9b4474c3b94926705d476c5ecbb6cba4b3be"
+        },
+        {
+          "id": 55,
+          "is_primary": 0,
+          "sort_order": 3,
+          "path": "/media/products/5cc9068ce97d4abfa43a1de289d94eac.webp",
+          "media_asset_id": 32,
+          "original_name": "Y0685240_F068524009_E03_RHC.jpg",
+          "storage_key": "products/5cc9068ce97d4abfa43a1de289d94eac.webp",
+          "checksum": "d879b6adb24b798a56da7e8c1da2fdeed237aafe0932274b2714793a392cd880",
+          "file_exists": true,
+          "file_sha256": "367e0e9f90d4b507f0102e027393e7f76290c53a5458ced9f2cf46fe9ddc8fcb"
+        },
+        {
+          "id": 56,
+          "is_primary": 0,
+          "sort_order": 4,
+          "path": "/media/products/165bef843a26433ea35459a58264b143.webp",
+          "media_asset_id": 33,
+          "original_name": "Y0685240_F068524009_E04_RHC.jpg",
+          "storage_key": "products/165bef843a26433ea35459a58264b143.webp",
+          "checksum": "8b709c8466866f92504666f54f943362a1a2b0b2849cc31acda80cd12be6dd53",
+          "file_exists": true,
+          "file_sha256": "72ee8474b7654b63efdae2b439e2b200ad470fffaeb1b77e9b4c04bf058e298d"
+        },
+        {
+          "id": 57,
+          "is_primary": 0,
+          "sort_order": 5,
+          "path": "/media/products/6d1d36129e59486dade8ebf5aefb1b6c.webp",
+          "media_asset_id": 34,
+          "original_name": "Y0685240_F068524009_E05_RHC.jpg",
+          "storage_key": "products/6d1d36129e59486dade8ebf5aefb1b6c.webp",
+          "checksum": "daf8a1c9aa4056ba47636557f72503d481685da589e344794646bb1f38eb970c",
+          "file_exists": true,
+          "file_sha256": "358d809e6d667cc617c7de2dcd438e71bf362c90b604e2e5ae7fc6572621cafe"
+        },
+        {
+          "id": 58,
+          "is_primary": 0,
+          "sort_order": 6,
+          "path": "/media/products/0fbbb93a38d84a7abb8646cf779b6a7c.webp",
+          "media_asset_id": 35,
+          "original_name": "Y0685240_F068524009_E06_RHC.jpg",
+          "storage_key": "products/0fbbb93a38d84a7abb8646cf779b6a7c.webp",
+          "checksum": "4a78663459de62dff7704c3d1b9b244c2125eafe0e38ba39032c53d7c7214ea6",
+          "file_exists": true,
+          "file_sha256": "6d5771841480ef971d471482b00da9ca7111eabe2863a17a2af4ef4271351c65"
+        }
+      ],
+      "status": "EXISTING"
+    },
+    {
+      "id": 2,
+      "brand": "Dior",
+      "product_name": "Fahrenheit EDT",
+      "slug": "dior-fahrenheit-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 2,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 3,
+      "brand": "Dior",
+      "product_name": "J'adore EDP",
+      "slug": "dior-jadore-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 3,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 4,
+      "brand": "Dior",
+      "product_name": "Miss Dior EDP",
+      "slug": "dior-miss-dior-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 4,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 5,
+      "brand": "Chanel",
+      "product_name": "Bleu de Chanel EDP",
+      "slug": "chanel-bleu-de-chanel-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 5,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 6,
+      "brand": "Chanel",
+      "product_name": "Coco Mademoiselle EDP",
+      "slug": "chanel-coco-mademoiselle-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 6,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 7,
+      "brand": "Chanel",
+      "product_name": "Chance Eau Tendre EDT",
+      "slug": "chanel-chance-eau-tendre-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 7,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 8,
+      "brand": "Chanel",
+      "product_name": "N°5 EDP",
+      "slug": "chanel-no5-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 8,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 9,
+      "brand": "Yves Saint Laurent",
+      "product_name": "Y EDP",
+      "slug": "yves-saint-laurent-y-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        60,
+        100
+      ],
+      "images": [
+        {
+          "id": 9,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 10,
+      "brand": "Yves Saint Laurent",
+      "product_name": "La Nuit de L'Homme EDT",
+      "slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        60,
+        100
+      ],
+      "images": [
+        {
+          "id": 10,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 11,
+      "brand": "Yves Saint Laurent",
+      "product_name": "Libre EDP",
+      "slug": "yves-saint-laurent-libre-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        90
+      ],
+      "images": [
+        {
+          "id": 11,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 12,
+      "brand": "Yves Saint Laurent",
+      "product_name": "Black Opium EDP",
+      "slug": "yves-saint-laurent-black-opium-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        90
+      ],
+      "images": [
+        {
+          "id": 12,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 13,
+      "brand": "Giorgio Armani",
+      "product_name": "Acqua di Giò EDT",
+      "slug": "giorgio-armani-acqua-di-gio-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 13,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 14,
+      "brand": "Giorgio Armani",
+      "product_name": "Stronger With You Intensely EDP",
+      "slug": "giorgio-armani-stronger-with-you-intensely-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 14,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 15,
+      "brand": "Giorgio Armani",
+      "product_name": "Sì EDP",
+      "slug": "giorgio-armani-si-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 15,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 16,
+      "brand": "Giorgio Armani",
+      "product_name": "My Way EDP",
+      "slug": "giorgio-armani-my-way-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        90
+      ],
+      "images": [
+        {
+          "id": 16,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 17,
+      "brand": "Versace",
+      "product_name": "Eros EDT",
+      "slug": "versace-eros-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 17,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 18,
+      "brand": "Versace",
+      "product_name": "Dylan Blue EDT",
+      "slug": "versace-dylan-blue-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 18,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 19,
+      "brand": "Versace",
+      "product_name": "Bright Crystal EDT",
+      "slug": "versace-bright-crystal-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        90
+      ],
+      "images": [
+        {
+          "id": 19,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 20,
+      "brand": "Versace",
+      "product_name": "Crystal Noir EDT",
+      "slug": "versace-crystal-noir-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        90
+      ],
+      "images": [
+        {
+          "id": 20,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 21,
+      "brand": "Rabanne",
+      "product_name": "1 Million EDT",
+      "slug": "rabanne-1-million-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 21,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 22,
+      "brand": "Rabanne",
+      "product_name": "Invictus EDT",
+      "slug": "rabanne-invictus-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 22,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 23,
+      "brand": "Rabanne",
+      "product_name": "Lady Million EDP",
+      "slug": "rabanne-lady-million-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        80
+      ],
+      "images": [
+        {
+          "id": 23,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 24,
+      "brand": "Rabanne",
+      "product_name": "Fame EDP",
+      "slug": "rabanne-fame-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        80
+      ],
+      "images": [
+        {
+          "id": 24,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 25,
+      "brand": "Jean Paul Gaultier",
+      "product_name": "Le Male Le Parfum EDP Intense",
+      "slug": "jean-paul-gaultier-le-male-le-parfum",
+      "concentration": "EDP Intense",
+      "volumes_ml": [
+        75,
+        125
+      ],
+      "images": [
+        {
+          "id": 25,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 26,
+      "brand": "Jean Paul Gaultier",
+      "product_name": "Ultra Male EDT Intense",
+      "slug": "jean-paul-gaultier-ultra-male",
+      "concentration": "EDT Intense",
+      "volumes_ml": [
+        75,
+        125
+      ],
+      "images": [
+        {
+          "id": 26,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 27,
+      "brand": "Jean Paul Gaultier",
+      "product_name": "La Belle EDP",
+      "slug": "jean-paul-gaultier-la-belle-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 27,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 28,
+      "brand": "Jean Paul Gaultier",
+      "product_name": "Scandal EDP",
+      "slug": "jean-paul-gaultier-scandal-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        80
+      ],
+      "images": [
+        {
+          "id": 28,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 29,
+      "brand": "Carolina Herrera",
+      "product_name": "Bad Boy EDT",
+      "slug": "carolina-herrera-bad-boy-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 29,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 30,
+      "brand": "Carolina Herrera",
+      "product_name": "212 VIP Men EDT",
+      "slug": "carolina-herrera-212-vip-men-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 30,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 31,
+      "brand": "Carolina Herrera",
+      "product_name": "Good Girl EDP",
+      "slug": "carolina-herrera-good-girl-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        80
+      ],
+      "images": [
+        {
+          "id": 31,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 32,
+      "brand": "Carolina Herrera",
+      "product_name": "Very Good Girl EDP",
+      "slug": "carolina-herrera-very-good-girl-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        80
+      ],
+      "images": [
+        {
+          "id": 32,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 33,
+      "brand": "Tom Ford",
+      "product_name": "Oud Wood EDP",
+      "slug": "tom-ford-oud-wood-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 33,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 34,
+      "brand": "Tom Ford",
+      "product_name": "Tobacco Vanille EDP",
+      "slug": "tom-ford-tobacco-vanille-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 34,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 35,
+      "brand": "Tom Ford",
+      "product_name": "Lost Cherry EDP",
+      "slug": "tom-ford-lost-cherry-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 35,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 36,
+      "brand": "Tom Ford",
+      "product_name": "Ombré Leather EDP",
+      "slug": "tom-ford-ombre-leather-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 36,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 37,
+      "brand": "Maison Margiela",
+      "product_name": "Replica By the Fireplace EDT",
+      "slug": "maison-margiela-by-the-fireplace-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 37,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 38,
+      "brand": "Maison Margiela",
+      "product_name": "Replica Jazz Club EDT",
+      "slug": "maison-margiela-jazz-club-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 38,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 39,
+      "brand": "Maison Margiela",
+      "product_name": "Replica Lazy Sunday Morning EDT",
+      "slug": "maison-margiela-lazy-sunday-morning-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 39,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 40,
+      "brand": "Maison Margiela",
+      "product_name": "Replica Beach Walk EDT",
+      "slug": "maison-margiela-beach-walk-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 40,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 41,
+      "brand": "Jo Malone London",
+      "product_name": "Wood Sage & Sea Salt Cologne",
+      "slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+      "concentration": "Cologne",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 41,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 42,
+      "brand": "Jo Malone London",
+      "product_name": "English Pear & Freesia Cologne",
+      "slug": "jo-malone-london-english-pear-freesia-cologne",
+      "concentration": "Cologne",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 42,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 43,
+      "brand": "Jo Malone London",
+      "product_name": "Peony & Blush Suede Cologne",
+      "slug": "jo-malone-london-peony-blush-suede-cologne",
+      "concentration": "Cologne",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 43,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 44,
+      "brand": "Jo Malone London",
+      "product_name": "Lime Basil & Mandarin Cologne",
+      "slug": "jo-malone-london-lime-basil-mandarin-cologne",
+      "concentration": "Cologne",
+      "volumes_ml": [
+        30,
+        100
+      ],
+      "images": [
+        {
+          "id": 44,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 45,
+      "brand": "Maison Francis Kurkdjian",
+      "product_name": "Baccarat Rouge 540 EDP",
+      "slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        35,
+        70
+      ],
+      "images": [
+        {
+          "id": 45,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 46,
+      "brand": "Maison Francis Kurkdjian",
+      "product_name": "Grand Soir EDP",
+      "slug": "maison-francis-kurkdjian-grand-soir-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        35,
+        70
+      ],
+      "images": [
+        {
+          "id": 46,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 47,
+      "brand": "Maison Francis Kurkdjian",
+      "product_name": "Gentle Fluidity Gold EDP",
+      "slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        35,
+        70
+      ],
+      "images": [
+        {
+          "id": 47,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 48,
+      "brand": "Maison Francis Kurkdjian",
+      "product_name": "Aqua Universalis EDT",
+      "slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+      "concentration": "EDT",
+      "volumes_ml": [
+        35,
+        70
+      ],
+      "images": [
+        {
+          "id": 48,
+          "is_primary": 1,
+          "sort_order": 0,
+          "path": "/media/general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "media_asset_id": 3,
+          "original_name": "Без названия326_20261208225424.png",
+          "storage_key": "general/b08d7775b44a4d499dbc62e0b3827f47.webp",
+          "checksum": "46b6e4ac81203ce7a08b2118d30fa20cc9f5f1523518d82ef521db7705d482e4",
+          "file_exists": true,
+          "file_sha256": "2467838a69c4c550cb32ca541885c88e3c316230fc39e7091bffbdf346757916"
+        }
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": 49,
+      "brand": "Lattafa",
+      "product_name": "Asad EDP",
+      "slug": "lattafa-asad-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        100
+      ],
+      "images": [
+        {
+          "id": 64,
+          "is_primary": 1,
+          "sort_order": 1,
+          "path": "/media/products/b215c6bd9b6d4ffc8ea84e7dee711813.webp",
+          "media_asset_id": 41,
+          "original_name": "images (4).jpeg",
+          "storage_key": "products/b215c6bd9b6d4ffc8ea84e7dee711813.webp",
+          "checksum": "85018dbe7e86f77e200b956140419b89f922c3af81cd89ca691abecbfbd29e4b",
+          "file_exists": true,
+          "file_sha256": "07c3c00a109d38e1b6a92b852983419d9fc103bd8a33e5d867d24d6d58144193"
+        }
+      ],
+      "status": "EXISTING"
+    },
+    {
+      "id": 50,
+      "brand": "Lattafa",
+      "product_name": "Yara EDP",
+      "slug": "lattafa-yara-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        50,
+        100
+      ],
+      "images": [
+        {
+          "id": 63,
+          "is_primary": 1,
+          "sort_order": 1,
+          "path": "/media/products/e34dc96dedf145bf8f5513fab91e6496.webp",
+          "media_asset_id": 40,
+          "original_name": "647bba127233c297b9ca0d4e04a7f010e54e1f3eb316ef3cf7e0a774af1d03e3.png",
+          "storage_key": "products/e34dc96dedf145bf8f5513fab91e6496.webp",
+          "checksum": "647bba127233c297b9ca0d4e04a7f010e54e1f3eb316ef3cf7e0a774af1d03e3",
+          "file_exists": true,
+          "file_sha256": "a9eafb35e1bef9311c451d1a5a597dd1d72c9b990bff650bc054635267dbd804"
+        }
+      ],
+      "status": "EXISTING"
+    },
+    {
+      "id": 51,
+      "brand": "Lattafa",
+      "product_name": "Khamrah EDP",
+      "slug": "lattafa-khamrah-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        100
+      ],
+      "images": [
+        {
+          "id": 61,
+          "is_primary": 1,
+          "sort_order": 1,
+          "path": "/media/products/bf94c0f0e3604529adbee06275f21120.webp",
+          "media_asset_id": 38,
+          "original_name": "LATTAFA-KHAMRAH-EDP.png",
+          "storage_key": "products/bf94c0f0e3604529adbee06275f21120.webp",
+          "checksum": "bc7456896f3d83a7cdb5ae4cc09943f00b99175dd4d652cf0e0e6b34fdccb498",
+          "file_exists": true,
+          "file_sha256": "3260e0358b02caa962169e375fce10254e357a07d67337c177ea735d30ff1702"
+        },
+        {
+          "id": 62,
+          "is_primary": 0,
+          "sort_order": 2,
+          "path": "/media/products/3a887803f42043d893551a9a7de7e87f.webp",
+          "media_asset_id": 39,
+          "original_name": "images (3).jpeg",
+          "storage_key": "products/3a887803f42043d893551a9a7de7e87f.webp",
+          "checksum": "683f32ac380bb6481c9c125038d40fb063adaacf3859408d3562f0f0d6828e72",
+          "file_exists": true,
+          "file_sha256": "dab995d6c6ad5d91fafa952a34eae0ec0a706fb5330df296961ed68b61687950"
+        }
+      ],
+      "status": "EXISTING"
+    },
+    {
+      "id": 52,
+      "brand": "Lattafa",
+      "product_name": "Bade'e Al Oud Oud for Glory EDP",
+      "slug": "lattafa-badee-al-oud-oud-for-glory-edp",
+      "concentration": "EDP",
+      "volumes_ml": [
+        100
+      ],
+      "images": [
+        {
+          "id": 59,
+          "is_primary": 1,
+          "sort_order": 1,
+          "path": "/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp",
+          "media_asset_id": 36,
+          "original_name": "AUX_2f730a30-e654-4051-a314-eefee1509c7b.webp",
+          "storage_key": "products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp",
+          "checksum": "417bc333772bbcdfa96aa97adeef35decf736fe7f28a0a1c79ebc4c68e527ef9",
+          "file_exists": true,
+          "file_sha256": "367ad9b540ee3e4627b1602643e522495769161d549eb6675a13916c9af224d6"
+        },
+        {
+          "id": 60,
+          "is_primary": 0,
+          "sort_order": 2,
+          "path": "/media/products/8c319565aa7e4688877ec99b9d011bd5.webp",
+          "media_asset_id": 37,
+          "original_name": "EX_6c25d4e1-ecf4-4df3-ba94-73c3ff0ff633.webp",
+          "storage_key": "products/8c319565aa7e4688877ec99b9d011bd5.webp",
+          "checksum": "0ae7a89393a8205edbb382d4b4d9b102858bdee45786438737a64f7a88bdada8",
+          "file_exists": true,
+          "file_sha256": "603fc386bd4cfc8ad625b35dda3a172f50388795691f32816a78bd46e74f25fa"
+        }
+      ],
+      "status": "EXISTING"
+    }
+  ]
+}
