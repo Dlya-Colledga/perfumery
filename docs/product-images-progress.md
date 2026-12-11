@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 46
+- Новые опубликованные фотографии: 47
 - Применено к рабочей БД: 0
-- Осталось обработать: 1
-- Заблокировано: 1
+- Осталось обработать: 0
+- Заблокировано: 0
 
 ## Применение
 
@@ -85,10 +85,10 @@ READY означает опубликованный файл с манифест
 | Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-baccarat-rouge-540-edp.webp` | [Baccarat](https://www.baccarat.com/en_us/fragrance/all-fragrance/perfumes/baccarat-rouge-540-eau-de-parfum-70-ml-2810839.html); лицензия на повторную публикацию не проверена. |
 | Maison Francis Kurkdjian Grand Soir EDP | `maison-francis-kurkdjian-grand-soir-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-grand-soir-edp.webp` | [Nordstrom](https://www.nordstrom.com/s/maison-francis-kurkdjian-paris-grand-soir-eau-de-parfum/7276102); лицензия на повторную публикацию не проверена. |
 | Maison Francis Kurkdjian Gentle Fluidity Gold EDP | `maison-francis-kurkdjian-gentle-fluidity-gold-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-gentle-fluidity-gold-edp.webp` | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/eu-de/p/gentle-fluidity-gold-edition---eau-de-parfum-RA122821.html); лицензия на повторную публикацию не проверена. |
-| Maison Francis Kurkdjian Aqua Universalis EDT | `maison-francis-kurkdjian-aqua-universalis-edt` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/aqua-universalis-eau-de-toilette-RA130321.html) подтверждает исходный Aqua Universalis EDT, не Forte. Для оригинального снимка разрешение на повторную публикацию не подтверждено; независимое лицензированное фото точного выпуска не найдено. |
+| Maison Francis Kurkdjian Aqua Universalis EDT | `maison-francis-kurkdjian-aqua-universalis-edt` | READY | `data/catalog/images/maison-francis-kurkdjian-aqua-universalis-edt.webp` | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/int-en/p/aqua-universalis-eau-de-toilette-RA130321.html); лицензия на повторную публикацию не проверена. |
 | Lattafa Asad EDP | `lattafa-asad-edp` | EXISTING | `data/media/products/b215c6bd9b6d4ffc8ea84e7dee711813.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Yara EDP | `lattafa-yara-edp` | EXISTING | `data/media/products/e34dc96dedf145bf8f5513fab91e6496.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Проверенные исходники и статус разрешения указаны в манифесте. Строки BLOCKED ещё используют заглушки.
+Для всех товаров есть фото: существующие сохранены, остальные готовы к импорту. Источники и статус разрешений указаны в манифесте.

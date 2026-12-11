@@ -918,5 +918,25 @@
     "verification_notes": "Official RA122821, Gentle Fluidity Gold Edition Eau de Parfum 70 ml, gold cap and differentiating front label, not Silver or hair perfume.",
     "source_sha256": "4bbd41e2e78493ef39778e183106849ea7422bd127ba1ec1c9c872c4fd142e08",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-aqua-universalis-edt",
+    "brand": "Maison Francis Kurkdjian",
+    "product_name": "Aqua Universalis EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/maison-francis-kurkdjian-aqua-universalis-edt.webp",
+    "source_page_url": "https://www.franciskurkdjian.com/int-en/p/aqua-universalis-eau-de-toilette-RA130321.html",
+    "source_image_url": "https://www.franciskurkdjian.com/dw/image/v2/BJSB_PRD/on/demandware.static/-/Sites-mfk-master-catalog/default/dwe9750d52/AQUA_UNIVERSALIS/FRAGRANCE/3700559612187_AQUA_UNIVERSALIS_EDT_70ML_3.png?q=85&sfrm=png&sh=1000&strip=true&sw=1000",
+    "source_name": "Maison Francis Kurkdjian",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "fe47e0456cb0512dbcdb495e83659d3065068024ef8c54212dbeee95260b4872",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Francis Kurkdjian Aqua Universalis EDT",
+    "verified_at": "2026-12-11T06:26:28.595846+00:00",
+    "verification_page_url": "https://www.franciskurkdjian.com/int-en/p/aqua-universalis-eau-de-toilette-RA130321.html",
+    "verification_notes": "Official Aqua Universalis Eau de Toilette 70 ml product RA130321; not Aqua Universalis Forte or Cologne Forte.",
+    "source_sha256": "04ef056d2553d8a03c452eb9f5d40fbba3526e644b37ca9cc6eb3dd97bcb0ad7",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
