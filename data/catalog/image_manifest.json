@@ -498,5 +498,25 @@
     "verification_notes": "Ultra Male EDT Intense product page, midnight-blue torso with black stripes; distinct from classic blue/white Le Male.",
     "source_sha256": "a773ae63833730764255a25eb3cfbaf86ca82012d515b8be8870f39c5dd04907",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-la-belle-edp",
+    "brand": "Jean Paul Gaultier",
+    "product_name": "La Belle EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/jean-paul-gaultier-la-belle-edp.webp",
+    "source_page_url": "https://www.parfumdreams.co.uk/Jean-Paul-Gaultier/Womens-fragrances/La-Belle/Eau-de-Parfum-Spray/index_86565.aspx",
+    "source_image_url": "https://cdn2.parfumdreams.de/image/product/86565-133288-0-37.webp",
+    "source_name": "parfumdreams",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "1fd6e4fdf5d332dd5c4b5c3026e6153c1617e4bfe70b3d81ee86330564c8cebf",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jean Paul Gaultier La Belle EDP",
+    "verified_at": "2026-12-11T06:16:17.125549+00:00",
+    "verification_page_url": "https://www.parfumdreams.co.uk/Jean-Paul-Gaultier/Womens-fragrances/La-Belle/Eau-de-Parfum-Spray/index_86565.aspx",
+    "verification_notes": "Original La Belle Eau de Parfum: glass torso with red liquid and a golden rose necklace, not La Belle Le Parfum or Paradise Garden.",
+    "source_sha256": "a7e5caadf4a5b2ff33675862a16a6d4e964969ae8905f175cc0efae20d3bdf41",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]

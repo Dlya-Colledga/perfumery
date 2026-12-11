@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 25
+- Новые опубликованные фотографии: 26
 - Применено к рабочей БД: 0
-- Осталось обработать: 22
-- Заблокировано: 22
+- Осталось обработать: 21
+- Заблокировано: 21
 
 ## Применение
 
@@ -64,7 +64,7 @@ READY означает опубликованный файл с манифест
 | Rabanne Fame EDP | `rabanne-fame-edp` | READY | `data/catalog/images/rabanne-fame-edp.webp` | [Sephora Australia](https://www.sephora.com.au/products/paco-rabanne-fame-eau-de-parfum); лицензия на повторную публикацию не проверена. |
 | Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | READY | `data/catalog/images/jean-paul-gaultier-le-male-le-parfum.webp` | [parfumdreams](https://en.parfumdreams.de/Jean-Paul-Gaultier/Mens-fragrances/Le-Male-Le-Parfum/Eau-de-Parfum-Intense-Spray/index_93467.aspx); лицензия на повторную публикацию не проверена. |
 | Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | READY | `data/catalog/images/jean-paul-gaultier-ultra-male.webp` | [BeautyHouse](https://beautyhouse.com/products/jean-paul-gaultier-ultra-male-intense-eau-de-toilette-for-men); лицензия на повторную публикацию не проверена. |
-| Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-la-belle/la-belle-eau-de-parfum-000000000065132209) подтверждает оригинальный EDP с цветочным ожерельем, не Le Parfum. Разрешение на публикацию официального фото не подтверждено; независимое фото с проверенной лицензией не найдено. |
+| Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | READY | `data/catalog/images/jean-paul-gaultier-la-belle-edp.webp` | [parfumdreams](https://www.parfumdreams.co.uk/Jean-Paul-Gaultier/Womens-fragrances/La-Belle/Eau-de-Parfum-Spray/index_86565.aspx); лицензия на повторную публикацию не проверена. |
 | Jean Paul Gaultier Scandal EDP | `jean-paul-gaultier-scandal-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-scandal/scandal-eau-de-parfum-000000000065176518) подтверждает оригинальный женский Scandal EDP, не Pour Homme или Le Parfum. Разрешение на перепубликацию packshot не найдено; независимый кандидат с проверенной лицензией не подтверждён. |
 | Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | BLOCKED | — | У [официального пресс-кита](https://badboy-press.carolinaherrera.com/) есть оригинальные packshot EDT для прессы, но на проверенной странице не указано разрешение перерабатывать и публиковать их в открытом товарном репозитории. Независимый снимок с подходящей лицензией не подтверждён. |
 | Carolina Herrera 212 VIP Men EDT | `carolina-herrera-212-vip-men-edt` | BLOCKED | — | [Carolina Herrera](https://www.carolinaherrera.com/us/en/p-fragrance/212-vip-men?sku=000000000065116790) подтверждает серебристый флакон исходного EDT, не Black или Rosé. Право на публикацию официального изображения не подтверждено; альтернативный снимок с подходящей лицензией не найден. |
