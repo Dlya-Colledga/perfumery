@@ -758,5 +758,25 @@
     "verification_notes": "Original Lazy Sunday Morning EDT 100 ml, clear glass and classic cotton label, not Sandstorm Limited Edition.",
     "source_sha256": "276bbcc814b479f1056c12bfaf92f25e81830b1e11008130f2cbb54621f651e1",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-margiela-beach-walk-edt",
+    "brand": "Maison Margiela",
+    "product_name": "Replica Beach Walk EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/maison-margiela-beach-walk-edt.webp",
+    "source_page_url": "https://www.sephora.com/product/replica-beach-walk-P385358",
+    "source_image_url": "https://www.sephora.com/productimages/sku/s1593144-main-zoom.jpg",
+    "source_name": "Sephora",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "47cd847ce44b4e35cc7422f06f585392b13151ff865bdd2994c30038c5df00bb",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Margiela Replica Beach Walk EDT",
+    "verified_at": "2026-12-11T06:23:16.255087+00:00",
+    "verification_page_url": "https://www.sephora.com/product/replica-beach-walk-P385358",
+    "verification_notes": "Standard Replica Beach Walk Eau de Toilette, Sephora SKU 1593144; Beach Walk cotton label on an atomizer bottle, not the refill.",
+    "source_sha256": "86fd5c102a65fefffc9ac5100b52276322abb9587b6f91928cfa65b3141a6c99",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
