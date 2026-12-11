@@ -118,5 +118,25 @@
     "verification_notes": "Official J’adore Eau de Parfum SKU C099800246; original gold amphora, not Infinissime or Parfum d’Eau.",
     "source_sha256": "6e53833b82a333418a1ae87d1ba518f8ac88deb8c9f9e0108232ad8ce2fdb376",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "dior-miss-dior-edp",
+    "brand": "Dior",
+    "product_name": "Miss Dior EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/dior-miss-dior-edp.webp",
+    "source_page_url": "https://www.idealo.fr/prix/201542854/dior-miss-dior-2021-eau-de-parfum-100-ml.html",
+    "source_image_url": "https://cdn.idealo.com/folder/Product/201542/8/201542854/s4_produktbild_max/dior-miss-dior-2021-eau-de-parfum-100-ml.jpg",
+    "source_name": "idealo",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "d8b2c0b51081423d402504dc3ac4228ce83c0f8a40bedcd10e3046718c6ff90c",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Dior Miss Dior EDP",
+    "verified_at": "2026-12-11T06:07:11.639490+00:00",
+    "verification_page_url": "https://www.idealo.fr/prix/201542854/dior-miss-dior-2021-eau-de-parfum-100-ml.html",
+    "verification_notes": "Retail listing explicitly identifies Miss Dior 2021 Eau de Parfum 100 ml; match verified against the bottle and EDP label.",
+    "source_sha256": "af69cfd924765be87421fbd2e0767638c0521d11c524c8276fbb10a5a915759b",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
