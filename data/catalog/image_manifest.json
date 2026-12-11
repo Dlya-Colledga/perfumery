@@ -538,5 +538,25 @@
     "verification_notes": "Original women’s Scandal Eau de Parfum 80 ml, pale pink glass and legs cap; not Scandal Pour Homme or Le Parfum.",
     "source_sha256": "aa5e99debb3b08ef2e7ac6679620fe3f42518404b8d35089a073580675dd77f9",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "carolina-herrera-bad-boy-edt",
+    "brand": "Carolina Herrera",
+    "product_name": "Bad Boy EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/carolina-herrera-bad-boy-edt.webp",
+    "source_page_url": "https://www.notino.co.uk/carolina-herrera/bad-boy-eau-de-toilette-for-men/",
+    "source_image_url": "https://cdn.notinoimg.com/detail_main_hq/carolina-herrera/8411061923245_20/bad-boy___221205.jpg",
+    "source_name": "Notino",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "820c3ad1dcc067ecc5a45c19b8dafc84fd3e0df93a13432c8294e33dba5d9a8f",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Carolina Herrera Bad Boy EDT",
+    "verified_at": "2026-12-11T06:17:07.877931+00:00",
+    "verification_page_url": "https://www.notino.co.uk/carolina-herrera/bad-boy-eau-de-toilette-for-men/",
+    "verification_notes": "Original Bad Boy EDT, glossy dark lightning and gold base, not Cobalt, Elixir, or Le Parfum.",
+    "source_sha256": "b88b15118c084903ccf8d5c1887b2073b4a973098bc83145d248aa877900b56f",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
