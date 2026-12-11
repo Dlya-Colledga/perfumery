@@ -678,5 +678,25 @@
     "verification_notes": "Manufacturer’s 50 ml product shot, Private Blend Lost Cherry Eau de Parfum; the red square bottle label confirms the exact edition.",
     "source_sha256": "df4dcad18575465196515b8596d94f606d8a967963f2674bb43e96bfd041228b",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "tom-ford-ombre-leather-edp",
+    "brand": "Tom Ford",
+    "product_name": "Ombré Leather EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/tom-ford-ombre-leather-edp.webp",
+    "source_page_url": "https://www.tomfordbeauty.com/products/ombre-leather-eau-de-parfum",
+    "source_image_url": "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T5Y201_2000x2000_0.png?v=1773791127&width=2000",
+    "source_name": "Tom Ford Beauty",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "774f7794684023ff70384a5b1e5deff8f0baf10a47205f61ce61f5bc45ef4092",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Tom Ford Ombré Leather EDP",
+    "verified_at": "2026-12-11T06:21:11.750228+00:00",
+    "verification_page_url": "https://www.tomfordbeauty.com/products/ombre-leather-eau-de-parfum",
+    "verification_notes": "Official Ombré Leather Eau de Parfum black cylinder and black label; not the light-label Parfum.",
+    "source_sha256": "d3f3a6278e04eae25347e672ac2198ac8a51c4170e467fff18c4bdc2671ba4cd",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
