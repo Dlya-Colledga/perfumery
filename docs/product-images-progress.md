@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 4
 - Применено к рабочей БД: 0
 - Осталось обработать: 43
-- Заблокировано: 11
+- Заблокировано: 12
 
 ## Применение
 
@@ -54,7 +54,7 @@ READY означает опубликованный файл с манифест
 | Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | BLOCKED | — | [Armani Beauty](https://www.giorgioarmanibeauty-usa.com/fragrances/stronger-with-you-intensely-eau-de-parfum/ww-00180-arm.html) подтверждает нужный Intensely EDP. Для официального снимка и изображения в каталоге продавца не найдено разрешение на повторную публикацию; поиск по Wikimedia, Flickr и PNG-каталогам не дал проверенного кандидата с подходящими правами. |
 | Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | BLOCKED | — | [Линейка Armani Beauty](https://www.giorgioarmanibeauty-usa.com/fragrances/womens-perfume/si/) позволяет отличить оригинальный Sì от Passione и Intense. Для официального фото нет подтверждённого разрешения на публикацию; [страница PNGHUT](https://pnghut.com/png/AiYmGyhJxW/giorgio-armani-si-eau-de-parfum-spray-5-oz-by-perfume-toilette-transparent-png) недоступна для проверки файла и лицензии. |
 | Giorgio Armani My Way EDP | `giorgio-armani-my-way-edp` | BLOCKED | — | [Каталог Armani](https://www.armani.com/en-us/giorgio-armani/fragrances/giorgio-armani/my-way/) отличает оригинальный EDP от Nectar, Intense и Ylang. Найденные фото в материалах бренда и рекламе не сопровождаются разрешением на перепубликацию; подходящий открыто лицензированный оригинал не подтверждён. |
-| Versace Eros EDT | `versace-eros-edt` | PENDING | — | — |
+| Versace Eros EDT | `versace-eros-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml/R740010-R100MLS_RNUL.html) и каталог Euroitalia подтверждают голубой флакон Eros Pour Homme EDT. Разрешение на повторную публикацию этих фото не подтверждено; точного альтернативного фото с проверенной лицензией не найдено. |
 | Versace Dylan Blue EDT | `versace-dylan-blue-edt` | PENDING | — | — |
 | Versace Bright Crystal EDT | `versace-bright-crystal-edt` | PENDING | — | — |
 | Versace Crystal Noir EDT | `versace-crystal-noir-edt` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `versace-eros-edt`.
+Следующий товар: `versace-dylan-blue-edt`.
