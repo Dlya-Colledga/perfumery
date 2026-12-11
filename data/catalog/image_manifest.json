@@ -38,5 +38,25 @@
     "license_or_usage_notes": "PNGimg identifies image 10301 as CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Attribution: PNGimg, linked source. Noncommercial educational demo only; no Chanel endorsement. Adaptation: centered white canvas and WebP conversion. Commercial reuse requires separate permission.",
     "verification_page_url": "https://www.sephora.com/product/bleu-de-chanel-eau-de-parfum-P394949",
     "verification_notes": "Visually compared against authorized retailer Sephora's s1695980-main-zoom.jpg packshot. Dark navy rectangular bottle, cylindrical black cap, BLEU DE CHANEL and explicit EAU DE PARFUM lettering match. Chanel official page p/107360 also identifies EDP; its image access was blocked. The Sephora reference is not redistributed."
+  },
+  {
+    "product_slug": "chanel-no5-edp",
+    "brand": "Chanel",
+    "product_name": "N°5 EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/chanel-no5-edp.webp",
+    "sha256": "052dc1ef01f63677a70164b1827879b391c19a0ad099fbe13670df3e7c6bc5eb",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Флакон Chanel N°5 EDP",
+    "verified_at": "2026-12-11T05:16:19.537666+00:00",
+    "source_sha256": "3793db69a320b9b9d54a0ee16ca8df6c6f994d04df163f191713759f9717a706",
+    "processing_notes": "Centered on white 1200x1500 canvas; proportional downscale only; WebP quality 90. No generative editing, label changes or background removal.",
+    "source_page_url": "https://pngimg.com/image/10260",
+    "source_image_url": "https://pngimg.com/d/perfume_PNG10260.png",
+    "source_name": "PNGimg",
+    "license_or_usage_notes": "PNGimg identifies image 10260 as CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Attribution: PNGimg, linked source. Noncommercial educational demo only; no Chanel endorsement. Adaptation: centered white canvas and WebP conversion. Commercial reuse requires separate permission.",
+    "verification_page_url": "https://www.sephora.com/product/chanel-n5-P65510?country_switch=us&lang=en&skuId=719260",
+    "verification_notes": "Original image visually checked and compared with authorized retailer Sephora s719260-main-zoom.jpg: clear faceted rectangular cap, gold/white neck collar, rectangular amber bottle and label N5 CHANEL PARIS EAU DE PARFUM. This is EDP, not Eau Premiere or L'Eau. Source is 900x900; no enlargement performed."
   }
 ]
