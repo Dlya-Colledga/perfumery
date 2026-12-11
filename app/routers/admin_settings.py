@@ -14,6 +14,7 @@ from app.core.security import hash_password
 from app.dependencies import csrf_protect, render, require_admin
 from app.models import AuditLog, MediaAsset, User
 from app.models import Session as LoginSession
+from app.routers.admin_query import PageNumber
 from app.services.audit import audit
 from app.services.backups import (
     BackupError,
@@ -100,7 +101,7 @@ async def save_settings(request: Request, db: Db, section: str):
             )
             if kind == "media" and raw:
                 if db.get(MediaAsset, int(str(raw))) is None:
-                    raise ValueError("Указанный логотип отсутствует в медиатеке")
+                    raise ValueError("Указанное изображение отсутствует в медиатеке")
             old = value(db, key)
             new = set_value(db, key, str(raw))
             if old != new:
@@ -251,7 +252,7 @@ async def staff_update(request: Request, db: Db, user_id: int):
 
 
 @router.get("/audit")
-def audit_list(request: Request, db: Db, action: str = "", page: int = 1):
+def audit_list(request: Request, db: Db, action: str = "", page: PageNumber = 1):
     ensure_permission(request.state.user, "audit")
     stmt = select(AuditLog)
     if action.strip():

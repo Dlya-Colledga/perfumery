@@ -23,7 +23,7 @@
       {% set line_total = item.line_total|default(item.line_total_tiyn|default(item.total_tiyn|default((variant.price_tyiyn|default(0,true)|int) * qty if variant else 0,true),true),true) %}
       <article class="cart-item">
         <a class="cart-item__image" href="/product/{{ p.slug|default(p_id,true) }}">
-          <img src="{{ p.image_url|default('/static/images/products/' ~ p.slug|default(p_id,true) ~ '.webp',true) }}" alt="{{ p.name|default('Аромат') }}" loading="lazy" data-image-fallback>
+          <img src="{{ p.image_url|default('/static/images/product-placeholder.svg',true) }}" alt="{{ p.name|default('Аромат') }}" loading="lazy" data-image-fallback>
         </a>
         <div>
           <p class="overline muted">{{ p.brand.name|default(p.brand|default('ÉLIXIR',true),true) }}</p>

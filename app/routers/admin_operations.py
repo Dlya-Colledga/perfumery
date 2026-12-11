@@ -23,6 +23,7 @@ from app.models import (
 from app.models import (
     Session as LoginSession,
 )
+from app.routers.admin_query import FilterId, PageNumber, ReviewRating
 from app.services.audit import audit
 from app.services.inventory import InventoryError, adjust_inventory
 from app.services.permissions import ensure_permission
@@ -56,11 +57,12 @@ def inventory(
     db: Db,
     q: str = "",
     status: str = "",
-    product_id: int | None = None,
-    page: int = 1,
+    product_id: FilterId = None,
+    page: PageNumber = 1,
 ):
     ensure_permission(request.state.user, "inventory")
     stmt = select(ProductVariant).join(Product, Product.id == ProductVariant.product_id)
+    status = status if status in {"available", "low", "out", "archived"} else ""
     if q.strip():
         pattern = f"%{q.strip().casefold()[:100]}%"
         stmt = stmt.where(
@@ -110,7 +112,7 @@ def inventory(
 
 
 @router.get("/inventory/{variant_id}")
-def inventory_item(request: Request, db: Db, variant_id: int, page: int = 1):
+def inventory_item(request: Request, db: Db, variant_id: int, page: PageNumber = 1):
     ensure_permission(request.state.user, "inventory")
     variant = db.get(ProductVariant, variant_id)
     if variant is None:
@@ -167,7 +169,7 @@ def _date_bounds(start: str, end: str) -> tuple[datetime | None, datetime | None
         before = (
             datetime.combine(date.fromisoformat(end), time.min) + timedelta(days=1) if end else None
         )
-    except ValueError as exc:
+    except (ValueError, OverflowError) as exc:
         raise HTTPException(400, "Некорректный диапазон дат") from exc
     if after and before and before <= after:
         raise HTTPException(400, "Окончание периода должно быть позже начала")
@@ -184,7 +186,7 @@ def orders_list(
     date_from: str = "",
     date_to: str = "",
     sort: str = "newest",
-    page: int = 1,
+    page: PageNumber = 1,
 ):
     ensure_permission(request.state.user, "orders")
     stmt = select(Order)
@@ -216,7 +218,8 @@ def orders_list(
         "amount_desc": Order.total_tyiyn.desc(),
         "amount_asc": Order.total_tyiyn.asc(),
     }
-    stmt = stmt.order_by(ordering.get(sort, ordering["newest"]), Order.id.desc())
+    sort = sort if sort in ordering else "newest"
+    stmt = stmt.order_by(ordering[sort], Order.id.desc())
     total, page, pages, stmt = _pager(stmt, db, page)
     orders = db.scalars(stmt).all()
     return render(
@@ -296,9 +299,10 @@ async def order_internal_notes(request: Request, db: Db, order_id: int):
 
 
 @router.get("/customers")
-def customers_list(request: Request, db: Db, q: str = "", status: str = "", page: int = 1):
+def customers_list(request: Request, db: Db, q: str = "", status: str = "", page: PageNumber = 1):
     ensure_permission(request.state.user, "customers")
     stmt = select(User).where(User.role == "customer")
+    status = status if status in {"active", "blocked"} else ""
     if q.strip():
         pattern = f"%{q.casefold().strip()[:100]}%"
         stmt = stmt.where(
@@ -389,12 +393,13 @@ def reviews_queue(
     request: Request,
     db: Db,
     status: str = "pending",
-    rating: int = 0,
-    product_id: int | None = None,
-    page: int = 1,
+    rating: ReviewRating = 0,
+    product_id: FilterId = None,
+    page: PageNumber = 1,
 ):
     ensure_permission(request.state.user, "reviews")
     stmt = select(Review)
+    status = status if status in {"pending", "published", "hidden"} else ""
     if status in {"pending", "published", "hidden"}:
         stmt = stmt.where(Review.moderation_status == status)
     if rating in range(1, 6):

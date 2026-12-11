@@ -22,6 +22,7 @@ from app.models import (
     ProductNote,
     ProductVariant,
 )
+from app.routers.admin_query import FilterId, PageNumber
 from app.services.audit import audit
 from app.services.permissions import require_permission
 from app.services.products import (
@@ -101,13 +102,14 @@ def products_list(
     db: Db,
     q: str = "",
     status: str = "",
-    brand_id: int | None = None,
-    category_id: int | None = None,
+    brand_id: FilterId = None,
+    category_id: FilterId = None,
     sort: str = "updated",
-    page: int = 1,
+    page: PageNumber = 1,
 ):
     stmt = select(Product)
     q = q.strip()[:100]
+    status = status if status in {"draft", "published", "archived"} else ""
     if q:
         pattern = f"%{q.casefold()}%"
         stmt = stmt.where(
@@ -127,11 +129,10 @@ def products_list(
         "name": Product.name.asc(),
         "status": Product.status.asc(),
     }
+    sort = sort if sort in ordering else "updated"
     page = min(max(1, page), max(1, ceil(total / 20)))
     records = db.scalars(
-        stmt.order_by(ordering.get(sort, ordering["updated"]), Product.id.desc())
-        .offset((page - 1) * 20)
-        .limit(20)
+        stmt.order_by(ordering[sort], Product.id.desc()).offset((page - 1) * 20).limit(20)
     ).all()
     return render(
         request,

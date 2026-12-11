@@ -1,6 +1,7 @@
 """Shared request context, session authentication and CSRF enforcement."""
 
 import hmac
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
@@ -37,6 +38,20 @@ def som(value: int | None) -> str:
 
 
 templates.env.filters["som"] = som
+
+
+def telephone_href(raw: str | None) -> str:
+    """Return a safe dial URI for a complete phone; skip unfilled +996 prefixes."""
+    value = str(raw or "").strip()
+    normalized = re.sub(r"[\s().-]", "", value)
+    if re.fullmatch(r"\+996\d{9}", normalized):
+        return "tel:" + normalized
+    if re.fullmatch(r"\+\d{10,15}", normalized):
+        return "tel:" + normalized
+    return ""
+
+
+templates.env.filters["telephone_href"] = telephone_href
 
 DISPLAY_STATUS = {
     "pending": "Ожидает подтверждения",
@@ -160,6 +175,7 @@ def render(request: Request, template: str, status_code: int = 200, **ctx) -> HT
         "cart_count": getattr(request.state, "cart_count", 0),
         "site": getattr(request.state, "site_settings", {}),
         "site_pages": getattr(request.state, "site_pages", []),
+        "site_privacy_slug": getattr(request.state, "site_privacy_slug", None),
         "site_logo_url": getattr(request.state, "site_logo_url", None),
         "request": request,
     }

@@ -53,7 +53,7 @@
         {% set p = item.product|default(variant.product|default(none) if variant else none,true) %}
         {% set p = p if p else item %}
         <div class="summary-product">
-          <img class="summary-product__image" src="{{ p.image_url|default('/static/images/products/' ~ p.slug|default(p.id|default('product',true),true) ~ '.webp',true) }}" alt="{{ p.name|default('Аромат') }}" loading="lazy" data-image-fallback>
+          <img class="summary-product__image" src="{{ p.image_url|default('/static/images/product-placeholder.svg',true) }}" alt="{{ p.name|default('Аромат') }}" loading="lazy" data-image-fallback>
           <div class="summary-product__info"><strong>{{ p.name|default('Аромат') }}</strong><span class="muted">{{ item.quantity|default(1,true) }} шт.{% if variant and variant.volume_ml|default(0) %} · {{ variant.volume_ml }} мл{% endif %}</span></div>
           <span class="summary-product__price">{{ money(item.line_total|default(item.line_total_tiyn|default(item.total_tiyn|default((variant.price_tyiyn|default(0,true)|int) * (item.quantity|default(1,true)|int) if variant else 0,true),true),true)) }}</span>
         </div>

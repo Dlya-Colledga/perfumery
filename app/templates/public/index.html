@@ -26,9 +26,8 @@
       </div>
       <span class="hero__number" aria-hidden="true">01 / ÉLIXIR</span>
     </div>
-    <div class="hero__visual">
-      <picture>{% if hero and hero.mobile_media_asset %}<source media="(max-width: 700px)" srcset="{{ hero.mobile_media_asset.url }}">{% endif %}<img src="{{ hero.media_asset.url if hero and hero.media_asset else '/static/images/hero-editorial.webp' }}" alt="{{ hero.media_asset.alt_text if hero and hero.media_asset else 'Парфюмерная композиция ÉLIXIR' }}" fetchpriority="high" decoding="async" data-image-fallback></picture>
-      <span class="hero__stamp" aria-hidden="true">La beauté du parfum</span>
+    <div class="hero__visual{{ ' hero__visual--product' if hero_asset else '' }}">
+      <picture>{% if not hero_asset and hero and hero.mobile_media_asset %}<source media="(max-width: 700px)" srcset="{{ hero.mobile_media_asset.url }}">{% endif %}<img src="{{ hero_asset.url if hero_asset else (hero.media_asset.url if hero and hero.media_asset else '/static/images/hero-editorial.webp') }}" alt="{{ hero_asset.alt_text or 'Acqua di Giò Giorgio Armani — парфюм и упаковка' if hero_asset else (hero.media_asset.alt_text if hero and hero.media_asset else 'Парфюмерная композиция ÉLIXIR') }}" fetchpriority="high" decoding="async" data-image-fallback></picture>
     </div>
   </div>
 </section>
@@ -66,7 +65,7 @@
 {% endif %}
 {% if cms.show_finder == '1' %}
 <section class="editorial-split" aria-labelledby="finder-title">
-  <div class="editorial-split__visual"><img src="/static/images/ritual.webp" alt="Флакон парфюма в деталях повседневного ритуала" loading="lazy" decoding="async" data-image-fallback></div>
+  <div class="editorial-split__visual{{ ' editorial-split__visual--product' if editorial_photos else '' }}"><img src="{{ editorial_photos[0].src if editorial_photos else '/static/images/ritual.webp' }}" alt="{{ editorial_photos[0].alt if editorial_photos else 'Парфюмерная композиция ÉLIXIR' }}" loading="lazy" decoding="async" data-image-fallback></div>
   <div class="editorial-split__copy">
     <p class="eyebrow">Ваш характер в нотах</p>
     <h2 class="section-title" id="finder-title">Аромат начинается с ощущения.</h2>
@@ -111,7 +110,7 @@
 {% endif %}
 {% if cms.show_gift == '1' %}
 <section class="editorial-split" aria-labelledby="gift-title">
-  <div class="editorial-split__visual"><img src="/static/images/gift-editorial.webp" alt="Парфюмерные флаконы, выбранные для особенного случая" loading="lazy" decoding="async" data-image-fallback></div>
+  <div class="editorial-split__visual{{ ' editorial-split__visual--product' if editorial_photos else '' }}"><img src="{{ editorial_photos[1].src if editorial_photos|length > 1 else (editorial_photos[0].src if editorial_photos else '/static/images/gift-editorial.webp') }}" alt="{{ editorial_photos[1].alt if editorial_photos|length > 1 else (editorial_photos[0].alt if editorial_photos else 'Парфюмерная композиция ÉLIXIR') }}" loading="lazy" decoding="async" data-image-fallback></div>
   <div class="editorial-split__copy">
     <p class="eyebrow">Для неё. Для него. Для себя.</p>
     <h2 class="section-title" id="gift-title">Ароматы для любого настроения.</h2>

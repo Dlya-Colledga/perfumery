@@ -2,6 +2,7 @@
 
 import re
 from datetime import UTC, datetime
+from random import sample
 from urllib.parse import unquote, urlsplit
 
 from markupsafe import Markup, escape
@@ -15,9 +16,11 @@ from app.models import (
     MediaAsset,
     Page,
     Product,
+    ProductImage,
     ProductVariant,
     SiteSetting,
 )
+from app.services.media import MediaError, safe_path
 
 STATUSES = ("draft", "published", "archived")
 PLACEMENTS = ("home", "offers", "bottom")
@@ -251,6 +254,30 @@ def public_product_conditions():
         Product.brand.has(Brand.status == "published"),
         Product.category.has(Category.status == "published"),
     )
+
+
+def random_home_editorial_photos(db, count=2):
+    """Select distinct real product photographs for homepage editorial slots.
+
+    Read only from published catalog media; never duplicate or mutate image files.
+    Sampling on every request makes an ordinary page reload choose anew.
+    """
+    candidates = db.execute(
+        select(Product.name, MediaAsset)
+        .join(ProductImage, ProductImage.product_id == Product.id)
+        .join(MediaAsset, MediaAsset.id == ProductImage.media_asset_id)
+        .where(*public_product_conditions(), ProductImage.is_primary.is_(True))
+        .order_by(Product.id)
+    ).all()
+    available = []
+    for name, asset in candidates:
+        try:
+            if safe_path(asset.storage_key).is_file():
+                available.append({"src": asset.url, "alt": f"{name} — флакон аромата"})
+        except MediaError:
+            # A stale media record must not break the public homepage.
+            continue
+    return sample(available, min(count, len(available)))
 
 
 def offer_products(db, collection):

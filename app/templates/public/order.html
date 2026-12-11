@@ -12,18 +12,24 @@
       <div class="order-detail__head"><h2>Состав заказа</h2><span class="overline">Суммы на момент покупки</span></div>
       <div class="cart-list">
       {% for item in order_items %}
-        {% set p = item.product|default(none) %}
-        {% set variant = item.variant|default(none) %}
-        {% set name = item.product_name|default(item.name_snapshot|default(p.name|default('Парфюмерная композиция') if p else 'Парфюмерная композиция',true),true) %}
+        {% set p = item.variant.product if item.variant else none %}
+        {% set name = item.product_name %}
         {% set qty = item.quantity|default(1,true) %}
         <article class="cart-item">
-          <div class="cart-item__image">{% if p and p.image_url %}<img src="{{ p.image_url }}" alt="{{ name }}" loading="lazy" data-image-fallback>{% else %}<span class="overline" aria-label="Изображение отсутствует">ÉLIXIR</span>{% endif %}</div>
+          <div class="cart-item__image"><img src="{{ p.image_url if p else '/static/images/product-placeholder.svg' }}" alt="{{ name }}" loading="lazy" data-image-fallback></div>
           <div><p class="overline muted">{{ item.brand_name|default('ÉLIXIR',true) }}</p><h3 class="cart-item__title">{{ name }}</h3><p class="cart-item__meta">{% if item.volume_ml|default(0) %}{{ item.volume_ml }} мл · {% endif %}{{ qty }} шт.</p><p class="cart-item__unit-price">Цена за единицу: {{ money(item.unit_price_tyiyn|default(0,true)) }}</p></div>
           <strong class="cart-item__price">{{ money(item.line_total_tyiyn|default(0,true)) }}</strong>
         </article>
       {% endfor %}
       </div>
-      <div class="order-detail__total"><span>Итого</span><strong>{{ money(order.total_tyiyn|default(0,true)) }}</strong></div>
+      <div class="order-summary" role="group" aria-label="Стоимость заказа">
+        <div class="summary-rows order-detail__totals">
+          <div><span>Товары</span><strong>{{ money(order.subtotal_tyiyn) }}</strong></div>
+          <div><span>Скидка</span><strong>{% if order.discount_tyiyn > 0 %}− {% endif %}{{ money(order.discount_tyiyn) }}</strong></div>
+          <div><span>Доставка</span><strong>{{ money(order.delivery_fee_tyiyn) }}</strong></div>
+          <div class="summary-total order-detail__total"><span>Итого</span><strong>{{ money(order.total_tyiyn) }}</strong></div>
+        </div>
+      </div>
     </section>
     <section class="section order-detail__section">
       <div class="order-detail__head"><h2>Получение заказа</h2></div>

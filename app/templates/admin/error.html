@@ -1,0 +1,14 @@
+{% extends 'admin/base.html' %}
+{% block title %}Ошибка {{ code }}{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/css/error-pages.css">{% endblock %}
+{% block content %}
+<section class="admin-error" aria-labelledby="admin-error-title">
+  <span class="admin-error__code">{{ code }}</span>
+  <div>
+    <p class="admin-error__eyebrow">ÉLIXIR · УПРАВЛЕНИЕ</p>
+    <h1 id="admin-error-title">{% if code == 404 %}Раздел не найден{% elif code == 403 %}Доступ ограничен{% elif code == 405 %}Действие недоступно{% else %}Что-то пошло не так{% endif %}</h1>
+    <p>{% if code == 404 %}Проверьте адрес страницы или выберите раздел в меню.{% elif code == 403 %}У вашей учётной записи нет доступа к этому действию.{% elif code == 405 %}Этот способ обращения к странице не поддерживается.{% else %}Не удалось выполнить запрос. Попробуйте ещё раз позже.{% endif %}</p>
+    <div class="admin-error__actions"><a class="admin-button" href="/admin">К обзору</a><a class="admin-button secondary" href="/admin/products">Каталог товаров</a></div>
+  </div>
+</section>
+{% endblock %}

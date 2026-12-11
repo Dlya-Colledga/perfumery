@@ -14,6 +14,7 @@ from app.models import (
     Brand,
     Category,
     FragranceFamily,
+    MediaAsset,
     OrderItem,
     Product,
     ProductNote,
@@ -30,8 +31,10 @@ from app.services.content import (
     public_product_conditions,
     published_collections,
     published_pages,
+    random_home_editorial_photos,
     render_content,
 )
+from app.services.media import MediaError, safe_path
 from app.services.recommendations import recommend
 
 router = APIRouter(tags=["catalog"])
@@ -66,14 +69,26 @@ def home(request: Request, db: Db):
         .limit(10)
     ).all()
     settings = home_settings(db)
+    hero_asset = None
+    hero_id = request.state.site_settings.get("ui.hero_media_id", "")
+    if hero_id.isdecimal():
+        hero_asset = db.get(MediaAsset, int(hero_id))
+        if hero_asset:
+            try:
+                if not safe_path(hero_asset.storage_key).is_file():
+                    hero_asset = None
+            except MediaError:
+                hero_asset = None
     collections = published_collections(db)
     offer_collection = next(
         (c for c in collections if str(c.id) == settings["offers_collection"]), None
     )
-    return render(
+    response = render(
         request,
         "public/index.html",
         cms=settings,
+        hero_asset=hero_asset,
+        editorial_photos=random_home_editorial_photos(db),
         public_link=public_link,
         home_banners=active_banners(db, "home"),
         offer_banners=active_banners(db, "offers"),
@@ -87,6 +102,8 @@ def home(request: Request, db: Db):
         brands=brands,
         offers=offer_products(db, offer_collection),
     )
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @router.get("/catalog")

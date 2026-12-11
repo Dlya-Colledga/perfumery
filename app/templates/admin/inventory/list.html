@@ -2,7 +2,7 @@
 {% block title %}Склад{% endblock %}
 {% block content %}
 <div class="admin-page-heading"><div><p class="eyebrow">СКЛАД / ОСТАТКИ</p><h1>Складские остатки</h1><p>{{ total }} SKU · Все изменения сохраняются в истории движений</p></div></div>
-<form class="admin-filter" method="get" action="/admin/inventory">
+<form class="admin-filter" method="get" action="/admin/inventory">{% if product_id %}<input type="hidden" name="product_id" value="{{ product_id }}">{% endif %}
   <label for="inventory-search">Поиск и наличие</label>
   <div><input id="inventory-search" name="q" type="search" placeholder="Товар или SKU" value="{{ q }}">
     <select name="status" aria-label="Фильтр наличия">
@@ -22,5 +22,5 @@
     <td><a href="/admin/inventory/{{ variant.id }}">Движения и корректировка</a></td>
   </tr>{% else %}<tr><td colspan="7">SKU не найдены</td></tr>{% endfor %}</tbody>
 </table></div>
-{% if pages > 1 %}<nav class="admin-pagination"><span>{{ page }} / {{ pages }}</span>{% if page>1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}">Назад</a>{% endif %}{% if page<pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}">Далее</a>{% endif %}</nav>{% endif %}
+{% if pages > 1 %}<nav class="admin-pagination"><span>{{ page }} / {{ pages }}</span>{% if page>1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}&product_id={{ product_id or "" }}">Назад</a>{% endif %}{% if page<pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}&product_id={{ product_id or "" }}">Далее</a>{% endif %}</nav>{% endif %}
 {% endblock %}

@@ -1,13 +1,15 @@
 """ÉLIXIR local FastAPI application entrypoint."""
 
+import logging
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import func, inspect, select
+from sqlalchemy import func, inspect, or_, select
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.database import SessionLocal
 from app.core.settings import get_settings
@@ -55,6 +57,14 @@ async def lifespan(app: FastAPI):
     settings.media_root.mkdir(parents=True, exist_ok=True)
     yield
 
+
+logger = logging.getLogger(__name__)
+PRIVACY_PAGE_SLUGS = (
+    "privacy",
+    "privacy-policy",
+    "privacy-policy-ru",
+    "politika-konfidentsialnosti",
+)
 
 app = FastAPI(title="ÉLIXIR", description="Парфюмерия с характером", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
@@ -129,6 +139,20 @@ async def request_security(request: Request, call_next):
                 .limit(20)
             )
         ]
+        request.state.site_privacy_slug = db.scalar(
+            select(Page.slug)
+            .where(
+                or_(
+                    Page.slug.in_(PRIVACY_PAGE_SLUGS),
+                    Page.slug.ilike("%privacy%"),
+                    Page.title.ilike("%конфиденциал%"),
+                ),
+                Page.status == "published",
+                Page.is_published.is_(True),
+            )
+            .order_by(Page.id)
+            .limit(1)
+        )
         try:
             logo_id = int(site_settings.get("ui.logo_media_id", ""))
         except ValueError:
@@ -161,19 +185,60 @@ async def request_security(request: Request, call_next):
     return response
 
 
-@app.exception_handler(HTTPException)
-async def friendly_http_error(request: Request, error: HTTPException):
-    if request.url.path.startswith(("/static/", get_settings().media_url.rstrip("/") + "/")):
-        return Response(status_code=error.status_code)
+def _asset_request(request: Request) -> bool:
+    path = request.url.path
+    return path.startswith(("/static/", get_settings().media_url.rstrip("/") + "/"))
+
+
+def _error_response(
+    request: Request, status_code: int, detail: str, headers: dict | None = None
+) -> Response:
+    """Keep browser pages branded without breaking API and missing asset responses."""
+    if _asset_request(request):
+        return Response(status_code=status_code, headers=headers)
+
+    accept = request.headers.get("accept", "")
+    if request.url.path.startswith(("/api/", "/openapi.json", "/docs", "/redoc")) or (
+        "application/json" in accept and "text/html" not in accept
+    ):
+        return JSONResponse({"detail": detail}, status_code=status_code, headers=headers)
+
     if not hasattr(request.state, "csrf_token"):
-        return Response(str(error.detail), status_code=error.status_code)
-    return render(
-        request,
-        "public/error.html",
-        status_code=error.status_code,
-        code=error.status_code,
-        error=str(error.detail),
+        return Response(status_code=status_code, headers=headers)
+
+    user = getattr(request.state, "user", None)
+    is_admin = (
+        request.url.path.startswith("/admin")
+        and user is not None
+        and user.role == "admin"
+        and user.is_active
     )
+    template = "admin/error.html" if is_admin else "public/error.html"
+    response = render(
+        request,
+        template,
+        status_code=status_code,
+        code=status_code,
+        error=detail if status_code != 500 else "",
+    )
+    if headers:
+        response.headers.update(headers)
+    return response
+
+
+@app.exception_handler(StarletteHTTPException)
+async def friendly_http_error(request: Request, error: StarletteHTTPException):
+    return _error_response(request, error.status_code, str(error.detail), error.headers)
+
+
+@app.exception_handler(Exception)
+async def friendly_server_error(request: Request, error: Exception):
+    logger.exception("Unexpected request failure: %s", request.url.path, exc_info=error)
+    try:
+        return _error_response(request, 500, "Внутренняя ошибка сервера")
+    except Exception:
+        # A database outage must not leak diagnostics or trigger a second rendering failure.
+        return Response(status_code=500, content="Внутренняя ошибка сервера")
 
 
 @app.get("/health", include_in_schema=False)

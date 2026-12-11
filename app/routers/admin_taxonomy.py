@@ -132,6 +132,7 @@ def taxonomy_list(request: Request, db: Db, q: str = "", status: str = ""):
     model, title, singular = RESOURCES[kind]
     stmt = select(model)
     q = q.strip()[:140]
+    status = status if status in STATUSES else ""
     if q:
         needle = (
             "%" + q.casefold().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"

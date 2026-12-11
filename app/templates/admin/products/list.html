@@ -58,5 +58,5 @@
     </table>
   </div>
 </form>
-{% if pages > 1 %}<nav class="admin-pagination" aria-label="Страницы каталога"><span>Страница {{ page }} из {{ pages }}</span>{% if page > 1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}&sort={{ sort }}">Назад</a>{% endif %}{% if page < pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}&sort={{ sort }}">Вперёд</a>{% endif %}</nav>{% endif %}
+{% if pages > 1 %}<nav class="admin-pagination" aria-label="Страницы каталога"><span>Страница {{ page }} из {{ pages }}</span>{% if page > 1 %}<a href="?page={{ page-1 }}&q={{ q|urlencode }}&status={{ status }}&sort={{ sort }}&brand_id={{ brand_id or "" }}&category_id={{ category_id or "" }}">Назад</a>{% endif %}{% if page < pages %}<a href="?page={{ page+1 }}&q={{ q|urlencode }}&status={{ status }}&sort={{ sort }}&brand_id={{ brand_id or "" }}&category_id={{ category_id or "" }}">Вперёд</a>{% endif %}</nav>{% endif %}
 {% endblock %}

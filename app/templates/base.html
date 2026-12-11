@@ -17,7 +17,7 @@
   <script src="/static/js/htmx.min.js" defer></script>
   <script src="/static/js/storefront.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.9" cy="10.9" r="6.7"/><path d="m16 16 5 5"/></symbol>
@@ -84,14 +84,46 @@
     <div class="page-width">
       <div class="site-footer__top">
         <div class="footer-intro">
-          <a href="/" class="wordmark wordmark--footer" aria-label="На главную">{{ site.get('store.name','ÉLIXIR') }}<span class="wordmark__dot">.</span></a>
-          <p>{{ site.get('ui.footer_note','Искусство выбирать аромат, который говорит за вас.') }}</p>
+          <a href="/" class="wordmark wordmark--footer" aria-label="{{ site.get('store.name','ÉLIXIR') }} — на главную">{% if site_logo_url %}<img class="custom-wordmark" src="{{ site_logo_url }}" alt="{{ site.get('store.name','ÉLIXIR') }}">{% else %}ÉLIXIR<span class="wordmark__dot">.</span>{% endif %}</a>
+          {% if site.get('ui.footer_note') %}<p>{{ site.get('ui.footer_note') }}</p>{% endif %}
+          {% if site.get('store.tagline') %}<span class="footer-intro__tagline">{{ site.get('store.tagline') }}</span>{% endif %}
         </div>
-        <div class="footer-links"><h2>Коллекции</h2><a href="/catalog">Все ароматы</a><a href="/brands">Парфюмерные дома</a><a href="/catalog?gender=female">Для неё</a><a href="/catalog?gender=male">Для него</a><a href="/catalog?gender=unisex">Унисекс</a></div>
-        <div class="footer-links"><h2>Информация</h2><a href="/finder">Подобрать аромат</a><a href="/collections">Подборки</a><a href="/pages">Все страницы</a>{% for page in site_pages %}<a href="/pages/{{ page.slug }}">{{ page.title }}</a>{% endfor %}<a href="/profile">Мой профиль</a></div>
-        <div class="footer-note"><span class="overline">С заботой о деталях</span><p>{{ site.get('store.tagline','Парфюмерия на каждый день и особый вечер') }}</p><span>{{ site.get('store.phone','') }}{% if site.get('store.email') %} · {{ site.get('store.email') }}{% endif %}</span><span>{{ site.get('store.address','') }} · {{ site.get('store.hours','') }}</span><span>Цены указаны в сомах (KGS).</span></div>
+        <nav class="footer-links" aria-label="Каталог">
+          <h2>Каталог</h2>
+          <a href="/catalog">Все ароматы</a>
+          <a href="/catalog?gender=male">Для него</a>
+          <a href="/catalog?gender=female">Для неё</a>
+          <a href="/catalog?gender=unisex">Унисекс</a>
+          <a href="/brands">Бренды</a>
+        </nav>
+        <nav class="footer-links" aria-label="Покупателям">
+          <h2>Покупателям</h2>
+          <a href="/finder">Подбор аромата</a>
+          <a href="/pages">О магазине и информация</a>
+          {% for page in site_pages %}{% if page.slug != site_privacy_slug %}<a href="/pages/{{ page.slug }}">{{ page.title }}</a>{% endif %}{% endfor %}
+          <a href="#footer-contacts">Контакты</a>
+          <a href="/profile">Личный кабинет</a>
+        </nav>
+        <div class="footer-links footer-contacts" id="footer-contacts">
+          <h2>Контакты</h2>
+          {% set telephone = site.get('store.phone','')|telephone_href %}
+          {% if telephone %}<a class="footer-contacts__item" href="{{ telephone }}">{{ site.get('store.phone') }}</a>{% endif %}
+          {% if site.get('store.email') %}<a class="footer-contacts__item footer-contacts__email" href="mailto:{{ site.get('store.email') }}">{{ site.get('store.email') }}</a>{% endif %}
+          {% if site.get('store.address') %}<address class="footer-contacts__item">{{ site.get('store.address') }}</address>{% endif %}
+          {% if site.get('store.hours') %}<p class="footer-contacts__item">{{ site.get('store.hours') }}</p>{% endif %}
+          {% if site.get('store.instagram') or site.get('store.telegram') %}
+          <div class="footer-contacts__social" aria-label="Социальные сети">
+            {% if site.get('store.instagram') %}<a href="{{ site.get('store.instagram') }}" rel="noopener noreferrer" target="_blank">Instagram</a>{% endif %}
+            {% if site.get('store.telegram') %}<a href="{{ site.get('store.telegram') }}" rel="noopener noreferrer" target="_blank">Telegram</a>{% endif %}
+          </div>
+          {% endif %}
+        </div>
       </div>
-      <div class="site-footer__bottom"><span>© {{ site.get('store.name','ÉLIXIR') }} · {{ current_year|default(2026) }}</span><span>{{ site.get('store.tagline','Парфюмерия с характером') }}</span><a href="#main">Наверх ↑</a></div>
+      <div class="site-footer__bottom">
+        <span>© {{ site.get('store.name','ÉLIXIR') }} · {{ current_year|default(2026) }}. Все права защищены.</span>
+        {% if site_privacy_slug %}<a href="/pages/{{ site_privacy_slug }}">Политика конфиденциальности</a>{% endif %}
+        <a class="footer-to-top" href="#top">Наверх {{ icon('arrow-up-right',14) }}</a>
+      </div>
     </div>
   </footer>
 </body>

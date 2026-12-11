@@ -305,7 +305,13 @@ def order_detail(request: Request, db: Db, order_id: int):
     order = db.scalar(
         select(Order)
         .where(Order.id == order_id, Order.user_id == user.id)
-        .options(selectinload(Order.items), selectinload(Order.history))
+        .options(
+            selectinload(Order.items)
+            .selectinload(OrderItem.variant)
+            .selectinload(ProductVariant.product)
+            .selectinload(Product.images),
+            selectinload(Order.history),
+        )
     )
     if order is None:
         raise HTTPException(status_code=404, detail="Заказ не найден")

@@ -256,11 +256,12 @@ def _add_product(page, base_url: str, product_route: str, variant_id: str) -> No
     assert page.locator(".cart-item__title a").get_attribute("href") == product_route
 
 
-def _checkout(page, *, javascript: bool) -> None:
+def _checkout(page, media_url: str, *, javascript: bool) -> None:
     page.get_by_role("link", name="Оформить заказ").click()
     page.wait_for_url("**/checkout")
     assert page.locator('input[name="checkout_quote"]').input_value()
     assert page.locator('input[name="idempotency_key"]').input_value()
+    subtotal = page.locator(".summary-rows > div").first.locator("strong").inner_text().strip()
     page.locator('input[name="recipient_name"]').fill("Покупатель Тест")
     page.locator('input[name="phone"]').fill("+996 700 111 222")
     page.locator('input[name="city"]').fill("Бишкек")
@@ -271,6 +272,15 @@ def _checkout(page, *, javascript: bool) -> None:
     page.locator("#checkout-form button[type=submit]").click()
     page.wait_for_url("**/orders/*")
     assert page.locator("h1").first.inner_text().strip().startswith("Заказ №")
+    cover = page.locator(".cart-item__image img")
+    assert cover.count() == 1
+    assert cover.get_attribute("src") == media_url
+    cover.scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('.cart-item__image img').naturalWidth > 0")
+    totals = page.locator(".order-detail__totals > div")
+    assert totals.locator("span").all_inner_texts() == ["Товары", "Скидка", "Доставка", "Итого"]
+    assert totals.locator("strong").all_inner_texts() == [subtotal, "0 сом", "0 сом", subtotal]
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
 
 def _check_orders(tmp_path: Path, variant_id: str) -> None:
@@ -370,7 +380,7 @@ def test_browser_e2e(tmp_path):
                             "(link) => document.activeElement === link"
                         ), f"{width}x{height}: first Tab did not focus skip link"
                     buyer_page.goto(base_url + "/cart", wait_until="load")
-                    _checkout(buyer_page, javascript=True)
+                    _checkout(buyer_page, media_url, javascript=True)
 
                     # No JavaScript: browser-native GET filter, login and POST checkout.
                     _login(no_js_page, base_url, BUYER_EMAILS[1], BUYER_PASSWORD)
@@ -383,7 +393,7 @@ def test_browser_e2e(tmp_path):
                     assert "gender=female" in no_js_page.url
                     assert no_js_page.locator("h1").inner_text() == "Коллекция ароматов"
                     _add_product(no_js_page, base_url, product_route, purchase_variant)
-                    _checkout(no_js_page, javascript=False)
+                    _checkout(no_js_page, media_url, javascript=False)
                     _check_orders(tmp_path, purchase_variant)
 
                     assert not resource_errors, f"HTTP errors: {resource_errors}"

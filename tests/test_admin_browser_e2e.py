@@ -171,7 +171,7 @@ def test_admin_browser_full_workflow(tmp_path):
                 assert "Браузерный приёмочный тест поставки" in page.content()
 
                 _add_product(buyer, base_url, product_route, purchase_variant)
-                _checkout(buyer, javascript=True)
+                _checkout(buyer, _media_url, javascript=True)
                 page.goto(base_url + "/admin/orders")
                 page.locator('a[href^="/admin/orders/"]').first.click()
                 assert page.locator('form[action$="/status"] select[name=status]').count() == 1

@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.dependencies import csrf_protect, render, require_admin
 from app.models import MediaAsset
+from app.routers.admin_query import PageNumber
 from app.services.audit import audit
 from app.services.media import (
     ASSET_TYPES,
@@ -35,6 +36,8 @@ def _view(request, db, q="", kind="", view="grid", page=1, error=""):
     from app.routers.admin import NAVIGATION
 
     query = select(MediaAsset)
+    kind = kind if kind in ASSET_TYPES else ""
+    view = view if view in {"grid", "table"} else "grid"
     if q.strip():
         needle = f"%{q.strip()[:100].casefold()}%"
         query = query.where(
@@ -72,7 +75,7 @@ def _view(request, db, q="", kind="", view="grid", page=1, error=""):
 
 @router.get("/media")
 def media_list(
-    request: Request, db: Db, q: str = "", kind: str = "", view: str = "grid", page: int = 1
+    request: Request, db: Db, q: str = "", kind: str = "", view: str = "grid", page: PageNumber = 1
 ):
     _authorize(request)
     return _view(request, db, q, kind, view, page)

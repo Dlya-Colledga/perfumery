@@ -40,7 +40,7 @@
               <p class="order-card__date">{{ order.created_at.strftime('%d.%m.%Y') if order.created_at|default(none) and order.created_at.strftime is defined else order.created_at|default('') }}</p>
               <p class="order-card__status">{{ order.status|status_ru }}</p>
             </div>
-            <div class="order-card__right"><strong>{{ money(order.total_tiyn|default(order.total|default(0,true),true)) }}</strong><p><a href="/orders/{{ order.id }}">Подробнее о заказе</a></p></div>
+            <div class="order-card__right"><strong>{{ money(order.total_tyiyn) }}</strong><p><a href="/orders/{{ order.id }}">Подробнее о заказе</a></p></div>
           </article>
           {% endfor %}
         </div>

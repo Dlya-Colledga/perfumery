@@ -26,6 +26,7 @@ from app.models import (
     PromoCode,
     User,
 )
+from app.routers.admin_query import PageNumber
 from app.services.audit import audit
 from app.services.media import MAX_BYTES, MediaError, get_url, upload
 from app.services.permissions import ensure_permission
@@ -333,7 +334,7 @@ def legacy_taxonomy_save(request: Request, record_id: int):
 
 
 @router.get("/{resource}")
-def list_records(request: Request, db: Db, resource: str, q: str = "", page: int = 1):
+def list_records(request: Request, db: Db, resource: str, q: str = "", page: PageNumber = 1):
     ensure_permission(request.state.user, "catalog")
     model, title, fields = _resource(resource)
     stmt = select(model)

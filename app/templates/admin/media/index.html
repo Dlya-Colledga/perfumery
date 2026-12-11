@@ -42,7 +42,7 @@
 <form method="get" class="admin-filter media-filter">
   <label for="media-q">Поиск по названию или описанию</label>
   <div><input id="media-q" name="q" value="{{ q }}"><select name="kind" aria-label="Тип"><option value="">Все типы</option>{% for t in types %}<option value="{{ t }}" {% if t == kind %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
-  <select name="view" aria-label="Вид"><option value="grid" {% if view != 'table' %}selected{% endif %}>Сетка</option><option value="table" {% if view == 'table' %}selected{% endif %}>Таблица</option></select><button>Найти</button></div>
+  <select name="view" aria-label="Вид"><option value="grid" {% if view != 'table' %}selected{% endif %}>Сетка</option><option value="table" {% if view == 'table' %}selected{% endif %}>Таблица</option></select><button>Найти</button><a href="/admin/media">Сбросить</a></div>
 </form>
 {% if not assets %}<p class="admin-empty">Изображения не найдены.</p>
 {% elif view == 'table' %}
