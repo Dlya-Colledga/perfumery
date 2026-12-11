@@ -558,5 +558,25 @@
     "verification_notes": "Original Bad Boy EDT, glossy dark lightning and gold base, not Cobalt, Elixir, or Le Parfum.",
     "source_sha256": "b88b15118c084903ccf8d5c1887b2073b4a973098bc83145d248aa877900b56f",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "carolina-herrera-212-vip-men-edt",
+    "brand": "Carolina Herrera",
+    "product_name": "212 VIP Men EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/carolina-herrera-212-vip-men-edt.webp",
+    "source_page_url": "https://www.juleriaque.com.ar/212-vip-men-edt-816/p",
+    "source_image_url": "https://juleriaque.vtexassets.com/arquivos/ids/239224/1006531-01.jpg?v=638893328958030000",
+    "source_name": "Juleriaque",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "1c5351483c74269e5ec753975a87b74c5dfb2348976538ef2147839e9f5b1d51",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Carolina Herrera 212 VIP Men EDT",
+    "verified_at": "2026-12-11T06:17:31.964781+00:00",
+    "verification_page_url": "https://www.juleriaque.com.ar/212-vip-men-edt-816/p",
+    "verification_notes": "Original Carolina Herrera 212 VIP Men Eau de Toilette, silver flacon, not 212 VIP Black or 212 Men NYC.",
+    "source_sha256": "523d7a6a6f8fec4f490e7736677010c5a54a636005f3200bfa346bce753b3b2e",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
