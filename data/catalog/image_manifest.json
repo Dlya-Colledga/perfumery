@@ -658,5 +658,25 @@
     "verification_notes": "Tom Ford Tobacco Vanille Eau de Parfum, Sephora SKU 1449289; verified original EDP label, not Tobacco Vanille Parfum.",
     "source_sha256": "eb3a1ba60175d4c1944e5ad1487c508751c91e1aa618e23975ddc83c4ca47798",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "tom-ford-lost-cherry-edp",
+    "brand": "Tom Ford",
+    "product_name": "Lost Cherry EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/tom-ford-lost-cherry-edp.webp",
+    "source_page_url": "https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum",
+    "source_image_url": "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T6LN01_2000x2000_0.png?v=1796957709&width=2000",
+    "source_name": "Tom Ford Beauty",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "e24c67de61d41b5020f9a61764d86105d535072bf5dab5f8f394f6ad5ecffbe1",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Tom Ford Lost Cherry EDP",
+    "verified_at": "2026-12-11T06:20:46.816119+00:00",
+    "verification_page_url": "https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum",
+    "verification_notes": "Manufacturer’s 50 ml product shot, Private Blend Lost Cherry Eau de Parfum; the red square bottle label confirms the exact edition.",
+    "source_sha256": "df4dcad18575465196515b8596d94f606d8a967963f2674bb43e96bfd041228b",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
