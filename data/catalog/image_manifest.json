@@ -158,5 +158,25 @@
     "verification_notes": "Retail listing identifies the original Coco Mademoiselle Eau de Parfum, not Intense or L’Eau Privée.",
     "source_sha256": "e48ebde5daaf36a5617d12e09a29d4e5178ba1e60c1a985bac633859ebfcd6f8",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "chanel-chance-eau-tendre-edt",
+    "brand": "Chanel",
+    "product_name": "Chance Eau Tendre EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/chanel-chance-eau-tendre-edt.webp",
+    "source_page_url": "https://www.idealo.es/precios/3333546/chanel-chance-eau-tendre-eau-de-toilette.html",
+    "source_image_url": "https://cdn.idealo.com/folder/Product/2144/3/2144370/s11_produktbild_max/chanel-chance-eau-tendre-eau-de-toilette-100-ml.jpg",
+    "source_name": "idealo",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "73889e6ff2cda840b1c6ba68d66ba0b010980dc41b2155605c5fd40f7b6a0480",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Chanel Chance Eau Tendre EDT",
+    "verified_at": "2026-12-11T06:08:20.398853+00:00",
+    "verification_page_url": "https://www.idealo.es/precios/3333546/chanel-chance-eau-tendre-eau-de-toilette.html",
+    "verification_notes": "100 ml Chance Eau Tendre Eau de Toilette; clear round bottle with pink liquid and silver-toned cap, not the EDP.",
+    "source_sha256": "abe472340cf7bcccbd90815c90b1abaa08b506a1fe8c4a9fa6c8f6d58555faa6",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]

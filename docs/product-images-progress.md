@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 8
+- Новые опубликованные фотографии: 9
 - Применено к рабочей БД: 0
-- Осталось обработать: 39
-- Заблокировано: 39
+- Осталось обработать: 38
+- Заблокировано: 38
 
 ## Применение
 
@@ -44,7 +44,7 @@ READY означает опубликованный файл с манифест
 | Dior Miss Dior EDP | `dior-miss-dior-edp` | READY | `data/catalog/images/dior-miss-dior-edp.webp` | [idealo](https://www.idealo.fr/prix/201542854/dior-miss-dior-2021-eau-de-parfum-100-ml.html); лицензия на повторную публикацию не проверена. |
 | Chanel Bleu de Chanel EDP | `chanel-bleu-de-chanel-edp` | READY | `data/catalog/images/chanel-bleu-de-chanel-edp.webp` | [PNGimg](https://pngimg.com/image/10301) |
 | Chanel Coco Mademoiselle EDP | `chanel-coco-mademoiselle-edp` | READY | `data/catalog/images/chanel-coco-mademoiselle-edp.webp` | [Vivantis](https://www.vivantis.ro/parfumuri/chanel-coco-mademoiselle-edp.html); лицензия на повторную публикацию не проверена. |
-| Chanel Chance Eau Tendre EDT | `chanel-chance-eau-tendre-edt` | BLOCKED | — | Проверенный PNGimg 99991 оказался посторонним флаконом без маркировки Chanel. PngBuddy описывает рекламную композицию с женщиной и цветами; NicePNG предлагает 500×500 с Personal Use. Подходящий одиночный packshot с подтверждённым разрешением пока не получен. — [PngBuddy](https://pngbuddy.com/pngs/chanel-chance-eau-tendre-perfume-png-free-download); [NicePNG](https://www.nicepng.com/ourpic/u2q8i1w7w7i1o0w7_chanel-chance-eau-tendre-tester/) |
+| Chanel Chance Eau Tendre EDT | `chanel-chance-eau-tendre-edt` | READY | `data/catalog/images/chanel-chance-eau-tendre-edt.webp` | [idealo](https://www.idealo.es/precios/3333546/chanel-chance-eau-tendre-eau-de-toilette.html); лицензия на повторную публикацию не проверена. |
 | Chanel N°5 EDP | `chanel-no5-edp` | READY | `data/catalog/images/chanel-no5-edp.webp` | [PNGimg](https://pngimg.com/image/10260) |
 | Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | BLOCKED | — | Официальная карточка точно подтверждает Y EDP, но разрешение на повторную публикацию packshot не подтверждено. Поиск лицензированных альтернатив не дал подходящего файла: выдача PNG-каталогов содержит другие ароматы YSL или малые изображения. — [YSL Beauty](https://www.yslbeauty.com/int/fragrance/fragrance-for-him/y/y--eau-de-parfum/WW-50194YSL.html) |
 | Yves Saint Laurent La Nuit de L'Homme EDT | `yves-saint-laurent-la-nuit-de-lhomme-edt` | BLOCKED | — | Найден кандидат PNGkit 800×800, обозначенный EDT, но запрос самого PNG возвращает HTTP 403; файл и соответствие визуально не подтверждены. Официальный packshot не имеет подтверждённого разрешения на повторную публикацию. — [PNGkit](https://www.pngkit.com/bigpic/u2r5u2e6e6y3y3q8/) |
