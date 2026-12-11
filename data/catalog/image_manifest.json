@@ -378,5 +378,25 @@
     "verification_notes": "Bright Crystal women’s Eau de Toilette; light pink bottle with large clear cap, not Bright Crystal Absolu.",
     "source_sha256": "5b016f9af6d89b0a7199964ab05ac15990f145b5d13e1f69325d1af2e54c9dfe",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "versace-crystal-noir-edt",
+    "brand": "Versace",
+    "product_name": "Crystal Noir EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/versace-crystal-noir-edt.webp",
+    "source_page_url": "https://www.ulta.com/p/crystal-noir-eau-de-toilette-VP11936?pr_rd_page=3",
+    "source_image_url": "https://media.ulta.com/i/ulta/2137639?fmt=auto&h=1080&w=1080",
+    "source_name": "Ulta Beauty",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "46489c095a2c08551c786aeb82eaf17f9cc36ace55c106168e6cb0c3f299d7f4",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Versace Crystal Noir EDT",
+    "verified_at": "2026-12-11T06:13:46.540313+00:00",
+    "verification_page_url": "https://www.ulta.com/p/crystal-noir-eau-de-toilette-VP11936?pr_rd_page=3",
+    "verification_notes": "Ulta SKU 2137639 Crystal Noir Eau de Toilette; product reference explicitly EDT, not EDP or Parfum.",
+    "source_sha256": "cbd282c8c841046dc9f9b55588f21b6ef0612de8f9e5894ab3430fd751aec2b3",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
