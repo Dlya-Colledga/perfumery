@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 31
+- Заблокировано: 32
 
 ## Применение
 
@@ -75,7 +75,7 @@ READY означает опубликованный файл с манифест
 | Tom Ford Lost Cherry EDP | `tom-ford-lost-cherry-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum) подтверждает оригинальный Lost Cherry EDP. Для официального снимка разрешение на перепубликацию не найдено; открыто лицензированное независимое фото с подтверждённым точным вариантом не найдено. |
 | Tom Ford Ombré Leather EDP | `tom-ford-ombre-leather-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/product/ombre-leather-eau-de-parfum?size=50_ml) подтверждает нужный EDP, не Parfum. Для официального кадра нет подтверждения разрешения на перепубликацию; в открытых каталогах не найден проверенный независимый снимок. |
 | Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-by-the-fireplace/MM005.html?geo=false) подтверждает EDT. У найденных CC BY YouTube-обзоров нет отдельно подтверждённого оригинального товарного снимка; материалы Maison Margiela и L’Oréal не подтверждают разрешение на перепубликацию фото. |
-| Maison Margiela Replica Jazz Club EDT | `maison-margiela-jazz-club-edt` | PENDING | — | — |
+| Maison Margiela Replica Jazz Club EDT | `maison-margiela-jazz-club-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica/replica-jazz-club/MM008.html) подтверждает стандартный флакон Jazz Club EDT с хлопковой этикеткой. Не заменён другим оформлением Limited Edition. Для точного снимка право на публикацию не подтверждено. |
 | Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | PENDING | — | — |
 | Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | PENDING | — | — |
 | Jo Malone London Wood Sage & Sea Salt Cologne | `jo-malone-london-wood-sage-sea-salt-cologne` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `maison-margiela-jazz-club-edt`.
+Следующий товар: `maison-margiela-lazy-sunday-morning-edt`.
