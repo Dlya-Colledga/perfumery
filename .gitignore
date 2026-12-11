@@ -24,6 +24,8 @@ htmlcov/
 coverage.xml
 .tox/
 .nox/
+/build/
+/dist/
 
 # SQLite snapshots and catalog images are included for classroom use.
 # Keep backups, journals and local maintenance files private.

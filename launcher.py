@@ -19,6 +19,19 @@ from urllib.error import URLError
 from urllib.request import urlopen
 
 
+def configure_windows_console() -> None:
+    """Allow Cyrillic console output even when Windows defaults to cp1252."""
+    if os.name != "nt":
+        return
+    import ctypes
+
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    ctypes.windll.kernel32.SetConsoleOutputCP(65001)
+    ctypes.windll.kernel32.SetConsoleCP(65001)
+
+
 def resource_root() -> Path:
     return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
@@ -168,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     try:
+        configure_windows_console()
         sys.exit(main())
     except KeyboardInterrupt:
         sys.exit(0)
