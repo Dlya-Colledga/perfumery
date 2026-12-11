@@ -98,5 +98,25 @@
     "verification_notes": "The author identifies the original as Paco Rabanne 1 Million Eau de Toilette. Checked the small exposed atomizer, 1 Million front embossing, squared gold bar face and dark sides against the original EDT; not 1 Million Parfum, Lucky, or Elixir.",
     "source_sha256": "3689209830e76926dd1c2b9c52aab9c9f4507a59c25b7e3dbf1faacf90a8d6c8",
     "processing_notes": "Proportionally downscaled on a near-white 1200×1500 canvas, keeping the original background and natural shadow. WebP quality 90, no product retouching."
+  },
+  {
+    "product_slug": "dior-jadore-edp",
+    "brand": "Dior",
+    "product_name": "J'adore EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/dior-jadore-edp.webp",
+    "source_page_url": "https://www.dior.com/en_us/beauty/products/j%E2%80%99adore-eau-de-parfum-Y0998031.html",
+    "source_image_url": "https://www.dior.com/on/demandware.static/-/Sites-master_dior/default/dw6de3982c/Y0998031/Y0998031_C099800246_E01_GHC.jpg",
+    "source_name": "Dior",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "204dec4a2adae3b76462a38b9268cd7e182c3c116f49ef82aba276e7afa9719e",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Dior J'adore EDP",
+    "verified_at": "2026-12-11T06:05:34.332000+00:00",
+    "verification_page_url": "https://www.dior.com/en_us/beauty/products/j%E2%80%99adore-eau-de-parfum-Y0998031.html",
+    "verification_notes": "Official J’adore Eau de Parfum SKU C099800246; original gold amphora, not Infinissime or Parfum d’Eau.",
+    "source_sha256": "6e53833b82a333418a1ae87d1ba518f8ac88deb8c9f9e0108232ad8ce2fdb376",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
