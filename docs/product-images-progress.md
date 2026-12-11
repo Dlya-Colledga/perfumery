@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 19
+- Заблокировано: 20
 
 ## Применение
 
@@ -63,7 +63,7 @@ READY означает опубликованный файл с манифест
 | Rabanne Lady Million EDP | `rabanne-lady-million-edp` | BLOCKED | — | [Оригинал Rabanne](https://www.rabanne.com/ww/en/fragrance/p/lady-million--000000000065051774_BASE) подтверждает EDP. Лицензированный на странице [PNGimg №10252](https://pngimg.com/image/10252) показывает другой выпуск, Lady Million Absolutely Gold. Для подходящего оригинального packshot право на повторную публикацию не подтверждено. |
 | Rabanne Fame EDP | `rabanne-fame-edp` | BLOCKED | — | [Фотографии Rabanne](https://www.rabanne.com/us/en_US/fragrance/p/fame--000000000065170086) подтверждают исходный Fame EDP, не Parfum или Intense, но разрешение на повторную публикацию не подтверждено. В открытых фотокаталогах не найден проверенный снимок точного выпуска с подходящей лицензией. |
 | Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | BLOCKED | — | [Официальная карточка 125 мл](https://www.jeanpaulgaultier.com/ww/en/p/range-le-male/le-male-le-parfum-eau-de-parfum-intense-000000000065156533) подтверждает чёрный полосатый Le Parfum EDP Intense, не Elixir. Право на публикацию официального кадра не подтверждено; точное независимое фото с подходящей лицензией не найдено. |
-| Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | PENDING | — | — |
+| Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/us/en_US/p/range-le-male/ultra-male-eau-de-toilette-intense-000000000065127311) подтверждает EDT Intense и тёмно-синий торс с чёрными полосами. Права на официальный packshot не подтверждены, а поиск источников с открытой лицензией не дал проверенного фото точного варианта. |
 | Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | PENDING | — | — |
 | Jean Paul Gaultier Scandal EDP | `jean-paul-gaultier-scandal-edp` | PENDING | — | — |
 | Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `jean-paul-gaultier-ultra-male`.
+Следующий товар: `jean-paul-gaultier-la-belle-edp`.
