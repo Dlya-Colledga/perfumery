@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 22
+- Заблокировано: 23
 
 ## Применение
 
@@ -66,7 +66,7 @@ READY означает опубликованный файл с манифест
 | Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/us/en_US/p/range-le-male/ultra-male-eau-de-toilette-intense-000000000065127311) подтверждает EDT Intense и тёмно-синий торс с чёрными полосами. Права на официальный packshot не подтверждены, а поиск источников с открытой лицензией не дал проверенного фото точного варианта. |
 | Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-la-belle/la-belle-eau-de-parfum-000000000065132209) подтверждает оригинальный EDP с цветочным ожерельем, не Le Parfum. Разрешение на публикацию официального фото не подтверждено; независимое фото с проверенной лицензией не найдено. |
 | Jean Paul Gaultier Scandal EDP | `jean-paul-gaultier-scandal-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-scandal/scandal-eau-de-parfum-000000000065176518) подтверждает оригинальный женский Scandal EDP, не Pour Homme или Le Parfum. Разрешение на перепубликацию packshot не найдено; независимый кандидат с проверенной лицензией не подтверждён. |
-| Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | PENDING | — | — |
+| Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | BLOCKED | — | У [официального пресс-кита](https://badboy-press.carolinaherrera.com/) есть оригинальные packshot EDT для прессы, но на проверенной странице не указано разрешение перерабатывать и публиковать их в открытом товарном репозитории. Независимый снимок с подходящей лицензией не подтверждён. |
 | Carolina Herrera 212 VIP Men EDT | `carolina-herrera-212-vip-men-edt` | PENDING | — | — |
 | Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | PENDING | — | — |
 | Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `carolina-herrera-bad-boy-edt`.
+Следующий товар: `carolina-herrera-212-vip-men-edt`.
