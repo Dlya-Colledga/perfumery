@@ -178,5 +178,25 @@
     "verification_notes": "100 ml Chance Eau Tendre Eau de Toilette; clear round bottle with pink liquid and silver-toned cap, not the EDP.",
     "source_sha256": "abe472340cf7bcccbd90815c90b1abaa08b506a1fe8c4a9fa6c8f6d58555faa6",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "yves-saint-laurent-y-edp",
+    "brand": "Yves Saint Laurent",
+    "product_name": "Y EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/yves-saint-laurent-y-edp.webp",
+    "source_page_url": "https://sephora.in/product/yves-saint-laurent-y-eau-de-parfum-v-100ml",
+    "source_image_url": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000491516071/2Gj8xcFXhZr-000000000491516071_1.jpg",
+    "source_name": "Sephora India",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "a2abacdbb433846699aa067901db1e68b697ec15b20df2d9789666699cb6a812",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Yves Saint Laurent Y EDP",
+    "verified_at": "2026-12-11T06:08:43.921799+00:00",
+    "verification_page_url": "https://sephora.in/product/yves-saint-laurent-y-eau-de-parfum-v-100ml",
+    "verification_notes": "Y EDP 100 ml on the source product page; dark gradient bottle with the silver Y and standard EDP styling.",
+    "source_sha256": "cc65ed9a31b7dc01d36b037b8d667a32be9267e01e74ae76f481427f71b07ebe",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
