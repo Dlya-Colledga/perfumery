@@ -1,0 +1,64 @@
+name: Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "launcher.py"
+      - "ELIXIR.spec"
+      - ".github/workflows/windows-exe.yml"
+      - "app/**"
+      - "migrations/**"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "data/catalog/**"
+      - "data/tmp/brand-assets/**"
+
+jobs:
+  executable:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install runtime and packaging tools
+        run: |
+          python -m pip install --upgrade pip
+          python -c "import sys, tomllib, subprocess; from pathlib import Path; dependencies = tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))['project']['dependencies']; subprocess.check_call([sys.executable, '-m', 'pip', 'install', *dependencies, 'pyinstaller>=6.11,<7'])"
+      - name: Build Windows executable
+        run: python -m PyInstaller --noconfirm --clean ELIXIR.spec
+      - name: Smoke test EXE with an isolated empty database
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:ELIXIR_HOME = Join-Path $env:RUNNER_TEMP 'elixir-portable-test'
+          $env:ELIXIR_ADMIN_EMAIL = 'admin@example.test'
+          $env:ELIXIR_ADMIN_PASSWORD = 'TestOnly_93uZy2qP!'
+          & .\dist\ELIXIR.exe --init-only
+          if ($LASTEXITCODE -ne 0) { throw "EXE initialization failed: $LASTEXITCODE" }
+          python -c "import os, sqlite3; from pathlib import Path; db=sqlite3.connect(Path(os.environ['ELIXIR_HOME'])/'elixir.db'); assert db.execute('select count(*) from products').fetchone()[0] == 52; assert db.execute('select count(*) from users where role=?', ('admin',)).fetchone()[0] == 1"
+          if ($LASTEXITCODE -ne 0) { throw 'Catalog/admin verification failed' }
+          $process = Start-Process -FilePath (Resolve-Path '.\dist\ELIXIR.exe') -ArgumentList @('--no-browser', '--port', '18769') -PassThru -NoNewWindow
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 80; $i++) {
+              if ($process.HasExited) { throw "Server exited with $($process.ExitCode)" }
+              try {
+                $health = Invoke-WebRequest 'http://127.0.0.1:18769/health' -TimeoutSec 2
+                $catalog = Invoke-WebRequest 'http://127.0.0.1:18769/catalog' -TimeoutSec 2
+                $assets = Invoke-WebRequest 'http://127.0.0.1:18769/static/css/storefront.css' -TimeoutSec 2
+                if ($health.StatusCode -eq 200 -and $catalog.StatusCode -eq 200 -and $assets.StatusCode -eq 200) { $ready = $true; break }
+              } catch { Start-Sleep -Milliseconds 500 }
+            }
+            if (-not $ready) { throw 'EXE HTTP smoke test failed' }
+          } finally {
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELIXIR-Windows-x64
+          path: dist/ELIXIR.exe
+          if-no-files-found: error
+          retention-days: 30
