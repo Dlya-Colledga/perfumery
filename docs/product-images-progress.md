@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 31
+- Новые опубликованные фотографии: 32
 - Применено к рабочей БД: 0
-- Осталось обработать: 16
-- Заблокировано: 16
+- Осталось обработать: 15
+- Заблокировано: 15
 
 ## Применение
 
@@ -70,7 +70,7 @@ READY означает опубликованный файл с манифест
 | Carolina Herrera 212 VIP Men EDT | `carolina-herrera-212-vip-men-edt` | READY | `data/catalog/images/carolina-herrera-212-vip-men-edt.webp` | [Juleriaque](https://www.juleriaque.com.ar/212-vip-men-edt-816/p); лицензия на повторную публикацию не проверена. |
 | Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | READY | `data/catalog/images/carolina-herrera-good-girl-edp.webp` | [Brocard](https://www.brocard.ua/ua/product/parfumovana-voda-carolina-herrera-good-girl-80-ml-134225); лицензия на повторную публикацию не проверена. |
 | Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | READY | `data/catalog/images/carolina-herrera-very-good-girl-edp.webp` | [Shop Apotheke](https://www.shop-apotheke.com/beauty/upmPEHWXF/carolina-herrera-very-good-girl-e-d-p-nat-spray.htm); лицензия на повторную публикацию не проверена. |
-| Tom Ford Oud Wood EDP | `tom-ford-oud-wood-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/oud-wood-eau-de-parfum) подтверждает Oud Wood EDP. [PNGWing](https://www.pngwing.com/en/free-png-kskor) не подтверждает права автора и смешивает обозначения EDP/EDT; CGI-изображение из портфолио не является фотографией. Право на публикацию официального кадра не подтверждено. |
+| Tom Ford Oud Wood EDP | `tom-ford-oud-wood-edp` | READY | `data/catalog/images/tom-ford-oud-wood-edp.webp` | [Sephora](https://www.sephora.com/product/oud-wood-P393167); лицензия на повторную публикацию не проверена. |
 | Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum) показывает исходный EDP отдельно от Parfum. Разрешение на перепубликацию официального packshot не подтверждено; проверенного независимого снимка под подходящей лицензией не найдено. |
 | Tom Ford Lost Cherry EDP | `tom-ford-lost-cherry-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum) подтверждает оригинальный Lost Cherry EDP. Для официального снимка разрешение на перепубликацию не найдено; открыто лицензированное независимое фото с подтверждённым точным вариантом не найдено. |
 | Tom Ford Ombré Leather EDP | `tom-ford-ombre-leather-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/product/ombre-leather-eau-de-parfum?size=50_ml) подтверждает нужный EDP, не Parfum. Для официального кадра нет подтверждения разрешения на перепубликацию; в открытых каталогах не найден проверенный независимый снимок. |

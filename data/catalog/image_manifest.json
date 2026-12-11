@@ -618,5 +618,25 @@
     "verification_notes": "Original Very Good Girl Eau de Parfum 80 ml, red lacquered stiletto with gold heel, not Glitter/Glam, Elixir or original blue Good Girl.",
     "source_sha256": "1d17aabbdeb84b260f3fef9697542e2d3c7e2a2e931d351125848f25330ac3d4",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "tom-ford-oud-wood-edp",
+    "brand": "Tom Ford",
+    "product_name": "Oud Wood EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/tom-ford-oud-wood-edp.webp",
+    "source_page_url": "https://www.sephora.com/product/oud-wood-P393167",
+    "source_image_url": "https://www.sephora.com/productimages/sku/s1565902-main-zoom.jpg",
+    "source_name": "Sephora",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "fe9dc95d3d289529b3ce8585f1d28a996d5550d6c566260a350bac56a5e1736e",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Tom Ford Oud Wood EDP",
+    "verified_at": "2026-12-11T06:19:02.215585+00:00",
+    "verification_page_url": "https://www.sephora.com/product/oud-wood-P393167",
+    "verification_notes": "Tom Ford Private Blend Oud Wood Eau de Parfum, Sephora SKU 1565902; label and smoke-grey bottle, not Oud Wood Parfum or Intense.",
+    "source_sha256": "51d3b60f5c83b9137f9bd4d4b6eb17c0c1f543bf5f1d0d8e0ddcd1d2fcb9581e",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
