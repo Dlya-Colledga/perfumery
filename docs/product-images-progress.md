@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 33
+- Заблокировано: 34
 
 ## Применение
 
@@ -77,7 +77,7 @@ READY означает опубликованный файл с манифест
 | Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-by-the-fireplace/MM005.html?geo=false) подтверждает EDT. У найденных CC BY YouTube-обзоров нет отдельно подтверждённого оригинального товарного снимка; материалы Maison Margiela и L’Oréal не подтверждают разрешение на перепубликацию фото. |
 | Maison Margiela Replica Jazz Club EDT | `maison-margiela-jazz-club-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica/replica-jazz-club/MM008.html) подтверждает стандартный флакон Jazz Club EDT с хлопковой этикеткой. Не заменён другим оформлением Limited Edition. Для точного снимка право на публикацию не подтверждено. |
 | Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-lazy-sunday-morning/MM009.html) подтверждает базовый EDT, не лимитированный флакон с узором Sandstorm. Подтверждённое разрешение на перепубликацию packshot или подходящего независимого фото не найдено. |
-| Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | PENDING | — | — |
+| Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-beach-walk/MM003.html) подтверждает Beach Walk EDT и отличает флакон от рефила. Разрешение на публикацию официального снимка не подтверждено, подходящее точное фото с открытой лицензией не найдено. |
 | Jo Malone London Wood Sage & Sea Salt Cologne | `jo-malone-london-wood-sage-sea-salt-cologne` | PENDING | — | — |
 | Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | PENDING | — | — |
 | Jo Malone London Peony & Blush Suede Cologne | `jo-malone-london-peony-blush-suede-cologne` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `maison-margiela-beach-walk-edt`.
+Следующий товар: `jo-malone-london-wood-sage-sea-salt-cologne`.
