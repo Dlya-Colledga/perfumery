@@ -198,5 +198,25 @@
     "verification_notes": "Y EDP 100 ml on the source product page; dark gradient bottle with the silver Y and standard EDP styling.",
     "source_sha256": "cc65ed9a31b7dc01d36b037b8d667a32be9267e01e74ae76f481427f71b07ebe",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "yves-saint-laurent-la-nuit-de-lhomme-edt",
+    "brand": "Yves Saint Laurent",
+    "product_name": "La Nuit de L'Homme EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/yves-saint-laurent-la-nuit-de-lhomme-edt.webp",
+    "source_page_url": "https://lyko.com/en/yves-saint-laurent/yves-saint-laurent-lhomme-la-nuit-edt-100ml",
+    "source_image_url": "https://lyko.com/globalassets/product-images/yves-saint-laurent-lhomme-la-nuit-edt-100ml-2064-114-0100_2.jpg?format=jpg&h=960&mode=max&quality=75&w=960",
+    "source_name": "Lyko",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "c60ee0f3012ac0305e27757270ac48ea61a9aadb444cae74f285575845c98926",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Yves Saint Laurent La Nuit de L'Homme EDT",
+    "verified_at": "2026-12-11T06:09:07.099099+00:00",
+    "verification_page_url": "https://lyko.com/en/yves-saint-laurent/yves-saint-laurent-lhomme-la-nuit-edt-100ml",
+    "verification_notes": "La Nuit de L’Homme Eau de Toilette 100 ml, not Bleu Électrique or Le Parfum.",
+    "source_sha256": "31492ac1ca69605914132aacc66a2fd350c52aaf05420d04b6ea67db309c8bdc",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]

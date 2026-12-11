@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 10
+- Новые опубликованные фотографии: 11
 - Применено к рабочей БД: 0
-- Осталось обработать: 37
-- Заблокировано: 37
+- Осталось обработать: 36
+- Заблокировано: 36
 
 ## Применение
 
@@ -47,7 +47,7 @@ READY означает опубликованный файл с манифест
 | Chanel Chance Eau Tendre EDT | `chanel-chance-eau-tendre-edt` | READY | `data/catalog/images/chanel-chance-eau-tendre-edt.webp` | [idealo](https://www.idealo.es/precios/3333546/chanel-chance-eau-tendre-eau-de-toilette.html); лицензия на повторную публикацию не проверена. |
 | Chanel N°5 EDP | `chanel-no5-edp` | READY | `data/catalog/images/chanel-no5-edp.webp` | [PNGimg](https://pngimg.com/image/10260) |
 | Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | READY | `data/catalog/images/yves-saint-laurent-y-edp.webp` | [Sephora India](https://sephora.in/product/yves-saint-laurent-y-eau-de-parfum-v-100ml); лицензия на повторную публикацию не проверена. |
-| Yves Saint Laurent La Nuit de L'Homme EDT | `yves-saint-laurent-la-nuit-de-lhomme-edt` | BLOCKED | — | Найден кандидат PNGkit 800×800, обозначенный EDT, но запрос самого PNG возвращает HTTP 403; файл и соответствие визуально не подтверждены. Официальный packshot не имеет подтверждённого разрешения на повторную публикацию. — [PNGkit](https://www.pngkit.com/bigpic/u2r5u2e6e6y3y3q8/) |
+| Yves Saint Laurent La Nuit de L'Homme EDT | `yves-saint-laurent-la-nuit-de-lhomme-edt` | READY | `data/catalog/images/yves-saint-laurent-la-nuit-de-lhomme-edt.webp` | [Lyko](https://lyko.com/en/yves-saint-laurent/yves-saint-laurent-lhomme-la-nuit-edt-100ml); лицензия на повторную публикацию не проверена. |
 | Yves Saint Laurent Libre EDP | `yves-saint-laurent-libre-edp` | BLOCKED | — | PNGitem ограничен Personal Use Only. PNGaaa указывает Non-commercial Use, но не называет автора/разрешение владельца и сохраняет права за владельцами в Terms; подтверждение для публичного репозитория отсутствует. PngBuddy описывает округлый гранёный флакон с золотой крышкой, что не соответствует Libre EDP. — [PNGaaa](https://www.pngaaa.com/detail/892503); [условия](https://www.pngaaa.com/terms); [PngBuddy](https://pngbuddy.com/pngs/yves-saint-laurent-libre-perfume-bottle-png-free-download) |
 | Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | BLOCKED | — | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_opium.jpg): собственное фото автора под CC BY-SA 4.0, но флакон снят без крышки, внутри упаковки, а основание обрезано; концентрация на снимке не подтверждена. Для подходящего [официального packshot](https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html) разрешение на публикацию не подтверждено. |
 | Giorgio Armani Acqua di Giò EDT | `giorgio-armani-acqua-di-gio-edt` | READY | `data/catalog/images/giorgio-armani-acqua-di-gio-edt.webp` | [Javier Velez, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acqua_di_gio.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); адаптация под той же лицензией, изменения указаны в манифесте. |
