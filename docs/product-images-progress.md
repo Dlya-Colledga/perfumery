@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 4
 - Применено к рабочей БД: 0
 - Осталось обработать: 43
-- Заблокировано: 8
+- Заблокировано: 9
 
 ## Применение
 
@@ -51,7 +51,7 @@ READY означает опубликованный файл с манифест
 | Yves Saint Laurent Libre EDP | `yves-saint-laurent-libre-edp` | BLOCKED | — | PNGitem ограничен Personal Use Only. PNGaaa указывает Non-commercial Use, но не называет автора/разрешение владельца и сохраняет права за владельцами в Terms; подтверждение для публичного репозитория отсутствует. PngBuddy описывает округлый гранёный флакон с золотой крышкой, что не соответствует Libre EDP. — [PNGaaa](https://www.pngaaa.com/detail/892503); [условия](https://www.pngaaa.com/terms); [PngBuddy](https://pngbuddy.com/pngs/yves-saint-laurent-libre-perfume-bottle-png-free-download) |
 | Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | BLOCKED | — | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_opium.jpg): собственное фото автора под CC BY-SA 4.0, но флакон снят без крышки, внутри упаковки, а основание обрезано; концентрация на снимке не подтверждена. Для подходящего [официального packshot](https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html) разрешение на публикацию не подтверждено. |
 | Giorgio Armani Acqua di Giò EDT | `giorgio-armani-acqua-di-gio-edt` | READY | `data/catalog/images/giorgio-armani-acqua-di-gio-edt.webp` | [Javier Velez, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acqua_di_gio.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); адаптация под той же лицензией, изменения указаны в манифесте. |
-| Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | PENDING | — | — |
+| Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | BLOCKED | — | [Armani Beauty](https://www.giorgioarmanibeauty-usa.com/fragrances/stronger-with-you-intensely-eau-de-parfum/ww-00180-arm.html) подтверждает нужный Intensely EDP. Для официального снимка и изображения в каталоге продавца не найдено разрешение на повторную публикацию; поиск по Wikimedia, Flickr и PNG-каталогам не дал проверенного кандидата с подходящими правами. |
 | Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | PENDING | — | — |
 | Giorgio Armani My Way EDP | `giorgio-armani-my-way-edp` | PENDING | — | — |
 | Versace Eros EDT | `versace-eros-edt` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `giorgio-armani-stronger-with-you-intensely-edp`.
+Следующий товар: `giorgio-armani-si-edp`.
