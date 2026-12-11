@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 22
+- Новые опубликованные фотографии: 23
 - Применено к рабочей БД: 0
-- Осталось обработать: 25
-- Заблокировано: 25
+- Осталось обработать: 24
+- Заблокировано: 24
 
 ## Применение
 
@@ -61,7 +61,7 @@ READY означает опубликованный файл с манифест
 | Rabanne 1 Million EDT | `rabanne-1-million-edt` | READY | `data/catalog/images/rabanne-1-million-edt.webp` | [Jacek Halicki, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); адаптация под той же лицензией. |
 | Rabanne Invictus EDT | `rabanne-invictus-edt` | READY | `data/catalog/images/rabanne-invictus-edt.webp` | [Blue Perfumería](https://www.blueperfumeria.com/products/invictus-paco-rabanne); лицензия на повторную публикацию не проверена. |
 | Rabanne Lady Million EDP | `rabanne-lady-million-edp` | READY | `data/catalog/images/rabanne-lady-million-edp.webp` | [Notino](https://www.notino.de/paco-rabanne/lady-million-eau-de-parfum-fur-damen/); лицензия на повторную публикацию не проверена. |
-| Rabanne Fame EDP | `rabanne-fame-edp` | BLOCKED | — | [Фотографии Rabanne](https://www.rabanne.com/us/en_US/fragrance/p/fame--000000000065170086) подтверждают исходный Fame EDP, не Parfum или Intense, но разрешение на повторную публикацию не подтверждено. В открытых фотокаталогах не найден проверенный снимок точного выпуска с подходящей лицензией. |
+| Rabanne Fame EDP | `rabanne-fame-edp` | READY | `data/catalog/images/rabanne-fame-edp.webp` | [Sephora Australia](https://www.sephora.com.au/products/paco-rabanne-fame-eau-de-parfum); лицензия на повторную публикацию не проверена. |
 | Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | BLOCKED | — | [Официальная карточка 125 мл](https://www.jeanpaulgaultier.com/ww/en/p/range-le-male/le-male-le-parfum-eau-de-parfum-intense-000000000065156533) подтверждает чёрный полосатый Le Parfum EDP Intense, не Elixir. Право на публикацию официального кадра не подтверждено; точное независимое фото с подходящей лицензией не найдено. |
 | Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/us/en_US/p/range-le-male/ultra-male-eau-de-toilette-intense-000000000065127311) подтверждает EDT Intense и тёмно-синий торс с чёрными полосами. Права на официальный packshot не подтверждены, а поиск источников с открытой лицензией не дал проверенного фото точного варианта. |
 | Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-la-belle/la-belle-eau-de-parfum-000000000065132209) подтверждает оригинальный EDP с цветочным ожерельем, не Le Parfum. Разрешение на публикацию официального фото не подтверждено; независимое фото с проверенной лицензией не найдено. |

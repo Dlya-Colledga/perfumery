@@ -438,5 +438,25 @@
     "verification_notes": "Original Lady Million Eau de Parfum EAN 3349668508587, not Absolutely Gold, Fabulous or Royal.",
     "source_sha256": "587bf72ab47905e5cecbccf349dae3da250b909c7e3ad54b66b4d82236880fe8",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "rabanne-fame-edp",
+    "brand": "Rabanne",
+    "product_name": "Fame EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/rabanne-fame-edp.webp",
+    "source_page_url": "https://www.sephora.com.au/products/paco-rabanne-fame-eau-de-parfum",
+    "source_image_url": "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/zoom_2_Product_3349668594412-PACO-RABANNE-Fame-Eau-De-Parfum-Refillable-80ml_6b615625add07eb43851b7a70661fb1927e4a76a_1659333832.png",
+    "source_name": "Sephora Australia",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "00f5a707440f0e8ee01ac750e0a325831125746d9ca999b63e1bb864293131dc",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Rabanne Fame EDP",
+    "verified_at": "2026-12-11T06:15:05.095510+00:00",
+    "verification_page_url": "https://www.sephora.com.au/products/paco-rabanne-fame-eau-de-parfum",
+    "verification_notes": "Rabanne Fame Eau de Parfum, 80 ml refillable bottle; verified classic gold-and-silver robot rather than Fame Parfum or Fame Intense.",
+    "source_sha256": "3e49f7ab6d15fd19d5af306e69b6b39c7a803d2d70e1f4ddf450ec5ad85363ee",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
