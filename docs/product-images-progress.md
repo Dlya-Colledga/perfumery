@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 45
+- Новые опубликованные фотографии: 46
 - Применено к рабочей БД: 0
-- Осталось обработать: 2
-- Заблокировано: 2
+- Осталось обработать: 1
+- Заблокировано: 1
 
 ## Применение
 
@@ -84,7 +84,7 @@ READY означает опубликованный файл с манифест
 | Jo Malone London Lime Basil & Mandarin Cologne | `jo-malone-london-lime-basil-mandarin-cologne` | READY | `data/catalog/images/jo-malone-london-lime-basil-mandarin-cologne.webp` | [Maxaroma](https://www.maxaroma.com/fragrance/niche-fragrances/jo-malone-lime-basil-mandarin/pid/38857/2); лицензия на повторную публикацию не проверена. |
 | Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-baccarat-rouge-540-edp.webp` | [Baccarat](https://www.baccarat.com/en_us/fragrance/all-fragrance/perfumes/baccarat-rouge-540-eau-de-parfum-70-ml-2810839.html); лицензия на повторную публикацию не проверена. |
 | Maison Francis Kurkdjian Grand Soir EDP | `maison-francis-kurkdjian-grand-soir-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-grand-soir-edp.webp` | [Nordstrom](https://www.nordstrom.com/s/maison-francis-kurkdjian-paris-grand-soir-eau-de-parfum/7276102); лицензия на повторную публикацию не проверена. |
-| Maison Francis Kurkdjian Gentle Fluidity Gold EDP | `maison-francis-kurkdjian-gentle-fluidity-gold-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/gentle-fluidity-gold-edition---eau-de-parfum-10228021.html) подтверждает именно Gold Edition EDP, не Silver и не Hair Perfume. Не найден снимок точной версии с подтверждёнными правами на повторную публикацию. |
+| Maison Francis Kurkdjian Gentle Fluidity Gold EDP | `maison-francis-kurkdjian-gentle-fluidity-gold-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-gentle-fluidity-gold-edp.webp` | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/eu-de/p/gentle-fluidity-gold-edition---eau-de-parfum-RA122821.html); лицензия на повторную публикацию не проверена. |
 | Maison Francis Kurkdjian Aqua Universalis EDT | `maison-francis-kurkdjian-aqua-universalis-edt` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/aqua-universalis-eau-de-toilette-RA130321.html) подтверждает исходный Aqua Universalis EDT, не Forte. Для оригинального снимка разрешение на повторную публикацию не подтверждено; независимое лицензированное фото точного выпуска не найдено. |
 | Lattafa Asad EDP | `lattafa-asad-edp` | EXISTING | `data/media/products/b215c6bd9b6d4ffc8ea84e7dee711813.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Yara EDP | `lattafa-yara-edp` | EXISTING | `data/media/products/e34dc96dedf145bf8f5513fab91e6496.webp` | Существующая медиатека; происхождение не переатрибутировано |

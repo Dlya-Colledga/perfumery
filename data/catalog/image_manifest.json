@@ -898,5 +898,25 @@
     "verification_notes": "Grand Soir Eau de Parfum, amber liquid and labeled Grand Soir, not Petit Matin.",
     "source_sha256": "a948a0ea488d752782063734b499d2a313d75628b4cbe6d69f09e8d23393cbc8",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-gentle-fluidity-gold-edp",
+    "brand": "Maison Francis Kurkdjian",
+    "product_name": "Gentle Fluidity Gold EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/maison-francis-kurkdjian-gentle-fluidity-gold-edp.webp",
+    "source_page_url": "https://www.franciskurkdjian.com/eu-de/p/gentle-fluidity-gold-edition---eau-de-parfum-RA122821.html",
+    "source_image_url": "https://www.franciskurkdjian.com/dw/image/v2/BJSB_PRD/on/demandware.static/-/Sites-mfk-master-catalog/default/dwee562a97/GENTLE_FLUIDITY/GOLD/FRAGRANCE/3700559618189_GENTLE_FLUIDITY_GOLD_EDP_70ML_1.png?sh=1200&strip=false&sw=1200",
+    "source_name": "Maison Francis Kurkdjian",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "97ddcc18e086c36ae4544ef0bea2cba3ea675678fdfd3d795e133aed80826170",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Francis Kurkdjian Gentle Fluidity Gold EDP",
+    "verified_at": "2026-12-11T06:26:04.061184+00:00",
+    "verification_page_url": "https://www.franciskurkdjian.com/eu-de/p/gentle-fluidity-gold-edition---eau-de-parfum-RA122821.html",
+    "verification_notes": "Official RA122821, Gentle Fluidity Gold Edition Eau de Parfum 70 ml, gold cap and differentiating front label, not Silver or hair perfume.",
+    "source_sha256": "4bbd41e2e78493ef39778e183106849ea7422bd127ba1ec1c9c872c4fd142e08",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
