@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 43
+- Новые опубликованные фотографии: 44
 - Применено к рабочей БД: 0
-- Осталось обработать: 4
-- Заблокировано: 4
+- Осталось обработать: 3
+- Заблокировано: 3
 
 ## Применение
 
@@ -82,7 +82,7 @@ READY означает опубликованный файл с манифест
 | Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | READY | `data/catalog/images/jo-malone-london-english-pear-freesia-cologne.webp` | [Sephora India](https://sephora.in/product/jo-malone-london-english-pear-and-freesia-v-100ml); лицензия на повторную публикацию не проверена. |
 | Jo Malone London Peony & Blush Suede Cologne | `jo-malone-london-peony-blush-suede-cologne` | READY | `data/catalog/images/jo-malone-london-peony-blush-suede-cologne.webp` | [Jo Malone London](https://www.jomalone.de/product/peony-blush-suede-cologne); лицензия на повторную публикацию не проверена. |
 | Jo Malone London Lime Basil & Mandarin Cologne | `jo-malone-london-lime-basil-mandarin-cologne` | READY | `data/catalog/images/jo-malone-london-lime-basil-mandarin-cologne.webp` | [Maxaroma](https://www.maxaroma.com/fragrance/niche-fragrances/jo-malone-lime-basil-mandarin/pid/38857/2); лицензия на повторную публикацию не проверена. |
-| Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/baccarat-rouge-540-eau-de-parfum-RA12232.html) подтверждает прозрачный флакон EDP, не красный Extrait. Есть фотография в пресс-релизе, но подтверждённого права перерабатывать и публиковать её в открытой витрине нет; точный независимый кандидат не подтверждён. |
+| Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | READY | `data/catalog/images/maison-francis-kurkdjian-baccarat-rouge-540-edp.webp` | [Baccarat](https://www.baccarat.com/en_us/fragrance/all-fragrance/perfumes/baccarat-rouge-540-eau-de-parfum-70-ml-2810839.html); лицензия на повторную публикацию не проверена. |
 | Maison Francis Kurkdjian Grand Soir EDP | `maison-francis-kurkdjian-grand-soir-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/grand-soir-eau-de-parfum-RA122581.html) подтверждает Grand Soir EDP, не соседний аромат Petit Matin. Отдельного разрешения на официальное фото не найдено; подходящий открыто лицензированный снимок не подтверждён. |
 | Maison Francis Kurkdjian Gentle Fluidity Gold EDP | `maison-francis-kurkdjian-gentle-fluidity-gold-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/gentle-fluidity-gold-edition---eau-de-parfum-10228021.html) подтверждает именно Gold Edition EDP, не Silver и не Hair Perfume. Не найден снимок точной версии с подтверждёнными правами на повторную публикацию. |
 | Maison Francis Kurkdjian Aqua Universalis EDT | `maison-francis-kurkdjian-aqua-universalis-edt` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/aqua-universalis-eau-de-toilette-RA130321.html) подтверждает исходный Aqua Universalis EDT, не Forte. Для оригинального снимка разрешение на повторную публикацию не подтверждено; независимое лицензированное фото точного выпуска не найдено. |

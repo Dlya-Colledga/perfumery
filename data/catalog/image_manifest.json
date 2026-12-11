@@ -858,5 +858,25 @@
     "verification_notes": "Lime Basil & Mandarin Cologne 100 ml, wording verified on the atomizer bottle, not its room spray or bath product.",
     "source_sha256": "d7075bc075e4e990622dff00632e87348fa787ded809e4c9a5c7129d42f54522",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "brand": "Maison Francis Kurkdjian",
+    "product_name": "Baccarat Rouge 540 EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/maison-francis-kurkdjian-baccarat-rouge-540-edp.webp",
+    "source_page_url": "https://www.baccarat.com/en_us/fragrance/all-fragrance/perfumes/baccarat-rouge-540-eau-de-parfum-70-ml-2810839.html",
+    "source_image_url": "https://www.baccarat.com/dw/image/v2/BBLJ_PRD/on/demandware.static/-/Sites-baccarat-master-products/default/dw505def8c/packshot/2810839_grey_001.jpg?q=80&sh=1400&sm=fit&sw=1400",
+    "source_name": "Baccarat",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "70997969d2a3cb70a72e60567b8d4e58bf2436f7bb8524e3275022e420e6f95e",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Francis Kurkdjian Baccarat Rouge 540 EDP",
+    "verified_at": "2026-12-11T06:25:14.847965+00:00",
+    "verification_page_url": "https://www.baccarat.com/en_us/fragrance/all-fragrance/perfumes/baccarat-rouge-540-eau-de-parfum-70-ml-2810839.html",
+    "verification_notes": "Official collaborator packshot 2810839: clear Baccarat Rouge 540 Eau de Parfum 70 ml with red label, not the red-glass Extrait.",
+    "source_sha256": "b9173def2c73bb629884c45fee522a8af201694754932d0f71461cbd8feebe0c",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
