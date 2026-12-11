@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 32
+- Новые опубликованные фотографии: 33
 - Применено к рабочей БД: 0
-- Осталось обработать: 15
-- Заблокировано: 15
+- Осталось обработать: 14
+- Заблокировано: 14
 
 ## Применение
 
@@ -71,7 +71,7 @@ READY означает опубликованный файл с манифест
 | Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | READY | `data/catalog/images/carolina-herrera-good-girl-edp.webp` | [Brocard](https://www.brocard.ua/ua/product/parfumovana-voda-carolina-herrera-good-girl-80-ml-134225); лицензия на повторную публикацию не проверена. |
 | Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | READY | `data/catalog/images/carolina-herrera-very-good-girl-edp.webp` | [Shop Apotheke](https://www.shop-apotheke.com/beauty/upmPEHWXF/carolina-herrera-very-good-girl-e-d-p-nat-spray.htm); лицензия на повторную публикацию не проверена. |
 | Tom Ford Oud Wood EDP | `tom-ford-oud-wood-edp` | READY | `data/catalog/images/tom-ford-oud-wood-edp.webp` | [Sephora](https://www.sephora.com/product/oud-wood-P393167); лицензия на повторную публикацию не проверена. |
-| Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum) показывает исходный EDP отдельно от Parfum. Разрешение на перепубликацию официального packshot не подтверждено; проверенного независимого снимка под подходящей лицензией не найдено. |
+| Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | READY | `data/catalog/images/tom-ford-tobacco-vanille-edp.webp` | [Sephora](https://www.sephora.com/ca/en/product/tobacco-vanille-P393151); лицензия на повторную публикацию не проверена. |
 | Tom Ford Lost Cherry EDP | `tom-ford-lost-cherry-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum) подтверждает оригинальный Lost Cherry EDP. Для официального снимка разрешение на перепубликацию не найдено; открыто лицензированное независимое фото с подтверждённым точным вариантом не найдено. |
 | Tom Ford Ombré Leather EDP | `tom-ford-ombre-leather-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/product/ombre-leather-eau-de-parfum?size=50_ml) подтверждает нужный EDP, не Parfum. Для официального кадра нет подтверждения разрешения на перепубликацию; в открытых каталогах не найден проверенный независимый снимок. |
 | Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-by-the-fireplace/MM005.html?geo=false) подтверждает EDT. У найденных CC BY YouTube-обзоров нет отдельно подтверждённого оригинального товарного снимка; материалы Maison Margiela и L’Oréal не подтверждают разрешение на перепубликацию фото. |

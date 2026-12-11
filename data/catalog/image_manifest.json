@@ -638,5 +638,25 @@
     "verification_notes": "Tom Ford Private Blend Oud Wood Eau de Parfum, Sephora SKU 1565902; label and smoke-grey bottle, not Oud Wood Parfum or Intense.",
     "source_sha256": "51d3b60f5c83b9137f9bd4d4b6eb17c0c1f543bf5f1d0d8e0ddcd1d2fcb9581e",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "tom-ford-tobacco-vanille-edp",
+    "brand": "Tom Ford",
+    "product_name": "Tobacco Vanille EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/tom-ford-tobacco-vanille-edp.webp",
+    "source_page_url": "https://www.sephora.com/ca/en/product/tobacco-vanille-P393151",
+    "source_image_url": "https://www.sephora.com/productimages/sku/s1449289-main-zoom.jpg",
+    "source_name": "Sephora",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "d9b40b0ff1f344fc42da24637bdc624ee1e35736829f9270deb3b8afaeb6ac09",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Tom Ford Tobacco Vanille EDP",
+    "verified_at": "2026-12-11T06:19:27.764511+00:00",
+    "verification_page_url": "https://www.sephora.com/ca/en/product/tobacco-vanille-P393151",
+    "verification_notes": "Tom Ford Tobacco Vanille Eau de Parfum, Sephora SKU 1449289; verified original EDP label, not Tobacco Vanille Parfum.",
+    "source_sha256": "eb3a1ba60175d4c1944e5ad1487c508751c91e1aa618e23975ddc83c4ca47798",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
