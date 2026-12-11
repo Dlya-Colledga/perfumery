@@ -698,5 +698,25 @@
     "verification_notes": "Official Ombré Leather Eau de Parfum black cylinder and black label; not the light-label Parfum.",
     "source_sha256": "d3f3a6278e04eae25347e672ac2198ac8a51c4170e467fff18c4bdc2671ba4cd",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-margiela-by-the-fireplace-edt",
+    "brand": "Maison Margiela",
+    "product_name": "Replica By the Fireplace EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/maison-margiela-by-the-fireplace-edt.webp",
+    "source_page_url": "https://www.sephora.my/products/maison-margiela-replica-by-the-fireplace-edt",
+    "source_image_url": "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/zoom_2_Product_3614270562112-Maison-Margiela-REPLICA-By-The-Fireplace-100ML-Updated_73721bfd685ac040899a052dd8759c21f8263155_1700049834.png",
+    "source_name": "Sephora Malaysia",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "40d9595d49ae18da41b0bb52aeb1610a6842f0d3aa8ed43f2c86b4595a745225",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Margiela Replica By the Fireplace EDT",
+    "verified_at": "2026-12-11T06:21:35.883122+00:00",
+    "verification_page_url": "https://www.sephora.my/products/maison-margiela-replica-by-the-fireplace-edt",
+    "verification_notes": "Replica By the Fireplace EDT 100 ml; cotton label reads By the Fireplace, distinct from Jazz Club and other Replica EDTs.",
+    "source_sha256": "a49b96fb1c16707408f302dca81a92344d8106326c119e78d8cab4889c1379f8",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]

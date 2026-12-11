@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 35
+- Новые опубликованные фотографии: 36
 - Применено к рабочей БД: 0
-- Осталось обработать: 12
-- Заблокировано: 12
+- Осталось обработать: 11
+- Заблокировано: 11
 
 ## Применение
 
@@ -74,7 +74,7 @@ READY означает опубликованный файл с манифест
 | Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | READY | `data/catalog/images/tom-ford-tobacco-vanille-edp.webp` | [Sephora](https://www.sephora.com/ca/en/product/tobacco-vanille-P393151); лицензия на повторную публикацию не проверена. |
 | Tom Ford Lost Cherry EDP | `tom-ford-lost-cherry-edp` | READY | `data/catalog/images/tom-ford-lost-cherry-edp.webp` | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum); лицензия на повторную публикацию не проверена. |
 | Tom Ford Ombré Leather EDP | `tom-ford-ombre-leather-edp` | READY | `data/catalog/images/tom-ford-ombre-leather-edp.webp` | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/ombre-leather-eau-de-parfum); лицензия на повторную публикацию не проверена. |
-| Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-by-the-fireplace/MM005.html?geo=false) подтверждает EDT. У найденных CC BY YouTube-обзоров нет отдельно подтверждённого оригинального товарного снимка; материалы Maison Margiela и L’Oréal не подтверждают разрешение на перепубликацию фото. |
+| Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | READY | `data/catalog/images/maison-margiela-by-the-fireplace-edt.webp` | [Sephora Malaysia](https://www.sephora.my/products/maison-margiela-replica-by-the-fireplace-edt); лицензия на повторную публикацию не проверена. |
 | Maison Margiela Replica Jazz Club EDT | `maison-margiela-jazz-club-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica/replica-jazz-club/MM008.html) подтверждает стандартный флакон Jazz Club EDT с хлопковой этикеткой. Не заменён другим оформлением Limited Edition. Для точного снимка право на публикацию не подтверждено. |
 | Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-lazy-sunday-morning/MM009.html) подтверждает базовый EDT, не лимитированный флакон с узором Sandstorm. Подтверждённое разрешение на перепубликацию packshot или подходящего независимого фото не найдено. |
 | Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-beach-walk/MM003.html) подтверждает Beach Walk EDT и отличает флакон от рефила. Разрешение на публикацию официального снимка не подтверждено, подходящее точное фото с открытой лицензией не найдено. |
