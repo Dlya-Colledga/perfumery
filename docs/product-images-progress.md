@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 14
+- Новые опубликованные фотографии: 15
 - Применено к рабочей БД: 0
-- Осталось обработать: 33
-- Заблокировано: 33
+- Осталось обработать: 32
+- Заблокировано: 32
 
 ## Применение
 
@@ -52,7 +52,7 @@ READY означает опубликованный файл с манифест
 | Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | READY | `data/catalog/images/yves-saint-laurent-black-opium-edp.webp` | [YSL Beauty](https://www.yslbeauty.at/dufte/dufte-fur-sie/black-opium/black-opium-eau-de-parfum/WW-40701YSL.html); лицензия на повторную публикацию не проверена. |
 | Giorgio Armani Acqua di Giò EDT | `giorgio-armani-acqua-di-gio-edt` | READY | `data/catalog/images/giorgio-armani-acqua-di-gio-edt.webp` | [Javier Velez, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acqua_di_gio.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); адаптация под той же лицензией, изменения указаны в манифесте. |
 | Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | READY | `data/catalog/images/giorgio-armani-stronger-with-you-intensely-edp.webp` | [Brocard](https://www.brocard.ua/ru/product/parfyumirovannaya-voda-giorgio-armani-stronger-with-you-intensely-100-ml-068434); лицензия на повторную публикацию не проверена. |
-| Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | BLOCKED | — | [Линейка Armani Beauty](https://www.giorgioarmanibeauty-usa.com/fragrances/womens-perfume/si/) позволяет отличить оригинальный Sì от Passione и Intense. Для официального фото нет подтверждённого разрешения на публикацию; [страница PNGHUT](https://pnghut.com/png/AiYmGyhJxW/giorgio-armani-si-eau-de-parfum-spray-5-oz-by-perfume-toilette-transparent-png) недоступна для проверки файла и лицензии. |
+| Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | READY | `data/catalog/images/giorgio-armani-si-edp.webp` | [Brocard](https://www.brocard.ua/ru/product/parfyumirovannaya-voda-giorgio-armani-si-100-ml-001749); лицензия на повторную публикацию не проверена. |
 | Giorgio Armani My Way EDP | `giorgio-armani-my-way-edp` | BLOCKED | — | [Каталог Armani](https://www.armani.com/en-us/giorgio-armani/fragrances/giorgio-armani/my-way/) отличает оригинальный EDP от Nectar, Intense и Ylang. Найденные фото в материалах бренда и рекламе не сопровождаются разрешением на перепубликацию; подходящий открыто лицензированный оригинал не подтверждён. |
 | Versace Eros EDT | `versace-eros-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml/R740010-R100MLS_RNUL.html) и каталог Euroitalia подтверждают голубой флакон Eros Pour Homme EDT. Разрешение на повторную публикацию этих фото не подтверждено; точного альтернативного фото с проверенной лицензией не найдено. |
 | Versace Dylan Blue EDT | `versace-dylan-blue-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/dylan-blue-pour-homme/SET_Fragrances_DylanBluePourHomme.html) подтверждает Pour Homme EDT. Для официального packshot не найдено разрешение на перепубликацию, а [PNGitem](https://www.pngitem.com/middle/xhxibR_perfume-product-parfum-homme-versace-dylan-blue-hd/) указывает Personal Use Only. |
