@@ -78,5 +78,25 @@
     "verification_notes": "The 2011 own-work image shows the earlier Pour Homme labeling and the frosted rectangular glass, stacked cylindrical cap and classic front type consistent with Acqua di Giò EDT. The current official refillable EDT has updated lettering and a gradient; it is a reference, not the distributed image. This is not Acqua di Giò EDP, Parfum, Profondo, or a women’s version.",
     "source_sha256": "3351732846719228993bd1106076371edfeed377fff22ec01e8a1a25f742859a",
     "processing_notes": "Manually isolated the silhouette, corrected the warm lighting globally, proportionally downscaled and centered on a white 1200×1500 canvas. WebP quality 90. No AI or reconstruction; lettering retained."
+  },
+  {
+    "product_slug": "rabanne-1-million-edt",
+    "brand": "Rabanne",
+    "product_name": "1 Million EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/rabanne-1-million-edt.webp",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg",
+    "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg",
+    "source_name": "Jacek Halicki, Wikimedia Commons",
+    "license_or_usage_notes": "2023 Woda toaletowa Paco Rabanne 1 Million.jpg by Jacek Halicki, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). This resized and padded WebP adaptation is distributed under the same license. No endorsement by Rabanne.",
+    "sha256": "8be3ca6864b319e5726b0cf7b525480978f4e41e3fe9a86f0a1d58690febe550",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Флакон Rabanne 1 Million EDT",
+    "verified_at": "2026-12-11T05:55:38.244869+00:00",
+    "verification_page_url": "https://www.rabanne.com/ww/en/fragrance/p/1-million--000000000065051844",
+    "verification_notes": "The author identifies the original as Paco Rabanne 1 Million Eau de Toilette. Checked the small exposed atomizer, 1 Million front embossing, squared gold bar face and dark sides against the original EDT; not 1 Million Parfum, Lucky, or Elixir.",
+    "source_sha256": "3689209830e76926dd1c2b9c52aab9c9f4507a59c25b7e3dbf1faacf90a8d6c8",
+    "processing_notes": "Proportionally downscaled on a near-white 1200×1500 canvas, keeping the original background and natural shadow. WebP quality 90, no product retouching."
   }
 ]
