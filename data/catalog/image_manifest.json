@@ -138,5 +138,25 @@
     "verification_notes": "Retail listing explicitly identifies Miss Dior 2021 Eau de Parfum 100 ml; match verified against the bottle and EDP label.",
     "source_sha256": "af69cfd924765be87421fbd2e0767638c0521d11c524c8276fbb10a5a915759b",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "chanel-coco-mademoiselle-edp",
+    "brand": "Chanel",
+    "product_name": "Coco Mademoiselle EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/chanel-coco-mademoiselle-edp.webp",
+    "source_page_url": "https://www.vivantis.ro/parfumuri/chanel-coco-mademoiselle-edp.html",
+    "source_image_url": "https://img.vivantiscdn.net/photos/-/p/_orig/CA/chanel-coco-mademoiselle-edp_14083563100923.jpg",
+    "source_name": "Vivantis",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "6ae5539517e1d54ac11cbc4c708f3894880df80ffdf1db36ff34ab2156723cc2",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Chanel Coco Mademoiselle EDP",
+    "verified_at": "2026-12-11T06:07:52.293419+00:00",
+    "verification_page_url": "https://www.vivantis.ro/parfumuri/chanel-coco-mademoiselle-edp.html",
+    "verification_notes": "Retail listing identifies the original Coco Mademoiselle Eau de Parfum, not Intense or L’Eau Privée.",
+    "source_sha256": "e48ebde5daaf36a5617d12e09a29d4e5178ba1e60c1a985bac633859ebfcd6f8",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
