@@ -418,5 +418,25 @@
     "verification_notes": "Original Invictus EDT: transparent silver trophy flacon, not Aqua, Platinum or Victory.",
     "source_sha256": "f3f7d22cd58430bc94f0a8b84b22d6ea701b6d07a1dc97d1b6e8774058a89b90",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "rabanne-lady-million-edp",
+    "brand": "Rabanne",
+    "product_name": "Lady Million EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/rabanne-lady-million-edp.webp",
+    "source_page_url": "https://www.notino.de/paco-rabanne/lady-million-eau-de-parfum-fur-damen/",
+    "source_image_url": "https://cdn.notinoimg.com/detail_main_hq/paco-rabanne/3349668508587_03-o/rabanne-lady-million-eau-de-parfum-fur-damen___240719.jpg",
+    "source_name": "Notino",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "b3d41bd0aed44a600d6deebf30065d96ba74d8b4771a26721c102269361efb13",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Rabanne Lady Million EDP",
+    "verified_at": "2026-12-11T06:14:38.925842+00:00",
+    "verification_page_url": "https://www.notino.de/paco-rabanne/lady-million-eau-de-parfum-fur-damen/",
+    "verification_notes": "Original Lady Million Eau de Parfum EAN 3349668508587, not Absolutely Gold, Fabulous or Royal.",
+    "source_sha256": "587bf72ab47905e5cecbccf349dae3da250b909c7e3ad54b66b4d82236880fe8",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
