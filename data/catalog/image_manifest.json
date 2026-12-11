@@ -718,5 +718,25 @@
     "verification_notes": "Replica By the Fireplace EDT 100 ml; cotton label reads By the Fireplace, distinct from Jazz Club and other Replica EDTs.",
     "source_sha256": "a49b96fb1c16707408f302dca81a92344d8106326c119e78d8cab4889c1379f8",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-margiela-jazz-club-edt",
+    "brand": "Maison Margiela",
+    "product_name": "Replica Jazz Club EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/maison-margiela-jazz-club-edt.webp",
+    "source_page_url": "https://www.lookfantastic.ie/p/maison-margiela-replica-jazz-club-eau-de-toilette-100ml/13183501/",
+    "source_image_url": "https://static.thcdn.com/productimg/original/13183501-8375070863214450.jpg",
+    "source_name": "LOOKFANTASTIC",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "c0d042aa823ea32e35f6752c85ae1d54b5e7313178e0c5e5aa158a42d1029289",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Margiela Replica Jazz Club EDT",
+    "verified_at": "2026-12-11T06:22:00.106362+00:00",
+    "verification_page_url": "https://www.lookfantastic.ie/p/maison-margiela-replica-jazz-club-eau-de-toilette-100ml/13183501/",
+    "verification_notes": "REPLICA Jazz Club Eau de Toilette 100 ml, standard package; product label confirms Jazz Club, not the limited edition.",
+    "source_sha256": "27ab8ddaca600fc906b37b0d393fafbd59c62cdd9814a420e9feadc9bda42509",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
