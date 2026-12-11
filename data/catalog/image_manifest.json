@@ -18,5 +18,25 @@
     "verification_notes": "Visually compared with Dior's EDT packshot Y0066001_F006624009_E01_RHC: rounded shoulders, cylindrical black cap, black/red/amber gradient and Fahrenheit/Dior lettering match. This is the EDT bottle, not the shorter Parfum bottle.",
     "source_sha256": "8d0bb38f19ccebd4cfa7ec5c61d89d2fb88013399ee3976a6df8959ebd5157b6",
     "processing_notes": "Centered on a white 1200x1500 canvas; proportional downscale only; WebP quality 90. No generative editing, label changes or background removal."
+  },
+  {
+    "product_slug": "chanel-bleu-de-chanel-edp",
+    "brand": "Chanel",
+    "product_name": "Bleu de Chanel EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/chanel-bleu-de-chanel-edp.webp",
+    "sha256": "4dbbd8c0ffee9635f69f0f929e1f50164514379b8ac0af9f00d32f6dd6ec705a",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Флакон Chanel Bleu de Chanel EDP",
+    "verified_at": "2026-12-11T05:12:20.247548+00:00",
+    "source_sha256": "f37b981511f62ab6427531d7834b5a43c50a88e65f77f2acdacf9dc4a498f3e1",
+    "processing_notes": "Centered on white 1200x1500 canvas; proportional downscale only; WebP quality 90. No generative editing, label changes or background removal.",
+    "source_page_url": "https://pngimg.com/image/10301",
+    "source_image_url": "https://pngimg.com/d/perfume_PNG10301.png",
+    "source_name": "PNGimg",
+    "license_or_usage_notes": "PNGimg identifies image 10301 as CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Attribution: PNGimg, linked source. Noncommercial educational demo only; no Chanel endorsement. Adaptation: centered white canvas and WebP conversion. Commercial reuse requires separate permission.",
+    "verification_page_url": "https://www.sephora.com/product/bleu-de-chanel-eau-de-parfum-P394949",
+    "verification_notes": "Visually compared against authorized retailer Sephora's s1695980-main-zoom.jpg packshot. Dark navy rectangular bottle, cylindrical black cap, BLEU DE CHANEL and explicit EAU DE PARFUM lettering match. Chanel official page p/107360 also identifies EDP; its image access was blocked. The Sephora reference is not redistributed."
   }
 ]
