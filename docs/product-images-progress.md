@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 29
+- Новые опубликованные фотографии: 30
 - Применено к рабочей БД: 0
-- Осталось обработать: 18
-- Заблокировано: 18
+- Осталось обработать: 17
+- Заблокировано: 17
 
 ## Применение
 
@@ -68,7 +68,7 @@ READY означает опубликованный файл с манифест
 | Jean Paul Gaultier Scandal EDP | `jean-paul-gaultier-scandal-edp` | READY | `data/catalog/images/jean-paul-gaultier-scandal-edp.webp` | [LOOKFANTASTIC](https://www.lookfantastic.ie/p/jean-paul-gaultier-scandal-eau-de-parfum-spray-80ml/11707264/); лицензия на повторную публикацию не проверена. |
 | Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | READY | `data/catalog/images/carolina-herrera-bad-boy-edt.webp` | [Notino](https://www.notino.co.uk/carolina-herrera/bad-boy-eau-de-toilette-for-men/); лицензия на повторную публикацию не проверена. |
 | Carolina Herrera 212 VIP Men EDT | `carolina-herrera-212-vip-men-edt` | READY | `data/catalog/images/carolina-herrera-212-vip-men-edt.webp` | [Juleriaque](https://www.juleriaque.com.ar/212-vip-men-edt-816/p); лицензия на повторную публикацию не проверена. |
-| Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | BLOCKED | — | [Carolina Herrera](https://www.carolinaherrera.com/ww/en/editorial/fragrances-good-girl) подтверждает исходный тёмно-синий Good Girl EDP. У [PNGWing](https://www.pngwing.com/en/free-png-xlrds) есть кандидат с пометкой Non-commercial use, но страница смешивает EDT/EDP и не подтверждает автора или разрешение правообладателя на перепубликацию. |
+| Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | READY | `data/catalog/images/carolina-herrera-good-girl-edp.webp` | [Brocard](https://www.brocard.ua/ua/product/parfumovana-voda-carolina-herrera-good-girl-80-ml-134225); лицензия на повторную публикацию не проверена. |
 | Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | BLOCKED | — | [Carolina Herrera](https://www.carolinaherrera.com/ww/en/p-fragrance/very-good-girl) подтверждает красный флакон Very Good Girl EDP. Для фото производителя разрешение на повторную публикацию не подтверждено; подходящий открыто лицензированный снимок исходной версии не найден. |
 | Tom Ford Oud Wood EDP | `tom-ford-oud-wood-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/oud-wood-eau-de-parfum) подтверждает Oud Wood EDP. [PNGWing](https://www.pngwing.com/en/free-png-kskor) не подтверждает права автора и смешивает обозначения EDP/EDT; CGI-изображение из портфолио не является фотографией. Право на публикацию официального кадра не подтверждено. |
 | Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | BLOCKED | — | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum) показывает исходный EDP отдельно от Parfum. Разрешение на перепубликацию официального packshot не подтверждено; проверенного независимого снимка под подходящей лицензией не найдено. |

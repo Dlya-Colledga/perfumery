@@ -578,5 +578,25 @@
     "verification_notes": "Original Carolina Herrera 212 VIP Men Eau de Toilette, silver flacon, not 212 VIP Black or 212 Men NYC.",
     "source_sha256": "523d7a6a6f8fec4f490e7736677010c5a54a636005f3200bfa346bce753b3b2e",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "carolina-herrera-good-girl-edp",
+    "brand": "Carolina Herrera",
+    "product_name": "Good Girl EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/carolina-herrera-good-girl-edp.webp",
+    "source_page_url": "https://www.brocard.ua/ua/product/parfumovana-voda-carolina-herrera-good-girl-80-ml-134225",
+    "source_image_url": "https://www.brocard.ua/media/catalog/product/cache/V134225170/eyJ3IjoxMDAwLCJoIjoxMDAwLCJvIjoiY2F0YWxvZ1wvcHJvZHVjdFwvXC84XC80XC84NDExMDYxMDI2MzQyXzEuanBnIn0=/carolina-herrera-good-girl.jpg",
+    "source_name": "Brocard",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "d8f4a95fda7b3136693130c06b2b5488064e9e15751896824a12031c0c17c8fc",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Carolina Herrera Good Girl EDP",
+    "verified_at": "2026-12-11T06:18:15.186314+00:00",
+    "verification_page_url": "https://www.brocard.ua/ua/product/parfumovana-voda-carolina-herrera-good-girl-80-ml-134225",
+    "verification_notes": "Original Good Girl Eau de Parfum 80 ml, dark midnight-blue stiletto with gold heel, not Very Good Girl or Blush.",
+    "source_sha256": "f92d5dcdf4610ff9c850a33e9b4e5a9bd162ffb1271fb9ffcd0be6c5d0a2507f",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
