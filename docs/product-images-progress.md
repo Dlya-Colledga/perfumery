@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 17
+- Заблокировано: 18
 
 ## Применение
 
@@ -61,7 +61,7 @@ READY означает опубликованный файл с манифест
 | Rabanne 1 Million EDT | `rabanne-1-million-edt` | READY | `data/catalog/images/rabanne-1-million-edt.webp` | [Jacek Halicki, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); адаптация под той же лицензией. |
 | Rabanne Invictus EDT | `rabanne-invictus-edt` | BLOCKED | — | [Rabanne](https://www.rabanne.com/ww/en/fragrance/p/invictus--000000000065249520) подтверждает оригинальный EDT в серебристом флаконе-кубке. [Кандидат PNGEgg](https://www.pngegg.com/en/png-eqypw) смешивает EDT и Intense в описании; не подтверждены вариант и право на перепубликацию исходного снимка. |
 | Rabanne Lady Million EDP | `rabanne-lady-million-edp` | BLOCKED | — | [Оригинал Rabanne](https://www.rabanne.com/ww/en/fragrance/p/lady-million--000000000065051774_BASE) подтверждает EDP. Лицензированный на странице [PNGimg №10252](https://pngimg.com/image/10252) показывает другой выпуск, Lady Million Absolutely Gold. Для подходящего оригинального packshot право на повторную публикацию не подтверждено. |
-| Rabanne Fame EDP | `rabanne-fame-edp` | PENDING | — | — |
+| Rabanne Fame EDP | `rabanne-fame-edp` | BLOCKED | — | [Фотографии Rabanne](https://www.rabanne.com/us/en_US/fragrance/p/fame--000000000065170086) подтверждают исходный Fame EDP, не Parfum или Intense, но разрешение на повторную публикацию не подтверждено. В открытых фотокаталогах не найден проверенный снимок точного выпуска с подходящей лицензией. |
 | Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | PENDING | — | — |
 | Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | PENDING | — | — |
 | Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `rabanne-fame-edp`.
+Следующий товар: `jean-paul-gaultier-le-male-le-parfum`.
