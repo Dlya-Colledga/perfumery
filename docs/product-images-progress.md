@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 23
+- Новые опубликованные фотографии: 24
 - Применено к рабочей БД: 0
-- Осталось обработать: 24
-- Заблокировано: 24
+- Осталось обработать: 23
+- Заблокировано: 23
 
 ## Применение
 
@@ -62,7 +62,7 @@ READY означает опубликованный файл с манифест
 | Rabanne Invictus EDT | `rabanne-invictus-edt` | READY | `data/catalog/images/rabanne-invictus-edt.webp` | [Blue Perfumería](https://www.blueperfumeria.com/products/invictus-paco-rabanne); лицензия на повторную публикацию не проверена. |
 | Rabanne Lady Million EDP | `rabanne-lady-million-edp` | READY | `data/catalog/images/rabanne-lady-million-edp.webp` | [Notino](https://www.notino.de/paco-rabanne/lady-million-eau-de-parfum-fur-damen/); лицензия на повторную публикацию не проверена. |
 | Rabanne Fame EDP | `rabanne-fame-edp` | READY | `data/catalog/images/rabanne-fame-edp.webp` | [Sephora Australia](https://www.sephora.com.au/products/paco-rabanne-fame-eau-de-parfum); лицензия на повторную публикацию не проверена. |
-| Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | BLOCKED | — | [Официальная карточка 125 мл](https://www.jeanpaulgaultier.com/ww/en/p/range-le-male/le-male-le-parfum-eau-de-parfum-intense-000000000065156533) подтверждает чёрный полосатый Le Parfum EDP Intense, не Elixir. Право на публикацию официального кадра не подтверждено; точное независимое фото с подходящей лицензией не найдено. |
+| Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | READY | `data/catalog/images/jean-paul-gaultier-le-male-le-parfum.webp` | [parfumdreams](https://en.parfumdreams.de/Jean-Paul-Gaultier/Mens-fragrances/Le-Male-Le-Parfum/Eau-de-Parfum-Intense-Spray/index_93467.aspx); лицензия на повторную публикацию не проверена. |
 | Jean Paul Gaultier Ultra Male EDT Intense | `jean-paul-gaultier-ultra-male` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/us/en_US/p/range-le-male/ultra-male-eau-de-toilette-intense-000000000065127311) подтверждает EDT Intense и тёмно-синий торс с чёрными полосами. Права на официальный packshot не подтверждены, а поиск источников с открытой лицензией не дал проверенного фото точного варианта. |
 | Jean Paul Gaultier La Belle EDP | `jean-paul-gaultier-la-belle-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-la-belle/la-belle-eau-de-parfum-000000000065132209) подтверждает оригинальный EDP с цветочным ожерельем, не Le Parfum. Разрешение на публикацию официального фото не подтверждено; независимое фото с проверенной лицензией не найдено. |
 | Jean Paul Gaultier Scandal EDP | `jean-paul-gaultier-scandal-edp` | BLOCKED | — | [Jean Paul Gaultier](https://www.jeanpaulgaultier.com/ww/en/p/range-scandal/scandal-eau-de-parfum-000000000065176518) подтверждает оригинальный женский Scandal EDP, не Pour Homme или Le Parfum. Разрешение на перепубликацию packshot не найдено; независимый кандидат с проверенной лицензией не подтверждён. |

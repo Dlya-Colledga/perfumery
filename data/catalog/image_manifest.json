@@ -458,5 +458,25 @@
     "verification_notes": "Rabanne Fame Eau de Parfum, 80 ml refillable bottle; verified classic gold-and-silver robot rather than Fame Parfum or Fame Intense.",
     "source_sha256": "3e49f7ab6d15fd19d5af306e69b6b39c7a803d2d70e1f4ddf450ec5ad85363ee",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-le-male-le-parfum",
+    "brand": "Jean Paul Gaultier",
+    "product_name": "Le Male Le Parfum EDP Intense",
+    "concentration": "EDP Intense",
+    "image_path": "data/catalog/images/jean-paul-gaultier-le-male-le-parfum.webp",
+    "source_page_url": "https://en.parfumdreams.de/Jean-Paul-Gaultier/Mens-fragrances/Le-Male-Le-Parfum/Eau-de-Parfum-Intense-Spray/index_93467.aspx",
+    "source_image_url": "https://cdn2.parfumdreams.de/image/product/93467-144366-1-18.webp",
+    "source_name": "parfumdreams",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "cc8c690ed8f37ce294d4cd6d2d68abc37d046e552f985ee113c07398aa905347",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jean Paul Gaultier Le Male Le Parfum EDP Intense",
+    "verified_at": "2026-12-11T06:15:27.919927+00:00",
+    "verification_page_url": "https://en.parfumdreams.de/Jean-Paul-Gaultier/Mens-fragrances/Le-Male-Le-Parfum/Eau-de-Parfum-Intense-Spray/index_93467.aspx",
+    "verification_notes": "Le Male Le Parfum Eau de Parfum Intense: black striped torso and gold neck, not gold-bodied Le Male Elixir.",
+    "source_sha256": "2683f6615fb1931b811db0852614053273b6cb98fe50ccc4127320632cc17105",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
