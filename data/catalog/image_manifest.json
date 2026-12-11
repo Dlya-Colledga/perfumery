@@ -818,5 +818,25 @@
     "verification_notes": "English Pear & Freesia Cologne 100 ml; front label distinguishes Freesia from English Pear & Sweet Pea.",
     "source_sha256": "d927c1544d390fc9661c6dfa8034949d04e239e49c46135722fa25b6e9497405",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jo-malone-london-peony-blush-suede-cologne",
+    "brand": "Jo Malone London",
+    "product_name": "Peony & Blush Suede Cologne",
+    "concentration": "Cologne",
+    "image_path": "data/catalog/images/jo-malone-london-peony-blush-suede-cologne.webp",
+    "source_page_url": "https://www.jomalone.de/product/peony-blush-suede-cologne",
+    "source_image_url": "https://sdcdn.io/jm/jm_sku_L3AF01_3000x3000_0S.png?height=1400px&width=1400px",
+    "source_name": "Jo Malone London",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "62ea091db13e99019097ff83a0370de035f384f736f6b44652fcc3c793497bfa",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jo Malone London Peony & Blush Suede Cologne",
+    "verified_at": "2026-12-11T06:24:26.790379+00:00",
+    "verification_page_url": "https://www.jomalone.de/product/peony-blush-suede-cologne",
+    "verification_notes": "Official standard Peony & Blush Suede Cologne, plain cream label with exact name, not a limited decorative edition.",
+    "source_sha256": "e47fd592c676e0a9fee71c4f21bbd10f5018f4dca25a6c54793f1da4f7936eb7",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
