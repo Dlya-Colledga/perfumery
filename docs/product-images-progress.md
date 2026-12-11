@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 18
+- Новые опубликованные фотографии: 19
 - Применено к рабочей БД: 0
-- Осталось обработать: 29
-- Заблокировано: 29
+- Осталось обработать: 28
+- Заблокировано: 28
 
 ## Применение
 
@@ -56,7 +56,7 @@ READY означает опубликованный файл с манифест
 | Giorgio Armani My Way EDP | `giorgio-armani-my-way-edp` | READY | `data/catalog/images/giorgio-armani-my-way-edp.webp` | [Empik](https://www.empik.com/giorgio-armani-my-way-woda-perfumowana-90-ml-giorgio-armani%2Cp1250839844%2Cperfumy-p); лицензия на повторную публикацию не проверена. |
 | Versace Eros EDT | `versace-eros-edt` | READY | `data/catalog/images/versace-eros-edt.webp` | [WOM Perfume](https://www.womperfume.com/products/eros-3-4-oz-edt-for-men); лицензия на повторную публикацию не проверена. |
 | Versace Dylan Blue EDT | `versace-dylan-blue-edt` | READY | `data/catalog/images/versace-dylan-blue-edt.webp` | [Sensation Profumerie](https://www.sensationprofumerie.it/versace-pour-homme-dylan-blue-eau-de-toilette-P109914); лицензия на повторную публикацию не проверена. |
-| Versace Bright Crystal EDT | `versace-bright-crystal-edt` | BLOCKED | — | [Versace](https://www.versace.com/us/en/women/accessories/fragrances-body-care/bright-crystal/SET_Fragrances_BrightCrystal.html) подтверждает Bright Crystal EDT, не Absolu. Подходящий [кандидат FavPNG](https://favpng.com/png_view/perfume-versace-bright-crystal-perfume-for-women-90ml-versace-bright-crystal-eau-de-toilette-spray-png/G7t7RLMR) помечен Editorial Use; разрешение на публикацию и обработку для витрины не подтверждено. |
+| Versace Bright Crystal EDT | `versace-bright-crystal-edt` | READY | `data/catalog/images/versace-bright-crystal-edt.webp` | [Notino](https://www.notino.de/versace/bright-crystal-eau-de-toilette-fur-damen/); лицензия на повторную публикацию не проверена. |
 | Versace Crystal Noir EDT | `versace-crystal-noir-edt` | BLOCKED | — | Есть кандидат [TOPpng](https://toppng.com/free-image/versace-crystal-noir-eau-de-toilette-90-ml-versace-crystal-noir-3-oz-90-ml-eau-de-toilette-spray-PNG-free-PNG-Images_245695), заявленный как EDT 90 мл, но [условия TOPpng](https://toppng.com/page/terms-of-service) прямо указывают, что сайт не выдаёт лицензию. Разрешение автора не подтверждено. |
 | Rabanne 1 Million EDT | `rabanne-1-million-edt` | READY | `data/catalog/images/rabanne-1-million-edt.webp` | [Jacek Halicki, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); адаптация под той же лицензией. |
 | Rabanne Invictus EDT | `rabanne-invictus-edt` | BLOCKED | — | [Rabanne](https://www.rabanne.com/ww/en/fragrance/p/invictus--000000000065249520) подтверждает оригинальный EDT в серебристом флаконе-кубке. [Кандидат PNGEgg](https://www.pngegg.com/en/png-eqypw) смешивает EDT и Intense в описании; не подтверждены вариант и право на перепубликацию исходного снимка. |

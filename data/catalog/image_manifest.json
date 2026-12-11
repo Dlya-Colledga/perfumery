@@ -358,5 +358,25 @@
     "verification_notes": "Versace Pour Homme Dylan Blue EDT 100 ml, dark-blue rectangular men's bottle with gold Medusa, not Dylan Blue Pour Femme.",
     "source_sha256": "73b1182677383b03be1e4986c922bb9cd6185b6c78725c621fcc9267db42dbfc",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "versace-bright-crystal-edt",
+    "brand": "Versace",
+    "product_name": "Bright Crystal EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/versace-bright-crystal-edt.webp",
+    "source_page_url": "https://www.notino.de/versace/bright-crystal-eau-de-toilette-fur-damen/",
+    "source_image_url": "https://cdn.notinoimg.com/detail_main_hq/versace/verbrcw_aedt10-o/bright-crystal___171120.jpg",
+    "source_name": "Notino",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "39f2a0cb8b0fd33632c96cb4b40c9e637ba71fcd9c4d7d7fa53f9ff25ba03fc6",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Versace Bright Crystal EDT",
+    "verified_at": "2026-12-11T06:13:20.049522+00:00",
+    "verification_page_url": "https://www.notino.de/versace/bright-crystal-eau-de-toilette-fur-damen/",
+    "verification_notes": "Bright Crystal women’s Eau de Toilette; light pink bottle with large clear cap, not Bright Crystal Absolu.",
+    "source_sha256": "5b016f9af6d89b0a7199964ab05ac15990f145b5d13e1f69325d1af2e54c9dfe",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
