@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 3
 - Применено к рабочей БД: 0
 - Осталось обработать: 44
-- Заблокировано: 4
+- Заблокировано: 5
 
 ## Применение
 
@@ -46,7 +46,7 @@ READY означает опубликованный файл с манифест
 | Chanel Coco Mademoiselle EDP | `chanel-coco-mademoiselle-edp` | BLOCKED | — | Wikimedia CC BY 3.0: цветной фон и стеклянная подставка, концентрация на этикетке не подтверждена. PNGWing: оригинальная загрузка требует CAPTCHA. KindPNG: Personal Use Only не подтверждает право публичной публикации в каталоге. — [Wikimedia](https://commons.wikimedia.org/wiki/File:Coco_mademoiselle.jpg); [PNGWing](https://www.pngwing.com/en/free-png-sngkj) |
 | Chanel Chance Eau Tendre EDT | `chanel-chance-eau-tendre-edt` | BLOCKED | — | Проверенный PNGimg 99991 оказался посторонним флаконом без маркировки Chanel. PngBuddy описывает рекламную композицию с женщиной и цветами; NicePNG предлагает 500×500 с Personal Use. Подходящий одиночный packshot с подтверждённым разрешением пока не получен. — [PngBuddy](https://pngbuddy.com/pngs/chanel-chance-eau-tendre-perfume-png-free-download); [NicePNG](https://www.nicepng.com/ourpic/u2q8i1w7w7i1o0w7_chanel-chance-eau-tendre-tester/) |
 | Chanel N°5 EDP | `chanel-no5-edp` | READY | `data/catalog/images/chanel-no5-edp.webp` | [PNGimg](https://pngimg.com/image/10260) |
-| Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | PENDING | — | — |
+| Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | BLOCKED | — | Официальная карточка точно подтверждает Y EDP, но разрешение на повторную публикацию packshot не подтверждено. Поиск лицензированных альтернатив не дал подходящего файла: выдача PNG-каталогов содержит другие ароматы YSL или малые изображения. — [YSL Beauty](https://www.yslbeauty.com/int/fragrance/fragrance-for-him/y/y--eau-de-parfum/WW-50194YSL.html) |
 | Yves Saint Laurent La Nuit de L'Homme EDT | `yves-saint-laurent-la-nuit-de-lhomme-edt` | PENDING | — | — |
 | Yves Saint Laurent Libre EDP | `yves-saint-laurent-libre-edp` | PENDING | — | — |
 | Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `yves-saint-laurent-y-edp`.
+Следующий товар: `yves-saint-laurent-la-nuit-de-lhomme-edt`.
