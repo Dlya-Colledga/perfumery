@@ -338,5 +338,25 @@
     "verification_notes": "Versace Eros Pour Homme EDT 100 ml; turquoise Medusa bottle and EDT listing, not Flame, Parfum or Pour Femme.",
     "source_sha256": "89627ef62b39e1c305a7478f0800308718329d18f02803572ca05d2083f9e2ea",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "versace-dylan-blue-edt",
+    "brand": "Versace",
+    "product_name": "Dylan Blue EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/versace-dylan-blue-edt.webp",
+    "source_page_url": "https://www.sensationprofumerie.it/versace-pour-homme-dylan-blue-eau-de-toilette-P109914",
+    "source_image_url": "https://media.sensationprofumerie.it/media/images/articles/zoom/109914_1-20251020.jpg",
+    "source_name": "Sensation Profumerie",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "b65ee75696e0d592905ea6060a7679719b90c405330faa02127e1bf09652b69d",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Versace Dylan Blue EDT",
+    "verified_at": "2026-12-11T06:12:56.844509+00:00",
+    "verification_page_url": "https://www.sensationprofumerie.it/versace-pour-homme-dylan-blue-eau-de-toilette-P109914",
+    "verification_notes": "Versace Pour Homme Dylan Blue EDT 100 ml, dark-blue rectangular men's bottle with gold Medusa, not Dylan Blue Pour Femme.",
+    "source_sha256": "73b1182677383b03be1e4986c922bb9cd6185b6c78725c621fcc9267db42dbfc",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
