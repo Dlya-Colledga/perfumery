@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 25
+- Заблокировано: 26
 
 ## Применение
 
@@ -69,7 +69,7 @@ READY означает опубликованный файл с манифест
 | Carolina Herrera Bad Boy EDT | `carolina-herrera-bad-boy-edt` | BLOCKED | — | У [официального пресс-кита](https://badboy-press.carolinaherrera.com/) есть оригинальные packshot EDT для прессы, но на проверенной странице не указано разрешение перерабатывать и публиковать их в открытом товарном репозитории. Независимый снимок с подходящей лицензией не подтверждён. |
 | Carolina Herrera 212 VIP Men EDT | `carolina-herrera-212-vip-men-edt` | BLOCKED | — | [Carolina Herrera](https://www.carolinaherrera.com/us/en/p-fragrance/212-vip-men?sku=000000000065116790) подтверждает серебристый флакон исходного EDT, не Black или Rosé. Право на публикацию официального изображения не подтверждено; альтернативный снимок с подходящей лицензией не найден. |
 | Carolina Herrera Good Girl EDP | `carolina-herrera-good-girl-edp` | BLOCKED | — | [Carolina Herrera](https://www.carolinaherrera.com/ww/en/editorial/fragrances-good-girl) подтверждает исходный тёмно-синий Good Girl EDP. У [PNGWing](https://www.pngwing.com/en/free-png-xlrds) есть кандидат с пометкой Non-commercial use, но страница смешивает EDT/EDP и не подтверждает автора или разрешение правообладателя на перепубликацию. |
-| Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | PENDING | — | — |
+| Carolina Herrera Very Good Girl EDP | `carolina-herrera-very-good-girl-edp` | BLOCKED | — | [Carolina Herrera](https://www.carolinaherrera.com/ww/en/p-fragrance/very-good-girl) подтверждает красный флакон Very Good Girl EDP. Для фото производителя разрешение на повторную публикацию не подтверждено; подходящий открыто лицензированный снимок исходной версии не найден. |
 | Tom Ford Oud Wood EDP | `tom-ford-oud-wood-edp` | PENDING | — | — |
 | Tom Ford Tobacco Vanille EDP | `tom-ford-tobacco-vanille-edp` | PENDING | — | — |
 | Tom Ford Lost Cherry EDP | `tom-ford-lost-cherry-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `carolina-herrera-very-good-girl-edp`.
+Следующий товар: `tom-ford-oud-wood-edp`.
