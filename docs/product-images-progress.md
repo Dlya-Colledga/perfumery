@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 2
 - Применено к рабочей БД: 0
 - Осталось обработать: 45
-- Заблокировано: 2
+- Заблокировано: 3
 
 ## Применение
 
@@ -43,7 +43,7 @@ READY означает опубликованный файл с манифест
 | Dior J'adore EDP | `dior-jadore-edp` | BLOCKED | — | PNGimg: только 251×380; NicePNG: HTTP 403; Klipartz: скачивается превью с шахматным фоном, концентрация визуально не подтверждена. Подходящий оригинал с разрешённым использованием не получен — [проверенный кандидат](https://www.klipartz.com/en/sticker-png-xylia) |
 | Dior Miss Dior EDP | `dior-miss-dior-edp` | BLOCKED | — | В каталоге явно указана версия 2021; найденный PNGimg показывает старую версию с металлическим бантом. Не подменяется другим выпуском. Для подходящего официального снимка разрешение на повторную публикацию пока не подтверждено — [отклонённое фото](https://pngimg.com/image/10242) |
 | Chanel Bleu de Chanel EDP | `chanel-bleu-de-chanel-edp` | READY | `data/catalog/images/chanel-bleu-de-chanel-edp.webp` | [PNGimg](https://pngimg.com/image/10301) |
-| Chanel Coco Mademoiselle EDP | `chanel-coco-mademoiselle-edp` | PENDING | — | — |
+| Chanel Coco Mademoiselle EDP | `chanel-coco-mademoiselle-edp` | BLOCKED | — | Wikimedia CC BY 3.0: цветной фон и стеклянная подставка, концентрация на этикетке не подтверждена. PNGWing: оригинальная загрузка требует CAPTCHA. KindPNG: Personal Use Only не подтверждает право публичной публикации в каталоге. — [Wikimedia](https://commons.wikimedia.org/wiki/File:Coco_mademoiselle.jpg); [PNGWing](https://www.pngwing.com/en/free-png-sngkj) |
 | Chanel Chance Eau Tendre EDT | `chanel-chance-eau-tendre-edt` | PENDING | — | — |
 | Chanel N°5 EDP | `chanel-no5-edp` | PENDING | — | — |
 | Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `chanel-coco-mademoiselle-edp`.
+Следующий товар: `chanel-chance-eau-tendre-edt`.
