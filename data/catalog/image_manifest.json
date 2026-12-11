@@ -478,5 +478,25 @@
     "verification_notes": "Le Male Le Parfum Eau de Parfum Intense: black striped torso and gold neck, not gold-bodied Le Male Elixir.",
     "source_sha256": "2683f6615fb1931b811db0852614053273b6cb98fe50ccc4127320632cc17105",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jean-paul-gaultier-ultra-male",
+    "brand": "Jean Paul Gaultier",
+    "product_name": "Ultra Male EDT Intense",
+    "concentration": "EDT Intense",
+    "image_path": "data/catalog/images/jean-paul-gaultier-ultra-male.webp",
+    "source_page_url": "https://beautyhouse.com/products/jean-paul-gaultier-ultra-male-intense-eau-de-toilette-for-men",
+    "source_image_url": "https://beautyhouse.com/cdn/shop/files/01_17058ee3-d823-41db-a89b-d2fd7af2e850.jpg?v=1723922146&width=2048",
+    "source_name": "BeautyHouse",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "dbfb94e50f90ac3499c6781aa3f73640f76d3008f59873b47b02a94658b99638",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jean Paul Gaultier Ultra Male EDT Intense",
+    "verified_at": "2026-12-11T06:15:54.157492+00:00",
+    "verification_page_url": "https://beautyhouse.com/products/jean-paul-gaultier-ultra-male-intense-eau-de-toilette-for-men",
+    "verification_notes": "Ultra Male EDT Intense product page, midnight-blue torso with black stripes; distinct from classic blue/white Le Male.",
+    "source_sha256": "a773ae63833730764255a25eb3cfbaf86ca82012d515b8be8870f39c5dd04907",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
