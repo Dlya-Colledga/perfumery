@@ -838,5 +838,25 @@
     "verification_notes": "Official standard Peony & Blush Suede Cologne, plain cream label with exact name, not a limited decorative edition.",
     "source_sha256": "e47fd592c676e0a9fee71c4f21bbd10f5018f4dca25a6c54793f1da4f7936eb7",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jo-malone-london-lime-basil-mandarin-cologne",
+    "brand": "Jo Malone London",
+    "product_name": "Lime Basil & Mandarin Cologne",
+    "concentration": "Cologne",
+    "image_path": "data/catalog/images/jo-malone-london-lime-basil-mandarin-cologne.webp",
+    "source_page_url": "https://www.maxaroma.com/fragrance/niche-fragrances/jo-malone-lime-basil-mandarin/pid/38857/2",
+    "source_image_url": "https://www.maxaroma.com/productimages/large/UP690251000043.jpg?ver=1764776398",
+    "source_name": "Maxaroma",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "d7ab036b2de2db6d3b63f755ae0ad514cacb1c78c3e41bf5d472884eeb236fb8",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jo Malone London Lime Basil & Mandarin Cologne",
+    "verified_at": "2026-12-11T06:24:50.012233+00:00",
+    "verification_page_url": "https://www.maxaroma.com/fragrance/niche-fragrances/jo-malone-lime-basil-mandarin/pid/38857/2",
+    "verification_notes": "Lime Basil & Mandarin Cologne 100 ml, wording verified on the atomizer bottle, not its room spray or bath product.",
+    "source_sha256": "d7075bc075e4e990622dff00632e87348fa787ded809e4c9a5c7129d42f54522",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
