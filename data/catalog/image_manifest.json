@@ -738,5 +738,25 @@
     "verification_notes": "REPLICA Jazz Club Eau de Toilette 100 ml, standard package; product label confirms Jazz Club, not the limited edition.",
     "source_sha256": "27ab8ddaca600fc906b37b0d393fafbd59c62cdd9814a420e9feadc9bda42509",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-margiela-lazy-sunday-morning-edt",
+    "brand": "Maison Margiela",
+    "product_name": "Replica Lazy Sunday Morning EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/maison-margiela-lazy-sunday-morning-edt.webp",
+    "source_page_url": "https://www.lookfantastic.nl/p/maison-margiela-replica-lazy-sunday-morning-eau-de-toilette-100ml/13183504/",
+    "source_image_url": "https://static.thcdn.com/productimg/original/13183504-4655070863288970.jpg",
+    "source_name": "LOOKFANTASTIC",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "4dd27cd9a44eac1a4bcb9901a0e489229b86524f0f79e24fe544f367a30b57b1",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Margiela Replica Lazy Sunday Morning EDT",
+    "verified_at": "2026-12-11T06:22:50.971993+00:00",
+    "verification_page_url": "https://www.lookfantastic.nl/p/maison-margiela-replica-lazy-sunday-morning-eau-de-toilette-100ml/13183504/",
+    "verification_notes": "Original Lazy Sunday Morning EDT 100 ml, clear glass and classic cotton label, not Sandstorm Limited Edition.",
+    "source_sha256": "276bbcc814b479f1056c12bfaf92f25e81830b1e11008130f2cbb54621f651e1",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]

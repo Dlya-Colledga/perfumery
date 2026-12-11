@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 37
+- Новые опубликованные фотографии: 38
 - Применено к рабочей БД: 0
-- Осталось обработать: 10
-- Заблокировано: 10
+- Осталось обработать: 9
+- Заблокировано: 9
 
 ## Применение
 
@@ -76,7 +76,7 @@ READY означает опубликованный файл с манифест
 | Tom Ford Ombré Leather EDP | `tom-ford-ombre-leather-edp` | READY | `data/catalog/images/tom-ford-ombre-leather-edp.webp` | [Tom Ford Beauty](https://www.tomfordbeauty.com/products/ombre-leather-eau-de-parfum); лицензия на повторную публикацию не проверена. |
 | Maison Margiela Replica By the Fireplace EDT | `maison-margiela-by-the-fireplace-edt` | READY | `data/catalog/images/maison-margiela-by-the-fireplace-edt.webp` | [Sephora Malaysia](https://www.sephora.my/products/maison-margiela-replica-by-the-fireplace-edt); лицензия на повторную публикацию не проверена. |
 | Maison Margiela Replica Jazz Club EDT | `maison-margiela-jazz-club-edt` | READY | `data/catalog/images/maison-margiela-jazz-club-edt.webp` | [LOOKFANTASTIC](https://www.lookfantastic.ie/p/maison-margiela-replica-jazz-club-eau-de-toilette-100ml/13183501/); лицензия на повторную публикацию не проверена. |
-| Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-lazy-sunday-morning/MM009.html) подтверждает базовый EDT, не лимитированный флакон с узором Sandstorm. Подтверждённое разрешение на перепубликацию packshot или подходящего независимого фото не найдено. |
+| Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | READY | `data/catalog/images/maison-margiela-lazy-sunday-morning-edt.webp` | [LOOKFANTASTIC](https://www.lookfantastic.nl/p/maison-margiela-replica-lazy-sunday-morning-eau-de-toilette-100ml/13183504/); лицензия на повторную публикацию не проверена. |
 | Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-beach-walk/MM003.html) подтверждает Beach Walk EDT и отличает флакон от рефила. Разрешение на публикацию официального снимка не подтверждено, подходящее точное фото с открытой лицензией не найдено. |
 | Jo Malone London Wood Sage & Sea Salt Cologne | `jo-malone-london-wood-sage-sea-salt-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/scents/woody/wood-sage-sea-salt) подтверждает Cologne 100 мл, не спрей для тела или диффузор. Разрешение на повторную публикацию брендового фото и подходящая независимая альтернатива не подтверждены. |
 | Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/12553/colognes/english-pear-freesia-cologne) подтверждает Cologne English Pear & Freesia, не English Pear & Sweet Pea. Разрешение на публикацию официального изображения не найдено; точная независимая фотография с подтверждённой лицензией не найдена. |
