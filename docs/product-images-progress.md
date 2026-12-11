@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 35
+- Заблокировано: 36
 
 ## Применение
 
@@ -79,7 +79,7 @@ READY означает опубликованный файл с манифест
 | Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-lazy-sunday-morning/MM009.html) подтверждает базовый EDT, не лимитированный флакон с узором Sandstorm. Подтверждённое разрешение на перепубликацию packshot или подходящего независимого фото не найдено. |
 | Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | BLOCKED | — | [Maison Margiela](https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-beach-walk/MM003.html) подтверждает Beach Walk EDT и отличает флакон от рефила. Разрешение на публикацию официального снимка не подтверждено, подходящее точное фото с открытой лицензией не найдено. |
 | Jo Malone London Wood Sage & Sea Salt Cologne | `jo-malone-london-wood-sage-sea-salt-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/scents/woody/wood-sage-sea-salt) подтверждает Cologne 100 мл, не спрей для тела или диффузор. Разрешение на повторную публикацию брендового фото и подходящая независимая альтернатива не подтверждены. |
-| Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | PENDING | — | — |
+| Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/12553/colognes/english-pear-freesia-cologne) подтверждает Cologne English Pear & Freesia, не English Pear & Sweet Pea. Разрешение на публикацию официального изображения не найдено; точная независимая фотография с подтверждённой лицензией не найдена. |
 | Jo Malone London Peony & Blush Suede Cologne | `jo-malone-london-peony-blush-suede-cologne` | PENDING | — | — |
 | Jo Malone London Lime Basil & Mandarin Cologne | `jo-malone-london-lime-basil-mandarin-cologne` | PENDING | — | — |
 | Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `jo-malone-london-english-pear-freesia-cologne`.
+Следующий товар: `jo-malone-london-peony-blush-suede-cologne`.
