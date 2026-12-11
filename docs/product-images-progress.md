@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 40
+- Новые опубликованные фотографии: 41
 - Применено к рабочей БД: 0
-- Осталось обработать: 7
-- Заблокировано: 7
+- Осталось обработать: 6
+- Заблокировано: 6
 
 ## Применение
 
@@ -79,7 +79,7 @@ READY означает опубликованный файл с манифест
 | Maison Margiela Replica Lazy Sunday Morning EDT | `maison-margiela-lazy-sunday-morning-edt` | READY | `data/catalog/images/maison-margiela-lazy-sunday-morning-edt.webp` | [LOOKFANTASTIC](https://www.lookfantastic.nl/p/maison-margiela-replica-lazy-sunday-morning-eau-de-toilette-100ml/13183504/); лицензия на повторную публикацию не проверена. |
 | Maison Margiela Replica Beach Walk EDT | `maison-margiela-beach-walk-edt` | READY | `data/catalog/images/maison-margiela-beach-walk-edt.webp` | [Sephora](https://www.sephora.com/product/replica-beach-walk-P385358); лицензия на повторную публикацию не проверена. |
 | Jo Malone London Wood Sage & Sea Salt Cologne | `jo-malone-london-wood-sage-sea-salt-cologne` | READY | `data/catalog/images/jo-malone-london-wood-sage-sea-salt-cologne.webp` | [Sephora](https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179); лицензия на повторную публикацию не проверена. |
-| Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/12553/colognes/english-pear-freesia-cologne) подтверждает Cologne English Pear & Freesia, не English Pear & Sweet Pea. Разрешение на публикацию официального изображения не найдено; точная независимая фотография с подтверждённой лицензией не найдена. |
+| Jo Malone London English Pear & Freesia Cologne | `jo-malone-london-english-pear-freesia-cologne` | READY | `data/catalog/images/jo-malone-london-english-pear-freesia-cologne.webp` | [Sephora India](https://sephora.in/product/jo-malone-london-english-pear-and-freesia-v-100ml); лицензия на повторную публикацию не проверена. |
 | Jo Malone London Peony & Blush Suede Cologne | `jo-malone-london-peony-blush-suede-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/27028/colognes/peony-blush-suede-cologne/) подтверждает стандартный Cologne, не декоративное лимитированное оформление. Для оригинального изображения право на перепубликацию не подтверждено; открыто лицензированное точное фото не найдено. |
 | Jo Malone London Lime Basil & Mandarin Cologne | `jo-malone-london-lime-basil-mandarin-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/10101/colognes/lime-basil-mandarin-cologne) подтверждает Cologne отдельно от Room Spray, которым нельзя его подменять. Подходящая фотография с подтверждённым разрешением на переработку и публикацию не найдена. |
 | Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/baccarat-rouge-540-eau-de-parfum-RA12232.html) подтверждает прозрачный флакон EDP, не красный Extrait. Есть фотография в пресс-релизе, но подтверждённого права перерабатывать и публиковать её в открытой витрине нет; точный независимый кандидат не подтверждён. |

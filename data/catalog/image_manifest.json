@@ -798,5 +798,25 @@
     "verification_notes": "Wood Sage & Sea Salt Cologne, Sephora SKU 2678001; verified wording on front label, not body mist or room product.",
     "source_sha256": "669918a67f0fc6e97ea50bd45626334e9e90be27a6fe3cba2c6ea06860fdf36c",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jo-malone-london-english-pear-freesia-cologne",
+    "brand": "Jo Malone London",
+    "product_name": "English Pear & Freesia Cologne",
+    "concentration": "Cologne",
+    "image_path": "data/catalog/images/jo-malone-london-english-pear-freesia-cologne.webp",
+    "source_page_url": "https://sephora.in/product/jo-malone-london-english-pear-and-freesia-v-100ml",
+    "source_image_url": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494238478/u7MTRY-satL-000000000494238478_1.jpg",
+    "source_name": "Sephora India",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "6c4798594f0e5fdee33b279a4cf5a808c990b35f9a3f69bddc9b253eb6111649",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jo Malone London English Pear & Freesia Cologne",
+    "verified_at": "2026-12-11T06:24:03.261961+00:00",
+    "verification_page_url": "https://sephora.in/product/jo-malone-london-english-pear-and-freesia-v-100ml",
+    "verification_notes": "English Pear & Freesia Cologne 100 ml; front label distinguishes Freesia from English Pear & Sweet Pea.",
+    "source_sha256": "d927c1544d390fc9661c6dfa8034949d04e239e49c46135722fa25b6e9497405",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
