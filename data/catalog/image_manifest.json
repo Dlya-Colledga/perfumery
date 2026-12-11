@@ -778,5 +778,25 @@
     "verification_notes": "Standard Replica Beach Walk Eau de Toilette, Sephora SKU 1593144; Beach Walk cotton label on an atomizer bottle, not the refill.",
     "source_sha256": "86fd5c102a65fefffc9ac5100b52276322abb9587b6f91928cfa65b3141a6c99",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "jo-malone-london-wood-sage-sea-salt-cologne",
+    "brand": "Jo Malone London",
+    "product_name": "Wood Sage & Sea Salt Cologne",
+    "concentration": "Cologne",
+    "image_path": "data/catalog/images/jo-malone-london-wood-sage-sea-salt-cologne.webp",
+    "source_page_url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179",
+    "source_image_url": "https://www.sephora.com/productimages/sku/s2678001-main-zoom.jpg",
+    "source_name": "Sephora",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "d6cbcf4cc839da24ab8615d2c5369c549f66e2aea436c088f63adfa1da21da57",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Jo Malone London Wood Sage & Sea Salt Cologne",
+    "verified_at": "2026-12-11T06:23:40.366124+00:00",
+    "verification_page_url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179",
+    "verification_notes": "Wood Sage & Sea Salt Cologne, Sephora SKU 2678001; verified wording on front label, not body mist or room product.",
+    "source_sha256": "669918a67f0fc6e97ea50bd45626334e9e90be27a6fe3cba2c6ea06860fdf36c",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
