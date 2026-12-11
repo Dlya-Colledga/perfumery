@@ -398,5 +398,25 @@
     "verification_notes": "Ulta SKU 2137639 Crystal Noir Eau de Toilette; product reference explicitly EDT, not EDP or Parfum.",
     "source_sha256": "cbd282c8c841046dc9f9b55588f21b6ef0612de8f9e5894ab3430fd751aec2b3",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "rabanne-invictus-edt",
+    "brand": "Rabanne",
+    "product_name": "Invictus EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/rabanne-invictus-edt.webp",
+    "source_page_url": "https://www.blueperfumeria.com/products/invictus-paco-rabanne",
+    "source_image_url": "https://www.blueperfumeria.com/cdn/shop/products/Invictus_Paco_Rabanne_915x.png?v=1697654007",
+    "source_name": "Blue Perfumería",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "b6f76614621a9c0ef710ec47ad2259df068a76f3143b90650fe0ba1ae9baf42f",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Rabanne Invictus EDT",
+    "verified_at": "2026-12-11T06:14:10.085854+00:00",
+    "verification_page_url": "https://www.blueperfumeria.com/products/invictus-paco-rabanne",
+    "verification_notes": "Original Invictus EDT: transparent silver trophy flacon, not Aqua, Platinum or Victory.",
+    "source_sha256": "f3f7d22cd58430bc94f0a8b84b22d6ea701b6d07a1dc97d1b6e8774058a89b90",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]

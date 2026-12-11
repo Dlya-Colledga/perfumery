@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 20
+- Новые опубликованные фотографии: 21
 - Применено к рабочей БД: 0
-- Осталось обработать: 27
-- Заблокировано: 27
+- Осталось обработать: 26
+- Заблокировано: 26
 
 ## Применение
 
@@ -59,7 +59,7 @@ READY означает опубликованный файл с манифест
 | Versace Bright Crystal EDT | `versace-bright-crystal-edt` | READY | `data/catalog/images/versace-bright-crystal-edt.webp` | [Notino](https://www.notino.de/versace/bright-crystal-eau-de-toilette-fur-damen/); лицензия на повторную публикацию не проверена. |
 | Versace Crystal Noir EDT | `versace-crystal-noir-edt` | READY | `data/catalog/images/versace-crystal-noir-edt.webp` | [Ulta Beauty](https://www.ulta.com/p/crystal-noir-eau-de-toilette-VP11936?pr_rd_page=3); лицензия на повторную публикацию не проверена. |
 | Rabanne 1 Million EDT | `rabanne-1-million-edt` | READY | `data/catalog/images/rabanne-1-million-edt.webp` | [Jacek Halicki, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); адаптация под той же лицензией. |
-| Rabanne Invictus EDT | `rabanne-invictus-edt` | BLOCKED | — | [Rabanne](https://www.rabanne.com/ww/en/fragrance/p/invictus--000000000065249520) подтверждает оригинальный EDT в серебристом флаконе-кубке. [Кандидат PNGEgg](https://www.pngegg.com/en/png-eqypw) смешивает EDT и Intense в описании; не подтверждены вариант и право на перепубликацию исходного снимка. |
+| Rabanne Invictus EDT | `rabanne-invictus-edt` | READY | `data/catalog/images/rabanne-invictus-edt.webp` | [Blue Perfumería](https://www.blueperfumeria.com/products/invictus-paco-rabanne); лицензия на повторную публикацию не проверена. |
 | Rabanne Lady Million EDP | `rabanne-lady-million-edp` | BLOCKED | — | [Оригинал Rabanne](https://www.rabanne.com/ww/en/fragrance/p/lady-million--000000000065051774_BASE) подтверждает EDP. Лицензированный на странице [PNGimg №10252](https://pngimg.com/image/10252) показывает другой выпуск, Lady Million Absolutely Gold. Для подходящего оригинального packshot право на повторную публикацию не подтверждено. |
 | Rabanne Fame EDP | `rabanne-fame-edp` | BLOCKED | — | [Фотографии Rabanne](https://www.rabanne.com/us/en_US/fragrance/p/fame--000000000065170086) подтверждают исходный Fame EDP, не Parfum или Intense, но разрешение на повторную публикацию не подтверждено. В открытых фотокаталогах не найден проверенный снимок точного выпуска с подходящей лицензией. |
 | Jean Paul Gaultier Le Male Le Parfum EDP Intense | `jean-paul-gaultier-le-male-le-parfum` | BLOCKED | — | [Официальная карточка 125 мл](https://www.jeanpaulgaultier.com/ww/en/p/range-le-male/le-male-le-parfum-eau-de-parfum-intense-000000000065156533) подтверждает чёрный полосатый Le Parfum EDP Intense, не Elixir. Право на публикацию официального кадра не подтверждено; точное независимое фото с подходящей лицензией не найдено. |
