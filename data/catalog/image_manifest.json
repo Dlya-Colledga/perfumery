@@ -298,5 +298,25 @@
     "verification_notes": "Original Armani Sì EDP EAN 3605521816658; black cap and pale pink liquid, not Passione or Intense.",
     "source_sha256": "15994404841836351b3cf67afa2e87d06d2b2e5f3c9a6e6fa540cefc6eb51fdf",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "giorgio-armani-my-way-edp",
+    "brand": "Giorgio Armani",
+    "product_name": "My Way EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/giorgio-armani-my-way-edp.webp",
+    "source_page_url": "https://www.empik.com/giorgio-armani-my-way-woda-perfumowana-90-ml-giorgio-armani%2Cp1250839844%2Cperfumy-p",
+    "source_image_url": "https://ecsmedia.pl/c/giorgio-armani-my-way-woda-perfumowana-90-ml-b-iext203274550.jpg",
+    "source_name": "Empik",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "83450ebd2d48761bb7eeaecbb117a9c6d60aea17239a77c9ba96a107b4a42fab",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Giorgio Armani My Way EDP",
+    "verified_at": "2026-12-11T06:11:57.109914+00:00",
+    "verification_page_url": "https://www.empik.com/giorgio-armani-my-way-woda-perfumowana-90-ml-giorgio-armani%2Cp1250839844%2Cperfumy-p",
+    "verification_notes": "Original My Way Eau de Parfum 90 ml; pink liquid and blue rounded cap with gold collar, not Intense, Nectar or Ylang.",
+    "source_sha256": "e27b7a8fa492aee2efaea94caf6bde02065aa50b7c9539553c34beae56843f6e",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
