@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 12
+- Новые опубликованные фотографии: 13
 - Применено к рабочей БД: 0
-- Осталось обработать: 35
-- Заблокировано: 35
+- Осталось обработать: 34
+- Заблокировано: 34
 
 ## Применение
 
@@ -49,7 +49,7 @@ READY означает опубликованный файл с манифест
 | Yves Saint Laurent Y EDP | `yves-saint-laurent-y-edp` | READY | `data/catalog/images/yves-saint-laurent-y-edp.webp` | [Sephora India](https://sephora.in/product/yves-saint-laurent-y-eau-de-parfum-v-100ml); лицензия на повторную публикацию не проверена. |
 | Yves Saint Laurent La Nuit de L'Homme EDT | `yves-saint-laurent-la-nuit-de-lhomme-edt` | READY | `data/catalog/images/yves-saint-laurent-la-nuit-de-lhomme-edt.webp` | [Lyko](https://lyko.com/en/yves-saint-laurent/yves-saint-laurent-lhomme-la-nuit-edt-100ml); лицензия на повторную публикацию не проверена. |
 | Yves Saint Laurent Libre EDP | `yves-saint-laurent-libre-edp` | READY | `data/catalog/images/yves-saint-laurent-libre-edp.webp` | [Faces](https://www.faces.ae/en/p/ysl-libre-eau-de-parfum-eau-de-parfum-PM_YVES_SAINT_LAURENT_Libre_EDP.html); лицензия на повторную публикацию не проверена. |
-| Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | BLOCKED | — | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_opium.jpg): собственное фото автора под CC BY-SA 4.0, но флакон снят без крышки, внутри упаковки, а основание обрезано; концентрация на снимке не подтверждена. Для подходящего [официального packshot](https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html) разрешение на публикацию не подтверждено. |
+| Yves Saint Laurent Black Opium EDP | `yves-saint-laurent-black-opium-edp` | READY | `data/catalog/images/yves-saint-laurent-black-opium-edp.webp` | [YSL Beauty](https://www.yslbeauty.at/dufte/dufte-fur-sie/black-opium/black-opium-eau-de-parfum/WW-40701YSL.html); лицензия на повторную публикацию не проверена. |
 | Giorgio Armani Acqua di Giò EDT | `giorgio-armani-acqua-di-gio-edt` | READY | `data/catalog/images/giorgio-armani-acqua-di-gio-edt.webp` | [Javier Velez, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acqua_di_gio.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); адаптация под той же лицензией, изменения указаны в манифесте. |
 | Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | BLOCKED | — | [Armani Beauty](https://www.giorgioarmanibeauty-usa.com/fragrances/stronger-with-you-intensely-eau-de-parfum/ww-00180-arm.html) подтверждает нужный Intensely EDP. Для официального снимка и изображения в каталоге продавца не найдено разрешение на повторную публикацию; поиск по Wikimedia, Flickr и PNG-каталогам не дал проверенного кандидата с подходящими правами. |
 | Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | BLOCKED | — | [Линейка Armani Beauty](https://www.giorgioarmanibeauty-usa.com/fragrances/womens-perfume/si/) позволяет отличить оригинальный Sì от Passione и Intense. Для официального фото нет подтверждённого разрешения на публикацию; [страница PNGHUT](https://pnghut.com/png/AiYmGyhJxW/giorgio-armani-si-eau-de-parfum-spray-5-oz-by-perfume-toilette-transparent-png) недоступна для проверки файла и лицензии. |

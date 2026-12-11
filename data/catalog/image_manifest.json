@@ -238,5 +238,25 @@
     "verification_notes": "Original Libre Eau de Parfum, EAN 3614272648425; clear angular flacon crossed by the gold YSL logo, not Libre Intense or Le Parfum.",
     "source_sha256": "1386a6f72d15d08b0d75d7e53f55938b4033485f44c9001cac538257bdd269ca",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "yves-saint-laurent-black-opium-edp",
+    "brand": "Yves Saint Laurent",
+    "product_name": "Black Opium EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/yves-saint-laurent-black-opium-edp.webp",
+    "source_page_url": "https://www.yslbeauty.at/dufte/dufte-fur-sie/black-opium/black-opium-eau-de-parfum/WW-40701YSL.html",
+    "source_image_url": "https://www.yslbeauty.at/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw57601925/Fragrance/Black_Opium/Black%20Opium%20Refresh%20Assets/3614271969477%20BO%20EDP%20150ML.jpg",
+    "source_name": "YSL Beauty",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "38b3a3c0e58a798e4db5002ea046286c6a92fe98c706948071e6e7087393f596",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Yves Saint Laurent Black Opium EDP",
+    "verified_at": "2026-12-11T06:09:57.464673+00:00",
+    "verification_page_url": "https://www.yslbeauty.at/dufte/dufte-fur-sie/black-opium/black-opium-eau-de-parfum/WW-40701YSL.html",
+    "verification_notes": "Manufacturer’s Black Opium Eau de Parfum original packshot: black glitter and a circular pink window, not Over Red, Glitter or Le Parfum.",
+    "source_sha256": "082f229d7f3d6ab77fff968c996d6a0b329237084aa760c6a780ba75152c83b9",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
