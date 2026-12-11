@@ -878,5 +878,25 @@
     "verification_notes": "Official collaborator packshot 2810839: clear Baccarat Rouge 540 Eau de Parfum 70 ml with red label, not the red-glass Extrait.",
     "source_sha256": "b9173def2c73bb629884c45fee522a8af201694754932d0f71461cbd8feebe0c",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "maison-francis-kurkdjian-grand-soir-edp",
+    "brand": "Maison Francis Kurkdjian",
+    "product_name": "Grand Soir EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/maison-francis-kurkdjian-grand-soir-edp.webp",
+    "source_page_url": "https://www.nordstrom.com/s/maison-francis-kurkdjian-paris-grand-soir-eau-de-parfum/7276102",
+    "source_image_url": "https://n.nordstrommedia.com/it/05db563a-0934-4427-9742-07f5f8db88a6.jpeg",
+    "source_name": "Nordstrom",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "aaaa7ad3261195cf9edc11848480522e8e57eb2433ba6bc265c396694965ab0e",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Maison Francis Kurkdjian Grand Soir EDP",
+    "verified_at": "2026-12-11T06:25:38.208518+00:00",
+    "verification_page_url": "https://www.nordstrom.com/s/maison-francis-kurkdjian-paris-grand-soir-eau-de-parfum/7276102",
+    "verification_notes": "Grand Soir Eau de Parfum, amber liquid and labeled Grand Soir, not Petit Matin.",
+    "source_sha256": "a948a0ea488d752782063734b499d2a313d75628b4cbe6d69f09e8d23393cbc8",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
