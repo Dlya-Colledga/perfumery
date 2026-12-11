@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 5
 - Применено к рабочей БД: 0
 - Осталось обработать: 42
-- Заблокировано: 39
+- Заблокировано: 40
 
 ## Применение
 
@@ -83,7 +83,7 @@ READY означает опубликованный файл с манифест
 | Jo Malone London Peony & Blush Suede Cologne | `jo-malone-london-peony-blush-suede-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/27028/colognes/peony-blush-suede-cologne/) подтверждает стандартный Cologne, не декоративное лимитированное оформление. Для оригинального изображения право на перепубликацию не подтверждено; открыто лицензированное точное фото не найдено. |
 | Jo Malone London Lime Basil & Mandarin Cologne | `jo-malone-london-lime-basil-mandarin-cologne` | BLOCKED | — | [Jo Malone London](https://www.jomalone.com/product/25946/10101/colognes/lime-basil-mandarin-cologne) подтверждает Cologne отдельно от Room Spray, которым нельзя его подменять. Подходящая фотография с подтверждённым разрешением на переработку и публикацию не найдена. |
 | Maison Francis Kurkdjian Baccarat Rouge 540 EDP | `maison-francis-kurkdjian-baccarat-rouge-540-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/baccarat-rouge-540-eau-de-parfum-RA12232.html) подтверждает прозрачный флакон EDP, не красный Extrait. Есть фотография в пресс-релизе, но подтверждённого права перерабатывать и публиковать её в открытой витрине нет; точный независимый кандидат не подтверждён. |
-| Maison Francis Kurkdjian Grand Soir EDP | `maison-francis-kurkdjian-grand-soir-edp` | PENDING | — | — |
+| Maison Francis Kurkdjian Grand Soir EDP | `maison-francis-kurkdjian-grand-soir-edp` | BLOCKED | — | [Maison Francis Kurkdjian](https://www.franciskurkdjian.com/us-en/p/grand-soir-eau-de-parfum-RA122581.html) подтверждает Grand Soir EDP, не соседний аромат Petit Matin. Отдельного разрешения на официальное фото не найдено; подходящий открыто лицензированный снимок не подтверждён. |
 | Maison Francis Kurkdjian Gentle Fluidity Gold EDP | `maison-francis-kurkdjian-gentle-fluidity-gold-edp` | PENDING | — | — |
 | Maison Francis Kurkdjian Aqua Universalis EDT | `maison-francis-kurkdjian-aqua-universalis-edt` | PENDING | — | — |
 | Lattafa Asad EDP | `lattafa-asad-edp` | EXISTING | `data/media/products/b215c6bd9b6d4ffc8ea84e7dee711813.webp` | Существующая медиатека; происхождение не переатрибутировано |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `maison-francis-kurkdjian-grand-soir-edp`.
+Следующий товар: `maison-francis-kurkdjian-gentle-fluidity-gold-edp`.
