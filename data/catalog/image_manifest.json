@@ -258,5 +258,25 @@
     "verification_notes": "Manufacturer’s Black Opium Eau de Parfum original packshot: black glitter and a circular pink window, not Over Red, Glitter or Le Parfum.",
     "source_sha256": "082f229d7f3d6ab77fff968c996d6a0b329237084aa760c6a780ba75152c83b9",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "giorgio-armani-stronger-with-you-intensely-edp",
+    "brand": "Giorgio Armani",
+    "product_name": "Stronger With You Intensely EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/giorgio-armani-stronger-with-you-intensely-edp.webp",
+    "source_page_url": "https://www.brocard.ua/ru/product/parfyumirovannaya-voda-giorgio-armani-stronger-with-you-intensely-100-ml-068434",
+    "source_image_url": "https://www.brocard.ua/media/catalog/product/3/6/3614272225718_A.jpg",
+    "source_name": "Brocard",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "483497bbda61e857d679c3889a3dc73b7985f59b89d50be284144bc4c6c825ee",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Giorgio Armani Stronger With You Intensely EDP",
+    "verified_at": "2026-12-11T06:10:28.880095+00:00",
+    "verification_page_url": "https://www.brocard.ua/ru/product/parfyumirovannaya-voda-giorgio-armani-stronger-with-you-intensely-100-ml-068434",
+    "verification_notes": "Retail SKU/EAN 3614272225718 is Stronger With You Intensely EDP; verified Intensely lettering and bottle, not Absolutely.",
+    "source_sha256": "dc3b38c1145f92652813ec7d75832aafb45407af503fedb6c58c8e60708c7b9f",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
