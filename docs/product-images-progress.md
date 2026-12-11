@@ -10,10 +10,10 @@
 
 - Всего товаров: 52
 - Существующие фотографии: 5 товаров
-- Новые опубликованные фотографии: 16
+- Новые опубликованные фотографии: 17
 - Применено к рабочей БД: 0
-- Осталось обработать: 31
-- Заблокировано: 31
+- Осталось обработать: 30
+- Заблокировано: 30
 
 ## Применение
 
@@ -54,7 +54,7 @@ READY означает опубликованный файл с манифест
 | Giorgio Armani Stronger With You Intensely EDP | `giorgio-armani-stronger-with-you-intensely-edp` | READY | `data/catalog/images/giorgio-armani-stronger-with-you-intensely-edp.webp` | [Brocard](https://www.brocard.ua/ru/product/parfyumirovannaya-voda-giorgio-armani-stronger-with-you-intensely-100-ml-068434); лицензия на повторную публикацию не проверена. |
 | Giorgio Armani Sì EDP | `giorgio-armani-si-edp` | READY | `data/catalog/images/giorgio-armani-si-edp.webp` | [Brocard](https://www.brocard.ua/ru/product/parfyumirovannaya-voda-giorgio-armani-si-100-ml-001749); лицензия на повторную публикацию не проверена. |
 | Giorgio Armani My Way EDP | `giorgio-armani-my-way-edp` | READY | `data/catalog/images/giorgio-armani-my-way-edp.webp` | [Empik](https://www.empik.com/giorgio-armani-my-way-woda-perfumowana-90-ml-giorgio-armani%2Cp1250839844%2Cperfumy-p); лицензия на повторную публикацию не проверена. |
-| Versace Eros EDT | `versace-eros-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml/R740010-R100MLS_RNUL.html) и каталог Euroitalia подтверждают голубой флакон Eros Pour Homme EDT. Разрешение на повторную публикацию этих фото не подтверждено; точного альтернативного фото с проверенной лицензией не найдено. |
+| Versace Eros EDT | `versace-eros-edt` | READY | `data/catalog/images/versace-eros-edt.webp` | [WOM Perfume](https://www.womperfume.com/products/eros-3-4-oz-edt-for-men); лицензия на повторную публикацию не проверена. |
 | Versace Dylan Blue EDT | `versace-dylan-blue-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/dylan-blue-pour-homme/SET_Fragrances_DylanBluePourHomme.html) подтверждает Pour Homme EDT. Для официального packshot не найдено разрешение на перепубликацию, а [PNGitem](https://www.pngitem.com/middle/xhxibR_perfume-product-parfum-homme-versace-dylan-blue-hd/) указывает Personal Use Only. |
 | Versace Bright Crystal EDT | `versace-bright-crystal-edt` | BLOCKED | — | [Versace](https://www.versace.com/us/en/women/accessories/fragrances-body-care/bright-crystal/SET_Fragrances_BrightCrystal.html) подтверждает Bright Crystal EDT, не Absolu. Подходящий [кандидат FavPNG](https://favpng.com/png_view/perfume-versace-bright-crystal-perfume-for-women-90ml-versace-bright-crystal-eau-de-toilette-spray-png/G7t7RLMR) помечен Editorial Use; разрешение на публикацию и обработку для витрины не подтверждено. |
 | Versace Crystal Noir EDT | `versace-crystal-noir-edt` | BLOCKED | — | Есть кандидат [TOPpng](https://toppng.com/free-image/versace-crystal-noir-eau-de-toilette-90-ml-versace-crystal-noir-3-oz-90-ml-eau-de-toilette-spray-PNG-free-PNG-Images_245695), заявленный как EDT 90 мл, но [условия TOPpng](https://toppng.com/page/terms-of-service) прямо указывают, что сайт не выдаёт лицензию. Разрешение автора не подтверждено. |

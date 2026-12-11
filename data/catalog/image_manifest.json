@@ -318,5 +318,25 @@
     "verification_notes": "Original My Way Eau de Parfum 90 ml; pink liquid and blue rounded cap with gold collar, not Intense, Nectar or Ylang.",
     "source_sha256": "e27b7a8fa492aee2efaea94caf6bde02065aa50b7c9539553c34beae56843f6e",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "versace-eros-edt",
+    "brand": "Versace",
+    "product_name": "Eros EDT",
+    "concentration": "EDT",
+    "image_path": "data/catalog/images/versace-eros-edt.webp",
+    "source_page_url": "https://www.womperfume.com/products/eros-3-4-oz-edt-for-men",
+    "source_image_url": "https://www.womperfume.com/cdn/shop/files/versace-eros-edt-men_1100x_673b295a-30b2-4706-a2fc-017667bf0c86.webp?v=1751880062",
+    "source_name": "WOM Perfume",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "673695dc2131feb032adba75431a0746613d36164cc872c0132ff4c849f8d687",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Versace Eros EDT",
+    "verified_at": "2026-12-11T06:12:31.190882+00:00",
+    "verification_page_url": "https://www.womperfume.com/products/eros-3-4-oz-edt-for-men",
+    "verification_notes": "Versace Eros Pour Homme EDT 100 ml; turquoise Medusa bottle and EDT listing, not Flame, Parfum or Pour Femme.",
+    "source_sha256": "89627ef62b39e1c305a7478f0800308718329d18f02803572ca05d2083f9e2ea",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
