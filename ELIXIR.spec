@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 
 project = Path(SPECPATH)
@@ -21,11 +21,11 @@ analysis = Analysis(
     [str(project / "launcher.py")],
     pathex=[str(project)],
     binaries=[],
-    datas=resources,
+    datas=resources + collect_data_files("tzdata"),
     hiddenimports=(
         collect_submodules("alembic")
         + collect_submodules("sqlalchemy.dialects.sqlite")
-        + ["uvicorn.protocols.http.h11_impl", "uvicorn.lifespan.on"]
+        + ["uvicorn.protocols.http.h11_impl", "uvicorn.lifespan.on", "tzdata.zoneinfo"]
     ),
     hookspath=[],
     hooksconfig={},
