@@ -218,5 +218,25 @@
     "verification_notes": "La Nuit de L’Homme Eau de Toilette 100 ml, not Bleu Électrique or Le Parfum.",
     "source_sha256": "31492ac1ca69605914132aacc66a2fd350c52aaf05420d04b6ea67db309c8bdc",
     "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
+  },
+  {
+    "product_slug": "yves-saint-laurent-libre-edp",
+    "brand": "Yves Saint Laurent",
+    "product_name": "Libre EDP",
+    "concentration": "EDP",
+    "image_path": "data/catalog/images/yves-saint-laurent-libre-edp.webp",
+    "source_page_url": "https://www.faces.ae/en/p/ysl-libre-eau-de-parfum-eau-de-parfum-PM_YVES_SAINT_LAURENT_Libre_EDP.html",
+    "source_image_url": "https://www.faces.ae/dw/image/v2/BJSM_PRD/on/demandware.static/-/Sites-faces-master-catalog/default/dwa41018b0/product/3614272648425_main1/3614272648425_main1.jpg?sh=800&sw=800",
+    "source_name": "Faces",
+    "license_or_usage_notes": "Publicly accessible product photograph; reuse license not verified. No ownership, endorsement or open license is claimed. Added at the project owner’s request for the educational demo.",
+    "sha256": "d4c674208eab6746b8c7b1bf3a13d7a8e34eeb1613acfe169366e3598c2472fa",
+    "width": 1200,
+    "height": 1500,
+    "alt_text": "Yves Saint Laurent Libre EDP",
+    "verified_at": "2026-12-11T06:09:31.036282+00:00",
+    "verification_page_url": "https://www.faces.ae/en/p/ysl-libre-eau-de-parfum-eau-de-parfum-PM_YVES_SAINT_LAURENT_Libre_EDP.html",
+    "verification_notes": "Original Libre Eau de Parfum, EAN 3614272648425; clear angular flacon crossed by the gold YSL logo, not Libre Intense or Le Parfum.",
+    "source_sha256": "1386a6f72d15d08b0d75d7e53f55938b4033485f44c9001cac538257bdd269ca",
+    "processing_notes": "Proportional downscale only and centered on a white 1200×1500 WebP canvas; original product pixels retained. Excess near-white margins may be cropped, but no product retouching."
   }
 ]
