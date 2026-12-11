@@ -13,7 +13,7 @@
 - Новые опубликованные фотографии: 4
 - Применено к рабочей БД: 0
 - Осталось обработать: 43
-- Заблокировано: 14
+- Заблокировано: 15
 
 ## Применение
 
@@ -57,7 +57,7 @@ READY означает опубликованный файл с манифест
 | Versace Eros EDT | `versace-eros-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml/R740010-R100MLS_RNUL.html) и каталог Euroitalia подтверждают голубой флакон Eros Pour Homme EDT. Разрешение на повторную публикацию этих фото не подтверждено; точного альтернативного фото с проверенной лицензией не найдено. |
 | Versace Dylan Blue EDT | `versace-dylan-blue-edt` | BLOCKED | — | [Versace](https://www.versace.com/kz/en/men/accessories/fragrances-body-care/dylan-blue-pour-homme/SET_Fragrances_DylanBluePourHomme.html) подтверждает Pour Homme EDT. Для официального packshot не найдено разрешение на перепубликацию, а [PNGitem](https://www.pngitem.com/middle/xhxibR_perfume-product-parfum-homme-versace-dylan-blue-hd/) указывает Personal Use Only. |
 | Versace Bright Crystal EDT | `versace-bright-crystal-edt` | BLOCKED | — | [Versace](https://www.versace.com/us/en/women/accessories/fragrances-body-care/bright-crystal/SET_Fragrances_BrightCrystal.html) подтверждает Bright Crystal EDT, не Absolu. Подходящий [кандидат FavPNG](https://favpng.com/png_view/perfume-versace-bright-crystal-perfume-for-women-90ml-versace-bright-crystal-eau-de-toilette-spray-png/G7t7RLMR) помечен Editorial Use; разрешение на публикацию и обработку для витрины не подтверждено. |
-| Versace Crystal Noir EDT | `versace-crystal-noir-edt` | PENDING | — | — |
+| Versace Crystal Noir EDT | `versace-crystal-noir-edt` | BLOCKED | — | Есть кандидат [TOPpng](https://toppng.com/free-image/versace-crystal-noir-eau-de-toilette-90-ml-versace-crystal-noir-3-oz-90-ml-eau-de-toilette-spray-PNG-free-PNG-Images_245695), заявленный как EDT 90 мл, но [условия TOPpng](https://toppng.com/page/terms-of-service) прямо указывают, что сайт не выдаёт лицензию. Разрешение автора не подтверждено. |
 | Rabanne 1 Million EDT | `rabanne-1-million-edt` | PENDING | — | — |
 | Rabanne Invictus EDT | `rabanne-invictus-edt` | PENDING | — | — |
 | Rabanne Lady Million EDP | `rabanne-lady-million-edp` | PENDING | — | — |
@@ -91,4 +91,4 @@ READY означает опубликованный файл с манифест
 | Lattafa Khamrah EDP | `lattafa-khamrah-edp` | EXISTING | `data/media/products/bf94c0f0e3604529adbee06275f21120.webp` | Существующая медиатека; происхождение не переатрибутировано |
 | Lattafa Bade'e Al Oud Oud for Glory EDP | `lattafa-badee-al-oud-oud-for-glory-edp` | EXISTING | `data/media/products/95208c81d6ab49ae87c9a5f3ba7f6f19.webp` | Существующая медиатека; происхождение не переатрибутировано |
 
-Следующий товар: `versace-crystal-noir-edt`.
+Следующий товар: `rabanne-1-million-edt`.
